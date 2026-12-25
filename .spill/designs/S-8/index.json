@@ -1,0 +1,41 @@
+{
+  "next": 257,
+  "artboards": [
+    {
+      "id": "ab-1",
+      "title": "Table A",
+      "variant": "A",
+      "width": "976px",
+      "height": "400px",
+      "created": "2026-12-25T21:13:07.095Z",
+      "status": "waiting"
+    },
+    {
+      "id": "ab-84",
+      "title": "Table B",
+      "variant": "B",
+      "width": "976px",
+      "height": "400px",
+      "created": "2026-12-25T21:13:07.841Z",
+      "status": "waiting"
+    },
+    {
+      "id": "ab-167",
+      "title": "Form A",
+      "variant": "A",
+      "width": "584px",
+      "height": "1000px",
+      "created": "2026-12-25T21:13:08.515Z",
+      "status": "waiting"
+    },
+    {
+      "id": "ab-212",
+      "title": "Form B",
+      "variant": "B",
+      "width": "584px",
+      "height": "720px",
+      "created": "2026-12-25T21:13:09.174Z",
+      "status": "waiting"
+    }
+  ]
+}

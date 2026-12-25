@@ -1,9 +1,12 @@
 {
   "discussing": [
-    "S-5",
-    "S-4"
+    "S-7",
+    "S-8"
   ],
-  "next": [],
-  "note": "All six specs are built. Waiting on your look at the three examples, and on a screen you call finished.",
-  "at": "2026-12-25T20:53:20.494Z"
+  "next": [
+    "Q-11",
+    "Q-12"
+  ],
+  "note": "Look at one app in two styles (S-7), then pick a table and a form (S-8).",
+  "at": "2026-12-25T21:13:17.649Z"
 }

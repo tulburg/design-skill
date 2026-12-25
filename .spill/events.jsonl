@@ -169,3 +169,20 @@
 {"at":"2026-12-25T21:12:17.862Z","actor":"claude","action":"files","card":"S-7","detail":"changed skill/SKILL.md, changed skill/references/taste.md, changed skill/references/checks.md, changed skill/references/checks-core.md, changed skill/references/checks-look.md, changed skill/references/checks-motion-copy.md, changed skill/references/verify.md, changed skill/references/refactor.md, changed skill/references/learn.md, changed skill/references/changes.md, changed skill/scripts/measure.mjs, changed skill/scripts/page.mjs, changed examples/README.md, changed README.md, new examples/repairs/paper-before.html, new examples/repairs/paper-after.html, new examples/repairs/paper-before.png, new examples/repairs/paper-after.png, new examples/repairs/paper-style.json, new examples/repairs/teal-before.html, new examples/repairs/teal-after.html, new examples/repairs/teal-before.png, new examples/repairs/teal-after.png, new examples/repairs/teal-style.json, new tests/style.test.mjs, new tests/fixtures/invoices-planted-paper.html, new tests/fixtures/paper-style.json, new tests/fixtures/unknown-style.json"}
 {"at":"2026-12-25T21:12:17.863Z","actor":"claude","action":"checks","card":"S-7","detail":"4 of 5 passed; You look at one screen in two different styles and agree that both feel like your taste failed"}
 {"at":"2026-12-25T21:12:17.864Z","actor":"claude","action":"steps_done","card":"S-7","detail":"22 of 23\n22. Try the skill in a fresh session on both"}
+{"at":"2026-12-25T21:12:29.935Z","actor":"claude","action":"steps_done","card":"S-7","detail":"23 of 23\n23. Open the pull request"}
+{"at":"2026-12-25T21:12:29.937Z","actor":"claude","action":"comment","card":"S-7","detail":"Reqs 1-9 done, in https://github.com/tulburg/design-skill/pull/1. A project now keeps its own look, area by area, and your taste decides the rest. **Please look at \"Repairs, in two styles\" in examples/README.md: do both feel like your taste?**"}
+{"at":"2026-12-25T21:12:29.938Z","actor":"claude","action":"status","card":"S-7","detail":"active -> done"}
+{"at":"2026-12-25T21:12:29.939Z","actor":"claude","action":"focus","card":"S-7","detail":"discussing S-7; next Q-10: Look at one app in two styles. Next: samples for wide tables and long forms."}
+{"at":"2026-12-25T21:13:07.091Z","actor":"claude","action":"draft_spec","card":"S-8","detail":"Wide tables and long forms"}
+{"at":"2026-12-25T21:13:07.091Z","actor":"claude","action":"comment","card":"S-8","detail":"Checked before drafting: S-1 (taste profile) lists both areas as open, and is done. S-7 covers project styles, not these areas."}
+{"at":"2026-12-25T21:13:07.095Z","actor":"claude","action":"design","card":"S-8","detail":"created artboard ab-1 \"Table A\" (variant A)"}
+{"at":"2026-12-25T21:13:07.097Z","actor":"claude","action":"design","card":"S-8","detail":"added to ab-1: n-2"}
+{"at":"2026-12-25T21:13:07.841Z","actor":"claude","action":"design","card":"S-8","detail":"created artboard ab-84 \"Table B\" (variant B)"}
+{"at":"2026-12-25T21:13:07.843Z","actor":"claude","action":"design","card":"S-8","detail":"added to ab-84: n-85"}
+{"at":"2026-12-25T21:13:08.515Z","actor":"claude","action":"design","card":"S-8","detail":"created artboard ab-167 \"Form A\" (variant A)"}
+{"at":"2026-12-25T21:13:08.517Z","actor":"claude","action":"design","card":"S-8","detail":"added to ab-167: n-168"}
+{"at":"2026-12-25T21:13:09.174Z","actor":"claude","action":"design","card":"S-8","detail":"created artboard ab-212 \"Form B\" (variant B)"}
+{"at":"2026-12-25T21:13:09.176Z","actor":"claude","action":"design","card":"S-8","detail":"added to ab-212: n-213"}
+{"at":"2026-12-25T21:13:17.647Z","actor":"claude","action":"ask","card":"Q-11","detail":"Which table do you prefer, A or B?"}
+{"at":"2026-12-25T21:13:17.648Z","actor":"claude","action":"ask","card":"Q-12","detail":"Which form do you prefer, A or B?"}
+{"at":"2026-12-25T21:13:17.649Z","actor":"claude","action":"focus","card":"S-7","detail":"discussing S-7, S-8; next Q-11, Q-12: Look at one app in two styles (S-7), then pick a table and a form (S-8)."}
