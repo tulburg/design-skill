@@ -1,6 +1,6 @@
 # Type, surfaces, corners, color, controls, decoration
 
-In a project with its own design system, "the profile's values" means that project's values. How to run checks and report them: [verify.md](verify.md).
+"The profile's values", and any value named below, are the house values. Where the project has its own style, its values take their place, one area at a time ([checks.md](checks.md#whose-style)). How to run checks and report them: [verify.md](verify.md).
 
 ## TYP-1 Sizes are on the scale
 
@@ -51,7 +51,7 @@ In a project with its own design system, "the profile's values" means that proje
 **should** · measured · enforces T-5 · from Spill
 
 - **Rule:** One font for the interface and one mono.
-- **Does not apply:** User content and code editors.
+- **Does not apply:** User content and code editors. A project with its own typeface for titles.
 - **Verify:** Script: `TYP-5`.
 - **Pass:** Geist and Geist Mono.
 - **Fail:** Inter, a serif for headings, and a mono.
@@ -62,7 +62,7 @@ In a project with its own design system, "the profile's values" means that proje
 **should** · judged · enforces T-7 · from Spill
 
 - **Rule:** Cards on the page have a border. Bars, menus and sheets that sit on top have a shadow.
-- **Does not apply:** Something being dragged.
+- **Does not apply:** Something being dragged. A project style that separates its cards with a soft shadow instead of a border, on every card.
 - **Verify:** Script lists every shadow under `SUR-1`. For each, ask whether it floats above other content.
 - **Pass:** A menu with a soft shadow.
 - **Fail:** Every card with a border and a shadow.
@@ -106,11 +106,11 @@ In a project with its own design system, "the profile's values" means that proje
 **should** · judged · enforces T-9 · from Spill
 
 - **Rule:** Every color that is not a gray says something: needs you, done, selected, problem.
-- **Does not apply:** User content, charts with a legend, a project's brand accent on the primary action.
+- **Does not apply:** User content, charts with a legend, a project's brand color on the primary action, links, focus and selection.
 - **Verify:** List every non-gray color and say what it means. The same color must mean the same thing each time.
 - **Pass:** Amber only on what waits for the user.
 - **Fail:** A purple icon, a blue icon and a teal icon on three equal cards.
-- **Fix:** Use the text color.
+- **Fix:** Use the text color. Keep the brand color where it marks the main action.
 
 ## COL-2 Light and dark both work
 
@@ -154,7 +154,7 @@ In a project with its own design system, "the profile's values" means that proje
 - **Verify:** Script: `DEC-1`.
 - **Pass:** A plain near-black button.
 - **Fail:** A purple to blue button with a glow.
-- **Fix:** Use a flat color from T-9.
+- **Fix:** Use one flat color: the project's, or one from T-9.
 
 ## DEC-2 No emoji as icons
 

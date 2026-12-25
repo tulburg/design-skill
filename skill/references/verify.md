@@ -23,9 +23,10 @@ Look at the screenshot as well as the numbers.
 
 - `results` holds each check with something to report, and `pass` the ones that passed. `nothingToTest` means the script found nothing it could test. That is "does not apply", unless you can see something it missed; then judge it by eye, and it counts as passed or failed. A judged check with nothing on screen to judge "does not apply".
 - `inventory` is everything on the screen, numbered. Use its numbers for PUR-1.
-- `page.systemSigns` helps decide whether the project has its own design system ([checks.md](checks.md)). If it does, put its values in a file and measure again with `--system values.json`:
-  `{"spacing": [0, 4, 8, 16], "sizes": [12, 14, 16], "radii": [0, 6], "heights": [[36, 40]], "secondary": ["#6b7280"], "maxMs": 200}`
-- Only pass the kinds of value the project really defines. If its tokens are only colors, the profile's spacing, sizes, corners and heights still apply. Do not read values off the screen you are checking and test it against itself.
+- **Decide whose style it is**, one area at a time ([checks.md](checks.md#whose-style)). `page.systemSigns` shows signs of a design system, and `page.inUse` what the screen uses. Put the project's values in a file and measure again with `--style style.json`:
+  `{"spacing": [0, 4, 8, 16], "sizes": [12, 14, 16], "weights": [400, 700], "families": 2, "radii": [0, 6], "heights": [[36, 40]], "secondary": {"light": ["#6b7280"], "dark": ["#9ca3af"]}, "maxMs": 200}`
+- Pass only the areas where the project has a style. The others keep the house values. `secondary` is the color of its descriptions; pass it when the project has a color for them, even one the screen forgets to use.
+- For a deliberate style without a system, pass the few main values and leave the strays out, so they show up as fails. Copying every value on the screen would test it against itself.
 - `--click CSS` and `--type CSS=text` reach a state first: an open menu, a dialog, an empty search. They run in the order given. `--dark` measures the dark theme, `--width 1024` a narrower window, `--scope CSS` one part of the page.
 - A hit under `STA-1` or `STA-3` may be handled by a script on the page. Try it before calling it a fail.
 
@@ -53,6 +54,7 @@ Look for the loading, empty and error states in the code, or reach them. A state
 Use this shape:
 
 ```
+Style: type, corners from the screen; color from theme.css. House: spacing, surfaces, controls, icons, motion.
 <Screen>, <kind>. The user comes here to <task>.
 Result: fails, 3 must and 4 should.    (or: passes)
 
@@ -68,6 +70,7 @@ Does not apply: TYP-4, COL-2.
 Passed: 36 checks.
 ```
 
+- The first line says where each style area came from: the project (and where you found it) or the house values.
 - Every check ends up in exactly one of: fail, could not verify, does not apply, passed. The numbers add up to all the checks.
 - The counts are of checks, not of problems. One check may list several.
 - Each fail has its ID, where it is, what was found and the fix. Give the measured value when there is one.

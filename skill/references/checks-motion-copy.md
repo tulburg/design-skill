@@ -7,7 +7,7 @@ Motion checks need a running page. On an image, report them as could not verify.
 **should** · judged · enforces T-11 · from Emil Kowalski
 
 - **Rule:** Things done from the keyboard or all day do not animate.
-- **Does not apply:** Hover and press feedback.
+- **Does not apply:** Hover and press feedback. A screen where nothing moves: still is fine, and missing feedback is STA-1 or STA-3.
 - **Verify:** List what animates. Say how often a daily user meets it.
 - **Pass:** A command menu that opens at once.
 - **Fail:** A 300ms fade each time the palette opens.

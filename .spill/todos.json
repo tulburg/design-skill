@@ -298,5 +298,102 @@
       }
     ],
     "quiet": true
+  },
+  "S-7": {
+    "at": "2026-12-25T21:12:17.864Z",
+    "items": [
+      {
+        "text": "Split the profile into two layers",
+        "done": true
+      },
+      {
+        "text": "Mark what holds in any style",
+        "done": true
+      },
+      {
+        "text": "Write how to decide each style area",
+        "done": true
+      },
+      {
+        "text": "Define a deliberate style",
+        "done": true
+      },
+      {
+        "text": "Set what a kept style must still do",
+        "done": true
+      },
+      {
+        "text": "Update the look checks",
+        "done": true
+      },
+      {
+        "text": "Update verify and its report",
+        "done": true
+      },
+      {
+        "text": "Update refactor and its report",
+        "done": true
+      },
+      {
+        "text": "Update learn, changes and SKILL.md",
+        "done": true
+      },
+      {
+        "text": "Script: accept a style per area",
+        "done": true
+      },
+      {
+        "text": "Script: report whose values were used",
+        "done": true
+      },
+      {
+        "text": "Script: list what the screen uses",
+        "done": true
+      },
+      {
+        "text": "Script: spot bright brand buttons",
+        "done": true
+      },
+      {
+        "text": "Build a screen with an unwritten style",
+        "done": true
+      },
+      {
+        "text": "Build the same screen with only color tokens",
+        "done": true
+      },
+      {
+        "text": "Refactor the first",
+        "done": true
+      },
+      {
+        "text": "Refactor the second",
+        "done": true
+      },
+      {
+        "text": "Make a restyled copy of the faulty test screen",
+        "done": true
+      },
+      {
+        "text": "Write tests for styles",
+        "done": true
+      },
+      {
+        "text": "Compare the accepted examples with before",
+        "done": true
+      },
+      {
+        "text": "Use every function in a browser",
+        "done": true
+      },
+      {
+        "text": "Try the skill in a fresh session on both",
+        "done": true
+      },
+      {
+        "text": "Open the pull request",
+        "done": false
+      }
+    ]
   }
 }

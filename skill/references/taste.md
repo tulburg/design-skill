@@ -2,7 +2,16 @@
 
 How the owner's tools and web apps should look, feel and work. Every check in this skill enforces an entry here.
 
-**Using it.** The values below are the default. In a project with its own design system, keep that project's fonts, sizes, colors and corners, and apply everything else. T-1 to T-4, T-12 and T-13 always apply.
+**Two layers.** The owner's taste decides how a tool works and how its parts relate. The project decides its look.
+
+| Always the owner's | The project's to set |
+|---|---|
+| T-1 to T-4: purpose, compact and even, one focus, every state | T-5 fonts, sizes, weights |
+| T-12 copy, T-13 no decoration | T-6 spacing steps |
+| The lines marked **In any style** in T-5 to T-11 | T-7 surfaces and shadows, T-8 corners |
+| Baseline function (FUN) | T-9 colors, T-10 control heights and icons, T-11 speed |
+
+The values in T-5 to T-11 are the **house values**: what an area gets when the project has no style there. How to tell, area by area: [checks.md](checks.md#whose-style).
 
 **When entries pull apart,** the lower number wins. Removing something beats styling it. Even spacing beats a value on the scale.
 
@@ -62,6 +71,7 @@ Hover, focus, pressed, disabled, loading, empty and error each have a deliberate
 - Use weight and color for importance before using size. Nothing goes above 600.
 - Section labels are in normal case, never spaced capitals: 12px, weight 500, `#71717a`.
 - Numbers that line up in a column use tabular figures.
+- **In any style:** few sizes, weight and color before size, labels quieter than what they label, numbers that line up.
 - **Why:** few sizes keep a dense screen calm, and a smaller scale leaves room for the content.
 - **Source:** Spill; D-9 for labels, picked from two samples (Spill itself uses capitals); unslop for tabular figures.
 
@@ -78,6 +88,7 @@ Hover, focus, pressed, disabled, loading, empty and error each have a deliberate
 | Card padding, all sides | 12 |
 | Sheet padding | 20 to 24 |
 
+- **In any style:** a short list of steps, matching sides, equal gaps, and tight.
 - **Why:** a short list of steps is what makes spacing look decided.
 - **Source:** Spill, with its stray 3, 5, 7, 9 and 14px values left out; Owner ("reduce the spacing", padding that did not match the component defaults).
 
@@ -93,6 +104,7 @@ Hover, focus, pressed, disabled, loading, empty and error each have a deliberate
 - Borders separate things. Shadows are only for what floats: bars, menus, sheets.
 - Shadows are soft and neutral: `0 4px 16px` at 6% for a bar, `0 12px 40px` at 10% for a sheet.
 - A shadow is never cut off by its container.
+- **In any style:** one way to separate cards, used throughout, and what floats is clearly on top.
 - **Why:** thin borders separate without taking space, and a shadow then really means "this is on top".
 - **Source:** Spill; Owner (reported a clipped shadow twice).
 
@@ -109,6 +121,7 @@ Hover, focus, pressed, disabled, loading, empty and error each have a deliberate
 
 - An inner corner is the outer corner minus the padding between them, and at least 4px.
 - Nothing looks rounder than the card it belongs with, pills aside.
+- **In any style:** few values, one per kind of element, and inner corners nest.
 - **Why:** corners that do not nest look like parts from different kits.
 - **Source:** Spill, reduced from about a dozen values to six; Owner (a chat box rounder than the spec card); unslop for the nesting rule.
 
@@ -129,6 +142,7 @@ Hover, focus, pressed, disabled, loading, empty and error each have a deliberate
 - **A title and its description differ clearly in color,** not only in size or weight.
 - Descriptions sit below the usual 4.5:1 contrast on purpose (about 3.4:1). So text the user must read to act or decide is never styled as a description.
 - Light and dark are both designed.
+- **In any style:** a title and its description differ clearly, each color has one meaning, and strong color is kept for the main action and what needs the user.
 - **Why:** when color is rare, one amber word is enough to say "this needs you".
 - **Source:** Spill; D-4, picked blind, then made slightly darker because it was "a bit too light". The dark description gray is Spill's, at a similar contrast (3.6:1).
 
@@ -138,6 +152,7 @@ Hover, focus, pressed, disabled, loading, empty and error each have a deliberate
 - Labels are 13px, weight 500.
 - One filled primary button, next to outlined or plain ones.
 - Icons are line icons from one set, 16px, or 12px beside 12px text, in the color of their text.
+- **In any style:** one height per row, one filled primary button, one icon set.
 - **Why:** one control height lets rows line up without adjusting anything.
 - **Source:** Spill.
 
@@ -154,6 +169,7 @@ Hover, focus, pressed, disabled, loading, empty and error each have a deliberate
 - Animate only transform, opacity and color, and name the properties.
 - Loops are only for work that is really in progress.
 - With reduced motion, movement goes and short fades stay.
+- **In any style:** nothing slow, nothing that loops without a reason, and reduced motion respected.
 - **Why:** motion should explain a change, and the user should never wait for it.
 - **Source:** Emil Kowalski for frequency, easing, press and origin; Spill for the durations and reduced motion; Owner (a message box that kept animating in and out).
 

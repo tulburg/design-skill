@@ -30,7 +30,7 @@ When two rules pull apart, the earlier one wins.
 
 - **Read [references/taste.md](references/taste.md) before touching a design.** It has the values and the reasons.
 - **Measure, do not guess.** `node scripts/measure.mjs <url | file.html | spill:S-1/ab-2>` reads the real numbers (Node 22 and Chrome; nothing to install).
-- **A project's own design system wins on exact values**: its fonts, sizes, colors and corners. Everything in the list above still applies. How to tell: [references/checks.md](references/checks.md).
+- **The project keeps its look.** Its design system, or a deliberate style already on the screen, decides fonts, sizes, colors, corners, surfaces, spacing steps, control heights, icons and motion speed. Each is decided separately, and the house values fill what is left. Everything in the list above applies in any style. How to tell: [references/checks.md](references/checks.md#whose-style).
 - **This skill stands alone.** Do not combine it with another design skill.
 - **Do not invent taste.** Areas marked open in the profile have no answer yet. Say what you chose and offer samples.
 

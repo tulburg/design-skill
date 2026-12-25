@@ -150,5 +150,119 @@
       "path": "docs/other-skills.md",
       "change": "new"
     }
+  ],
+  "S-7": [
+    {
+      "path": "skill/SKILL.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/taste.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/checks.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/checks-core.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/checks-look.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/checks-motion-copy.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/verify.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/refactor.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/learn.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/changes.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/scripts/measure.mjs",
+      "change": "changed"
+    },
+    {
+      "path": "skill/scripts/page.mjs",
+      "change": "changed"
+    },
+    {
+      "path": "examples/README.md",
+      "change": "changed"
+    },
+    {
+      "path": "README.md",
+      "change": "changed"
+    },
+    {
+      "path": "examples/repairs/paper-before.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/repairs/paper-after.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/repairs/paper-before.png",
+      "change": "new"
+    },
+    {
+      "path": "examples/repairs/paper-after.png",
+      "change": "new"
+    },
+    {
+      "path": "examples/repairs/paper-style.json",
+      "change": "new"
+    },
+    {
+      "path": "examples/repairs/teal-before.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/repairs/teal-after.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/repairs/teal-before.png",
+      "change": "new"
+    },
+    {
+      "path": "examples/repairs/teal-after.png",
+      "change": "new"
+    },
+    {
+      "path": "examples/repairs/teal-style.json",
+      "change": "new"
+    },
+    {
+      "path": "tests/style.test.mjs",
+      "change": "new"
+    },
+    {
+      "path": "tests/fixtures/invoices-planted-paper.html",
+      "change": "new"
+    },
+    {
+      "path": "tests/fixtures/paper-style.json",
+      "change": "new"
+    },
+    {
+      "path": "tests/fixtures/unknown-style.json",
+      "change": "new"
+    }
   ]
 }

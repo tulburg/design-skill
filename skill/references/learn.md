@@ -14,6 +14,8 @@ A correction the owner makes once should become a check, so they never make it t
 4. **Propose it.** Show the exact text that would change, and one other place it would catch.
 5. **Wait for a yes.** Nothing enters the profile or the checks without one. "Fix this" is not a yes to a new rule.
 
+A correction about one project's look (its color, its font, its corners) belongs to that project. Put it in the project's own tokens or notes, not in the skill.
+
 A one-off stays a one-off. If the owner says it only applies here, change nothing in the skill.
 
 ## When they agree

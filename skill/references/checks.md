@@ -26,13 +26,45 @@ The earlier one in this list wins:
 
 FUN-1 already allows for light descriptions (T-9), so the two do not conflict.
 
-## Projects with their own design system
+## Whose style
 
-A project has its own system when it has **defined tokens** (custom properties, a theme file, a Tailwind theme) **or a component library, and most of the screen uses them**. A few leftover styles, or a framework's untouched defaults, are not a system.
+The project sets its look, and the owner's taste sets the rest ([taste.md](taste.md)). Decide each area on its own, and take the first that exists:
 
-- **It has one:** pass its values to the script with `--system` (see [verify.md](verify.md)). "The profile's values" then means the project's. SPC-1 to SPC-3, PUR, HIE, STA, COP, DEC and FUN apply unchanged, except that gradients or type case that are clearly part of the brand are reported, not failed.
-- **It has none:** the profile's values apply.
-- **Unsure:** say so, and use the profile's values.
+1. **The project's design system:** defined tokens (custom properties, a theme file, a Tailwind theme) or a component library that most of the screen uses. Keep its values as they are.
+2. **A deliberate style on the screen:** see below. Keep it and make it consistent.
+3. **The house values** from the profile.
+
+So a project whose tokens are only colors keeps its colors and gets house values elsewhere.
+
+| Area | Script key | Checked against the chosen values |
+|---|---|---|
+| Type | `sizes`, `weights`, `families` | TYP-1, TYP-2, TYP-5 |
+| Color | `secondary` | COL-1, and the description color in FUN-1 |
+| Corners | `radii` | SUR-3 |
+| Surfaces and shadows | none | SUR-1 |
+| Spacing steps | `spacing` | SPC-4 |
+| Control heights | `heights` | CTL-1 |
+| Icons | none | CTL-2 |
+| Motion speed | `maxMs` | MOT-2 |
+
+Every other check is the same in any style.
+
+### Is it deliberate?
+
+`page.inUse` from the script shows what each area uses and how often. An area has a deliberate style when both are true:
+
+- **It is consistent.** One value, or a few with a job each, covers about four in five uses. The rest are the faults to fix.
+- **Someone chose it.** Other screens share it, it fits the product or its brand, or the owner says so.
+
+These are not a style: a framework's defaults, one-off values, and the look tools generate when nobody chose one (purple or a purple to blue gradient, a popular font, everything large and very round).
+
+**Unsure:** look at another screen of the project. Still unsure: use the house values for that area and say so in the report.
+
+### What a kept style still has to do
+
+- A deliberate style without a system stays compact: body text up to 14px, controls up to 40px, card padding up to 16px. Above that, use the nearest smaller value it already has, or the house value.
+- Change a style value only when it breaks something that is always the owner's, such as text nobody can read. Move it as little as needed, and say what changed and which check asked for it.
+- A brand's color on the primary button, its typeface, and rounder or sharper corners are never a fail. A gradient or capitals that are clearly part of the brand are reported, not failed.
 
 ## All checks
 

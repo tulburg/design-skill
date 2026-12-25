@@ -1,6 +1,6 @@
 # Examples
 
-Three screens refactored with the skill. Open `before.html` and `after.html` in a browser; both work. The "before" screens were written for this test, with common faults on purpose.
+Four screens refactored with the skill. The first three had no style of their own, so they got the house look. The last one is shown in two project styles, and keeps both. Open `before.html` and `after.html` in a browser; both work. The "before" screens were written for this test, with common faults on purpose.
 
 They are built for a desktop window. In a narrow one they stack, so nothing is cut off, but phone layouts are still an open question in the taste profile.
 
@@ -35,3 +35,26 @@ Every function below was used in a browser after the change.
 - **Removed:** the slogan, the emoji, the colored tag on every fact, and "normal" priority (only high and low are worth saying).
 - **Flow:** opening a ticket pushed the list around. Now the list stays and the ticket opens beside it. The message shows when its ticket is open, not in the list. A half-written reply is kept when you look at another ticket.
 - **Kept:** three mailboxes, search, refresh, read, reply, assign, resolve, reopen.
+
+## Repairs, in two styles
+
+The same app and the same faults, in two projects that look different.
+
+**Paper** has a clear style that was never written down: its typefaces, colors, square corners and 36px controls are used all over the screen. All four stay. Spacing, surfaces, icons and motion come from the house values.
+
+| Before | After |
+|---|---|
+| ![](repairs/paper-before.png) | ![](repairs/paper-after.png) |
+
+**Teal** defines only colors as tokens, and the rest was never chosen: 16px text, five different corners, 46 and 48px controls. The colors stay, and everything else gets the house values. A dark theme was added to suit its colors.
+
+| Before | After |
+|---|---|
+| ![](repairs/teal-before.png) | ![](repairs/teal-after.png) |
+
+- **Removed:** the slogan, the line that explains the form, and the two number cards, whose counts moved into the filter.
+- **Flow:** three buttons per job, two of them always disabled, became the one step that comes next, with undo.
+- **Kept:** add a job, filter by status, see what is due, start, mark ready, hand over.
+- **Fixed in both:** uneven padding and gaps, five filled buttons competing with "Add job", customer names in the same color as the bike, no hover or focus, and an "Error" box that did not say what was wrong.
+
+`paper-style.json` and `teal-style.json` are the values passed to the script with `--style`.

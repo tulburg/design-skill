@@ -1,6 +1,6 @@
 # Purpose, spacing, hierarchy and states
 
-The core. These apply in every project, whatever its design system. How to run checks and report them: [verify.md](verify.md).
+The core. These apply in every project, whatever its style. Only the steps in SPC-4 are the project's to set. How to run checks and report them: [verify.md](verify.md).
 
 ## PUR-1 Every element has a job
 
@@ -33,7 +33,7 @@ The core. These apply in every project, whatever its design system. How to run c
 - **Verify:** Script: `SPC-1`. For each hit, look at it. If it is one of the exceptions, say which.
 - **Pass:** A card with 12px on all sides.
 - **Fail:** A card with 12px left, 16px right.
-- **Fix:** Set both sides to the smaller step that still fits.
+- **Fix:** Set all sides to one step: 12px for a card, or the project's own card padding if it is 16px or less.
 
 ## SPC-2 Siblings are evenly spaced
 

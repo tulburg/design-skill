@@ -2,6 +2,8 @@
 
 One person's taste for tools and web apps, written so an agent can use it. Give it a design and it will tell you what is off, or refactor it until it is right.
 
+A project keeps its own look: its design system, or a style already on its screens, decides fonts, colors, corners and the like, one area at a time. The house values fill in the rest.
+
 It covers apps, dashboards, editors, settings, forms and tables. It does not cover landing pages, marketing sites, slides or brand work.
 
 ## What it does

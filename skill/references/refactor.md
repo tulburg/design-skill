@@ -6,7 +6,7 @@ Turn a design into what the owner likes, without losing anything it does.
 
 Before changing anything:
 
-1. Run [verify.md](verify.md). The fails are the work list.
+1. Run [verify.md](verify.md). The fails are the work list, and its *Style* line says what to keep.
 2. List every **function**: each thing a user can do or find out here, including ones behind menus, shortcuts, hover and empty or error states. Read the code as well as the screen.
 3. Save a screenshot as "before".
 
@@ -16,7 +16,7 @@ Put the design somewhere safe to change:
 |---|---|
 | A web app | The code, in place, on its own branch. Never the branch it is on now. Not a git project? Copy the files first. |
 | An HTML file | A copy beside it. |
-| A Spill design | A copy, as a new variant: `spill_design_duplicate` with `variant`. |
+| A Spill design | A copy, as a new variant: `spill.design.duplicate` with a `variant` (`spill help spill.design.duplicate`). |
 | A screenshot | A working HTML page that rebuilds it. |
 
 ## 2. Change it, large to small
@@ -31,6 +31,14 @@ Finish each step across the whole screen before the next.
 6. **Baseline** (FUN).
 
 Use the project's own components and tokens where it has them. Add no new dependency without asking.
+
+### Keeping its style
+
+The result should still look like the same product, only better made.
+
+- In the areas where the project has a style, use its values: move strays to the nearest one it already uses, and add no new ones unless something is missing, such as an error color. Pick that to suit the rest.
+- In the other areas, use the house values. Check that the two sit well together: a square project gets square menus too.
+- Change a style value only when a check that is always the owner's needs it, and list it in the report.
 
 ### Changing the flow
 
@@ -50,6 +58,7 @@ Anything about the design may change, including the steps of a task, without ask
 ## 4. Report
 
 ```
+Style: type, corners from the screen; color from theme.css. House: spacing, surfaces, controls, icons, motion.
 <Screen>: 11 must fails, now 0. 8 should fails, now 1.
 Before: <image>   After: <image>
 
@@ -58,6 +67,9 @@ Removed
 
 Flow
 - Approving took 3 steps (open, review tab, approve). Now 1: approve from the row, with undo.
+
+Style values changed
+- Description gray #b8b0a0 to #8c7f6c: too light to read (FUN-1).
 
 Fixed: PUR-1, SPC-1, SPC-3, HIE-2 ...
 Left: CTL-1, the date picker comes from a library.
