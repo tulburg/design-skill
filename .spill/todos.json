@@ -1,0 +1,117 @@
+{
+  "S-1": {
+    "at": "2026-12-25T20:25:28.121Z",
+    "items": [
+      {
+        "text": "Check Spill for icon, focus and motion values not yet covered",
+        "done": true
+      },
+      {
+        "text": "Write the order of importance and how to use the profile",
+        "done": true
+      },
+      {
+        "text": "Write entries 1 to 4: purpose, spacing, focus, states",
+        "done": true
+      },
+      {
+        "text": "Write entries 5 to 8: type, spacing steps, surfaces, radius",
+        "done": true
+      },
+      {
+        "text": "Write entries 9 to 13: color, controls, motion, copy, decoration",
+        "done": true
+      },
+      {
+        "text": "Add the dislikes and what each source contributed",
+        "done": true
+      },
+      {
+        "text": "Mark the areas with no source as open",
+        "done": true
+      },
+      {
+        "text": "Check every entry has a reason and a source",
+        "done": true
+      },
+      {
+        "text": "Check every value against Spill's styles and the decisions",
+        "done": true
+      }
+    ],
+    "quiet": true
+  },
+  "S-2": {
+    "at": "2026-12-25T20:25:28.125Z",
+    "items": [
+      {
+        "text": "Set the format, levels and order",
+        "done": false
+      },
+      {
+        "text": "Write purpose checks",
+        "done": false
+      },
+      {
+        "text": "Write spacing checks",
+        "done": false
+      },
+      {
+        "text": "Write hierarchy checks",
+        "done": false
+      },
+      {
+        "text": "Write state checks",
+        "done": false
+      },
+      {
+        "text": "Write type checks",
+        "done": false
+      },
+      {
+        "text": "Write surface, corner and color checks",
+        "done": false
+      },
+      {
+        "text": "Write control and decoration checks",
+        "done": false
+      },
+      {
+        "text": "Write motion checks",
+        "done": false
+      },
+      {
+        "text": "Write copy checks",
+        "done": false
+      },
+      {
+        "text": "Write baseline function checks",
+        "done": false
+      },
+      {
+        "text": "Say how to spot a project's own design system",
+        "done": false
+      },
+      {
+        "text": "List the rules left out, with reasons",
+        "done": false
+      },
+      {
+        "text": "Write a test for the format and coverage",
+        "done": false
+      },
+      {
+        "text": "Run the test",
+        "done": false
+      },
+      {
+        "text": "Plant three display-only elements and test the purpose check",
+        "done": false
+      },
+      {
+        "text": "Run two separate agents on one screen and compare",
+        "done": false
+      }
+    ]
+  }
+}

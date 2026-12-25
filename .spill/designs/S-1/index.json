@@ -1,0 +1,32 @@
+{
+  "next": 65,
+  "artboards": [
+    {
+      "id": "ab-13",
+      "title": "Card C, in between",
+      "variant": "C",
+      "width": "424px",
+      "height": "168px",
+      "created": "2026-12-25T20:12:38.321Z",
+      "status": "waiting"
+    },
+    {
+      "id": "ab-19",
+      "title": "Panel A",
+      "variant": "A",
+      "width": "504px",
+      "height": "392px",
+      "created": "2026-12-25T20:18:50.237Z",
+      "status": "waiting"
+    },
+    {
+      "id": "ab-42",
+      "title": "Panel B",
+      "variant": "B",
+      "width": "504px",
+      "height": "392px",
+      "created": "2026-12-25T20:18:51.045Z",
+      "status": "waiting"
+    }
+  ]
+}

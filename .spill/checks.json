@@ -1,0 +1,18 @@
+{
+  "S-1": {
+    "at": "2026-12-25T20:25:28.122Z",
+    "running": false,
+    "results": [
+      {
+        "name": "Entries 1 to 13 are in the profile, each with a reason and a source",
+        "pass": true,
+        "detail": "All 13 checked by script. Every color is in Spill's styles except the description gray you chose."
+      },
+      {
+        "name": "You read the profile and agree it describes your taste",
+        "pass": false,
+        "detail": "Waiting for you: read skill/references/taste.md. Not a fault, only you can pass this one."
+      }
+    ]
+  }
+}

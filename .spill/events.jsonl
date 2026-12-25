@@ -1,0 +1,124 @@
+{"at":"2026-12-25T20:01:02.994Z","actor":"claude","action":"connect","card":"-","detail":"claude-code connected"}
+{"at":"2026-12-25T20:02:09.384Z","actor":"user","action":"message","card":"-","detail":"Personal design skill for agents to use and re-use. A compilation of all checks agents can verify design against"}
+{"at":"2026-12-25T20:03:10.158Z","actor":"claude","action":"section","card":"SEC-1","detail":"Taste"}
+{"at":"2026-12-25T20:03:10.158Z","actor":"claude","action":"section","card":"SEC-2","detail":"Checks"}
+{"at":"2026-12-25T20:03:10.158Z","actor":"claude","action":"section","card":"SEC-3","detail":"Skill"}
+{"at":"2026-12-25T20:03:10.159Z","actor":"claude","action":"draft_spec","card":"S-1","detail":"Taste profile"}
+{"at":"2026-12-25T20:03:10.159Z","actor":"claude","action":"comment","card":"S-1","detail":"Checked before drafting: none related (first draft of the board)"}
+{"at":"2026-12-25T20:03:10.159Z","actor":"claude","action":"draft_spec","card":"S-2","detail":"Check format and catalog"}
+{"at":"2026-12-25T20:03:10.160Z","actor":"claude","action":"comment","card":"S-2","detail":"Checked before drafting: none related (first draft of the board)"}
+{"at":"2026-12-25T20:03:10.160Z","actor":"claude","action":"draft_spec","card":"S-3","detail":"Skill package"}
+{"at":"2026-12-25T20:03:10.160Z","actor":"claude","action":"comment","card":"S-3","detail":"Checked before drafting: none related (first draft of the board)"}
+{"at":"2026-12-25T20:03:10.161Z","actor":"claude","action":"draft_spec","card":"S-4","detail":"Verify a design"}
+{"at":"2026-12-25T20:03:10.161Z","actor":"claude","action":"comment","card":"S-4","detail":"Checked before drafting: none related (first draft of the board)"}
+{"at":"2026-12-25T20:03:10.161Z","actor":"claude","action":"draft_spec","card":"S-5","detail":"Refactor a design to my taste"}
+{"at":"2026-12-25T20:03:10.162Z","actor":"claude","action":"comment","card":"S-5","detail":"Checked before drafting: none related (first draft of the board)"}
+{"at":"2026-12-25T20:03:10.162Z","actor":"claude","action":"draft_spec","card":"S-6","detail":"Teach the skill from feedback"}
+{"at":"2026-12-25T20:03:10.162Z","actor":"claude","action":"comment","card":"S-6","detail":"Checked before drafting: none related (first draft of the board)"}
+{"at":"2026-12-25T20:03:10.163Z","actor":"claude","action":"ask","card":"Q-1","detail":"Which of your apps already look the way you want?"}
+{"at":"2026-12-25T20:03:10.163Z","actor":"claude","action":"ask","card":"Q-2","detail":"What bothers you most in a tool's interface?"}
+{"at":"2026-12-25T20:03:10.164Z","actor":"claude","action":"ask","card":"Q-3","detail":"How strict should the look be across projects?"}
+{"at":"2026-12-25T20:03:10.164Z","actor":"claude","action":"ask","card":"Q-4","detail":"How should checks be verified?"}
+{"at":"2026-12-25T20:03:10.164Z","actor":"claude","action":"ask","card":"Q-5","detail":"What will you hand the skill?"}
+{"at":"2026-12-25T20:03:10.165Z","actor":"claude","action":"ask","card":"Q-6","detail":"How far can a refactor go?"}
+{"at":"2026-12-25T20:03:10.165Z","actor":"claude","action":"ask","card":"Q-7","detail":"Which skill leads on tools and web apps?"}
+{"at":"2026-12-25T20:03:10.165Z","actor":"claude","action":"focus","card":"Q-1","detail":"discussing Q-1, Q-2, Q-3; next S-1, S-2: Your taste first: these three answers shape every check."}
+{"at":"2026-12-25T20:03:10.165Z","actor":"claude","action":"reply","card":"-","detail":"I drafted the board from your message and what you told me in chat: a skill for tools and web apps that can take any design and refactor it into what you like.\n\n**Six draft specs**\n- **S-1 Taste profile**: what you like and dislike, each entry with a source\n- **S-2 Check format and catalog**: the compiled checks, each with a way to verify it and a fix\n- **S-3 Skill package**: how agents load it in any project\n- **S-4 Verify a design**: run the checks and report, changing nothing\n- **S-5 Refactor a design**: verify, fix, verify again, without losing any function\n- **S-6 Teach the skill from feedback**: a correction becomes a check once you agree\n\n**Start with Q-1, Q-2 and Q-3.** They define the taste that every check is built from. Q-4 to Q-7 cover how the skill works.\n\nScreenshots of tools you love or dislike would help most. Send them here with a line on why.","thread":"2026-12-25T20:02:09.384Z"}
+{"at":"2026-12-25T20:03:23.686Z","actor":"user","action":"record","card":"D-1","detail":"answers Q-1: A. Spill"}
+{"at":"2026-12-25T20:03:44.341Z","actor":"user","action":"record","card":"D-2","detail":"answers Q-2: A, D, E. Wasted space: oversized padding, type and cards; Weak hierarchy: nothing says where to look first; Missing states: no hover, focus, loading or empty design"}
+{"at":"2026-12-25T20:04:06.122Z","actor":"user","action":"record","card":"D-3","detail":"answers Q-3: A. My exact values by default, but a project's own design system wins where it has one"}
+{"at":"2026-12-25T20:04:06.125Z","actor":"auto","action":"ready","card":"S-1","detail":"Ready to build: all questions answered"}
+{"at":"2026-12-25T20:05:49.971Z","actor":"user","action":"comment","card":"S-1","detail":"Most of important check is uinderstanding if things needs to be appear on the UI or not. No random dumping text on design just for display, things most be on the UI for a purpose\n\nAnother cue is that things must compact and spacing / padding must be even and well considered"}
+{"at":"2026-12-25T20:06:28.346Z","actor":"claude","action":"update","card":"S-1","detail":"body"}
+{"at":"2026-12-25T20:06:28.347Z","actor":"claude","action":"update","card":"S-2","detail":"body"}
+{"at":"2026-12-25T20:06:28.348Z","actor":"claude","action":"update","card":"S-5","detail":"body"}
+{"at":"2026-12-25T20:06:28.349Z","actor":"claude","action":"ask","card":"Q-8","detail":"Should small text be darker than Spill's?"}
+{"at":"2026-12-25T20:06:28.349Z","actor":"claude","action":"status","card":"S-1","detail":"draft -> discussing"}
+{"at":"2026-12-25T20:06:28.349Z","actor":"claude","action":"comment","card":"S-1","detail":"Agreed, and both are now at the top.\n\n- **Purpose** is requirement 1 and outranks everything else. In S-2 it is the first check: the agent must name the job of every element, and anything without one is removed. In S-5, removing comes before any styling.\n- **Compact and even spacing** is requirement 2, and the second check.\n\nI also filled in the rest from Spill's real styles and from corrections you made there (reduce the spacing, a chat box rounder than the card, clipped shadows, padding that did not match the component defaults).\n\nSpill has some drift, such as 13 or so different corner sizes, so I wrote the intended rule instead of copying every value. Please check requirements 5 to 12 for anything that is not you.\n\nOne thing needs your call before this can be built: **Q-8**, on text contrast."}
+{"at":"2026-12-25T20:06:28.349Z","actor":"claude","action":"comment","card":"S-2","detail":"Updated from D-2, D-3 and your comment on S-1: the purpose check runs first and compact, even spacing second. Your values are the default, and a project's own design system replaces the exact values but not those core checks."}
+{"at":"2026-12-25T20:06:28.350Z","actor":"claude","action":"comment","card":"S-5","detail":"Updated from your comment on S-1: a refactor now starts by removing what has no purpose, and lists what it removed and why."}
+{"at":"2026-12-25T20:06:28.350Z","actor":"claude","action":"focus","card":"S-1","detail":"discussing S-1, Q-8; next Q-4, S-2: Your taste profile, now with real values from Spill. Q-8 is the last thing holding it."}
+{"at":"2026-12-25T20:09:05.197Z","actor":"user","action":"redirect","card":"Q-8","detail":"Can you show me a visual design of this, two cards with title, subtitle and cat and let me choose which i prefer blindly and that will decide. Again this is all about my personal taste"}
+{"at":"2026-12-25T20:10:08.709Z","actor":"claude","action":"design","card":"S-1","detail":"created artboard ab-1 \"Card A\" (variant A)"}
+{"at":"2026-12-25T20:10:08.739Z","actor":"claude","action":"design","card":"S-1","detail":"added to ab-1: n-2"}
+{"at":"2026-12-25T20:10:09.513Z","actor":"claude","action":"design","card":"S-1","detail":"created artboard ab-7 \"Card B\" (variant B)"}
+{"at":"2026-12-25T20:10:09.547Z","actor":"claude","action":"design","card":"S-1","detail":"added to ab-7: n-8"}
+{"at":"2026-12-25T20:10:23.044Z","actor":"claude","action":"update","card":"Q-8","detail":"title, body"}
+{"at":"2026-12-25T20:10:23.044Z","actor":"claude","action":"comment","card":"Q-8","detail":"Rewritten as a blind pick, as you asked. Two cards with a title, subtitle and button are on S-1. I removed my recommendation and the contrast numbers. Your taste decides this, not the usual contrast minimum; once you pick, I will say which was which and write the rule."}
+{"at":"2026-12-25T20:10:23.045Z","actor":"claude","action":"focus","card":"Q-8","detail":"discussing Q-8, S-1; next Q-4, Q-5, Q-6, Q-7: Blind pick: compare cards A and B on S-1, then answer Q-8."}
+{"at":"2026-12-25T20:10:38.650Z","actor":"user","action":"record","card":"D-4","detail":"answers Q-8: A. Card A"}
+{"at":"2026-12-25T20:10:38.653Z","actor":"auto","action":"ready","card":"S-1","detail":"Ready to build: all questions answered"}
+{"at":"2026-12-25T20:11:09.824Z","actor":"claude","action":"update","card":"S-1","detail":"body"}
+{"at":"2026-12-25T20:11:09.825Z","actor":"claude","action":"update","card":"S-2","detail":"body"}
+{"at":"2026-12-25T20:11:09.825Z","actor":"claude","action":"comment","card":"S-1","detail":"You picked **Card A**, the lighter one: Spill's own faint gray, `#a1a1aa`. Card B was the darker `#71717a`. I had recommended darker, and your taste says otherwise, so light secondary text is now a rule (requirement 9).\n\nThe trade-off: at 2.6:1 it is below the usual 4.5:1 minimum, so some people will struggle to read it. The rule therefore covers only text nobody needs in order to act.\n\nNothing is blocking this spec now. If requirements 1 to 12 read like you, press **Build**."}
+{"at":"2026-12-25T20:11:09.825Z","actor":"claude","action":"comment","card":"S-2","detail":"Updated from D-4: secondary text is exempt from the 4.5:1 contrast check. Titles, body text, controls and anything needed to act are not."}
+{"at":"2026-12-25T20:11:09.826Z","actor":"claude","action":"focus","card":"S-1","detail":"discussing S-1; next Q-4, Q-5, Q-6, Q-7: S-1 is ready for your Build. Q-4 to Q-7 unlock the rest."}
+{"at":"2026-12-25T20:11:55.784Z","actor":"user","action":"comment","card":"S-1","detail":"It was still a bit too light, but i personally prefer a clear color difference from title to description"}
+{"at":"2026-12-25T20:12:38.321Z","actor":"claude","action":"design","card":"S-1","detail":"created artboard ab-13 \"Card C, in between\" (variant C)"}
+{"at":"2026-12-25T20:12:38.379Z","actor":"claude","action":"design","card":"S-1","detail":"added to ab-13: n-14"}
+{"at":"2026-12-25T20:12:39.137Z","actor":"claude","action":"update","card":"S-1","detail":"body"}
+{"at":"2026-12-25T20:12:39.138Z","actor":"claude","action":"update","card":"S-2","detail":"body"}
+{"at":"2026-12-25T20:12:39.138Z","actor":"claude","action":"comment","card":"S-1","detail":"Got it: a clear color difference between title and description, but not as light as Card A.\n\n- The rule in requirement 9 is now about that difference. A title and its description in nearly the same color fails the check in S-2.\n- The description gray is now `#8a8a93`, between Card A and Card B. I drew it as **Card C** in this spec's designs, next to the other two.\n\nIf Card C looks right, press **Build**. If not, tell me lighter or darker here."}
+{"at":"2026-12-25T20:12:39.138Z","actor":"claude","action":"comment","card":"S-2","detail":"Updated from your comment on S-1: a title and description too close in color now fails, and secondary text is checked against the new in-between gray."}
+{"at":"2026-12-25T20:13:56.966Z","actor":"user","action":"record","card":"D-5","detail":"answers Q-4: A. A script measures what it can, the agent judges the rest"}
+{"at":"2026-12-25T20:13:56.968Z","actor":"auto","action":"ready","card":"S-2","detail":"Ready to build: all questions answered"}
+{"at":"2026-12-25T20:14:30.662Z","actor":"claude","action":"update","card":"S-2","detail":"body"}
+{"at":"2026-12-25T20:14:30.663Z","actor":"claude","action":"update","card":"S-4","detail":"body"}
+{"at":"2026-12-25T20:14:30.663Z","actor":"claude","action":"comment","card":"S-2","detail":"Updated from D-5: every check is now marked measured or judged. Nothing blocks this spec, but it is best built after S-1, since each check points at a profile entry."}
+{"at":"2026-12-25T20:14:30.663Z","actor":"claude","action":"comment","card":"S-4","detail":"Updated from D-5: a script does the measuring and the agent does the judging. Still waiting on Q-5, what you will hand the skill."}
+{"at":"2026-12-25T20:14:30.663Z","actor":"claude","action":"focus","card":"S-1","detail":"discussing S-1, Q-5, Q-6, Q-7; next S-2, S-4: S-1 is ready for your Build. Q-5 to Q-7 unlock S-3, S-4 and S-5."}
+{"at":"2026-12-25T20:15:09.600Z","actor":"user","action":"redirect","card":"Q-7","detail":"this skill is isolated, it must replace all other design skills, but i will say learn from unslop and Emil Kawalski"}
+{"at":"2026-12-25T20:15:56.690Z","actor":"user","action":"record","card":"D-6","detail":"answers Q-5: A, B, D. A web app's code, running locally; Screenshots or images; Designs drawn in Spill"}
+{"at":"2026-12-25T20:15:56.692Z","actor":"auto","action":"ready","card":"S-4","detail":"Ready to build: all questions answered"}
+{"at":"2026-12-25T20:16:11.598Z","actor":"user","action":"record","card":"D-7","detail":"answers Q-6: C. Everything, including how tasks flow"}
+{"at":"2026-12-25T20:16:11.600Z","actor":"auto","action":"ready","card":"S-5","detail":"Ready to build: all questions answered"}
+{"at":"2026-12-25T20:17:07.123Z","actor":"claude","action":"record","card":"D-8","detail":"answers Q-7: This skill stands alone and replaces the other design skills, and learns from unslop and Emil Kowalski"}
+{"at":"2026-12-25T20:17:07.124Z","actor":"auto","action":"ready","card":"S-3","detail":"Ready to build: all questions answered"}
+{"at":"2026-12-25T20:17:07.125Z","actor":"claude","action":"update","card":"S-1","detail":"body"}
+{"at":"2026-12-25T20:17:07.125Z","actor":"claude","action":"update","card":"S-2","detail":"body"}
+{"at":"2026-12-25T20:17:07.125Z","actor":"claude","action":"update","card":"S-3","detail":"body"}
+{"at":"2026-12-25T20:17:07.126Z","actor":"claude","action":"update","card":"S-4","detail":"body"}
+{"at":"2026-12-25T20:17:07.126Z","actor":"claude","action":"update","card":"S-5","detail":"body"}
+{"at":"2026-12-25T20:17:07.126Z","actor":"claude","action":"ask","card":"Q-9","detail":"How should small section labels look?"}
+{"at":"2026-12-25T20:17:07.127Z","actor":"claude","action":"comment","card":"S-1","detail":"Updated after reading unslop and Emil Kowalski's skill. Changed: requirements 5, 8, 11 and 12, plus the new 13 and 14. Most of it was already true of Spill.\n\nWhere they disagreed with you, I kept yours: weights 500 and 600 (unslop prefers 400 and 500) and the light description gray (unslop keeps small text near 4.5:1). Capitals for small labels are the open one, in **Q-9**."}
+{"at":"2026-12-25T20:17:07.127Z","actor":"claude","action":"comment","card":"S-2","detail":"Updated from your answer to Q-7: suitable checks from unslop and Emil Kowalski go into the catalog, in our own words and credited."}
+{"at":"2026-12-25T20:17:07.127Z","actor":"claude","action":"comment","card":"S-3","detail":"Rewritten from your answer to Q-7. **Please check requirement 7 before pressing Build**: it turns off `landing-page-design`, `tastemaker` and `unslop` once this skill passes its checks. Nothing is deleted. This skill does not cover landing pages, so you would have no skill for those. If you want to keep `landing-page-design` for marketing pages, say so here."}
+{"at":"2026-12-25T20:17:07.127Z","actor":"claude","action":"comment","card":"S-4","detail":"Updated from D-6: running web apps, images and Spill designs. Paper is out for now."}
+{"at":"2026-12-25T20:17:07.127Z","actor":"claude","action":"comment","card":"S-5","detail":"Updated from D-6 and D-7: a refactor may change the task flow without asking. I added two guards, requirements 5 and 6: every task still works, and deleting, paying, sending or publishing keeps its confirmation or undo."}
+{"at":"2026-12-25T20:17:07.127Z","actor":"claude","action":"focus","card":"Q-9","detail":"discussing Q-9, S-1; next S-2, S-4, S-5, S-3: Q-9 is the last open question. Suggested build order: S-1, S-2, S-4, S-5, S-3, S-6."}
+{"at":"2026-12-25T20:17:45.275Z","actor":"user","action":"redirect","card":"Q-9","detail":"Give a sample design for me to decide"}
+{"at":"2026-12-25T20:18:50.208Z","actor":"claude","action":"design","card":"S-1","detail":"deleted ab-1, ab-7"}
+{"at":"2026-12-25T20:18:50.238Z","actor":"claude","action":"design","card":"S-1","detail":"created artboard ab-19 \"Panel A\" (variant A)"}
+{"at":"2026-12-25T20:18:50.267Z","actor":"claude","action":"design","card":"S-1","detail":"added to ab-19: n-20"}
+{"at":"2026-12-25T20:18:51.045Z","actor":"claude","action":"design","card":"S-1","detail":"created artboard ab-42 \"Panel B\" (variant B)"}
+{"at":"2026-12-25T20:18:51.079Z","actor":"claude","action":"design","card":"S-1","detail":"added to ab-42: n-43"}
+{"at":"2026-12-25T20:19:03.022Z","actor":"claude","action":"update","card":"Q-9","detail":"title, body"}
+{"at":"2026-12-25T20:19:03.022Z","actor":"claude","action":"comment","card":"Q-9","detail":"Drawn as you asked: Panel A and Panel B are on S-1. They replace the first two gray cards, since Q-8 is settled. Card C, with the in-between gray, is still there, and both panels use that gray for \"Edited 2 hours ago\"."}
+{"at":"2026-12-25T20:19:03.022Z","actor":"claude","action":"update","card":"S-6","detail":"body"}
+{"at":"2026-12-25T20:19:03.022Z","actor":"claude","action":"comment","card":"S-6","detail":"Added requirement 5 from how you answered Q-8 and Q-9: open taste questions come as drawn samples to pick from, not descriptions."}
+{"at":"2026-12-25T20:19:03.023Z","actor":"claude","action":"focus","card":"Q-9","detail":"discussing Q-9, S-1; next S-2, S-4, S-5, S-3: Compare Panel A and Panel B on S-1, then answer Q-9. It is the last open question."}
+{"at":"2026-12-25T20:19:47.975Z","actor":"user","action":"record","card":"D-9","detail":"answers Q-9: B. Panel B"}
+{"at":"2026-12-25T20:19:47.981Z","actor":"auto","action":"ready","card":"S-1","detail":"Ready to build: all questions answered"}
+{"at":"2026-12-25T20:20:29.181Z","actor":"claude","action":"update","card":"S-1","detail":"body"}
+{"at":"2026-12-25T20:20:29.182Z","actor":"claude","action":"update","card":"S-2","detail":"body"}
+{"at":"2026-12-25T20:20:29.182Z","actor":"claude","action":"comment","card":"S-1","detail":"Panel B it is: section labels in normal case (requirement 5). This is one place where your taste differs from Spill as it is today.\n\nNothing is open now. If the requirements read like you, press **Build** and I will write the profile."}
+{"at":"2026-12-25T20:20:29.182Z","actor":"claude","action":"focus","card":"S-1","detail":"discussing S-1; next S-2, S-4, S-5, S-3, S-6: Every question is answered. S-1 is ready for your Build, then the rest in this order."}
+{"at":"2026-12-25T20:22:42.219Z","actor":"user","action":"status","card":"S-1","detail":"discussing -> queued"}
+{"at":"2026-12-25T20:22:44.490Z","actor":"user","action":"status","card":"S-2","detail":"draft -> queued"}
+{"at":"2026-12-25T20:22:45.671Z","actor":"user","action":"status","card":"S-6","detail":"draft -> queued"}
+{"at":"2026-12-25T20:22:47.021Z","actor":"user","action":"status","card":"S-3","detail":"draft -> queued"}
+{"at":"2026-12-25T20:22:48.283Z","actor":"user","action":"status","card":"S-4","detail":"draft -> queued"}
+{"at":"2026-12-25T20:22:49.483Z","actor":"user","action":"status","card":"S-5","detail":"draft -> queued"}
+{"at":"2026-12-25T20:23:17.517Z","actor":"user","action":"message","card":"-","detail":"Don’t forget to create the private repo on GitHub and add necessary readme with proper skill instructions"}
+{"at":"2026-12-25T20:24:36.624Z","actor":"claude","action":"reply","card":"-","detail":"Will do. I am building all six specs now, then I will create a **private** `design-skill` repo on your GitHub with a README covering what the skill does, how to install it and how to use it.\n\nI am building S-3 last instead of fourth: it packages S-4 and S-5 and turns the other design skills off, so those need to work first.","thread":"2026-12-25T20:23:17.517Z"}
+{"at":"2026-12-25T20:24:36.627Z","actor":"claude","action":"status","card":"S-1","detail":"queued -> active"}
+{"at":"2026-12-25T20:24:36.627Z","actor":"claude","action":"steps_planned","card":"S-1","detail":"0 of 9"}
+{"at":"2026-12-25T20:24:36.628Z","actor":"claude","action":"focus","card":"S-1","detail":"discussing S-1; next S-2, S-6, S-4, S-5, S-3: Building the taste profile."}
+{"at":"2026-12-25T20:25:28.121Z","actor":"claude","action":"steps_done","card":"S-1","detail":"9 of 9\n1. Check Spill for icon, focus and motion values not yet covered\n2. Write the order of importance and how to use the profile\n3. Write entries 1 to 4: purpose, spacing, focus, states\n4. Write entries 5 to 8: type, spacing steps, surfaces, radius\n5. Write entries 9 to 13: color, controls, motion, copy, decoration\n6. Add the dislikes and what each source contributed\n7. Mark the areas with no source as open\n8. Check every entry has a reason and a source\n9. Check every value against Spill's styles and the decisions"}
+{"at":"2026-12-25T20:25:28.122Z","actor":"claude","action":"files","card":"S-1","detail":"new skill/references/taste.md"}
+{"at":"2026-12-25T20:25:28.122Z","actor":"claude","action":"checks","card":"S-1","detail":"1 of 2 passed; You read the profile and agree it describes your taste failed"}
+{"at":"2026-12-25T20:25:28.122Z","actor":"claude","action":"comment","card":"S-1","detail":"Reqs 1-15 done. The profile is in `skill/references/taste.md`.\n\nTwo things to know:\n- Tables, charts, long forms and phone layouts have no source yet, so they are listed as **open** instead of guessed.\n- The last acceptance check is yours: read it and tell me here if anything is not you."}
+{"at":"2026-12-25T20:25:28.123Z","actor":"claude","action":"status","card":"S-1","detail":"active -> done"}
+{"at":"2026-12-25T20:25:28.125Z","actor":"claude","action":"status","card":"S-2","detail":"queued -> active"}
+{"at":"2026-12-25T20:25:28.125Z","actor":"claude","action":"steps_planned","card":"S-2","detail":"0 of 17"}
+{"at":"2026-12-25T20:25:28.126Z","actor":"claude","action":"focus","card":"S-2","detail":"discussing S-2; next S-6, S-4, S-5, S-3: Building the check catalog."}

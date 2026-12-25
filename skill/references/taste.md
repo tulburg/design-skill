@@ -1,0 +1,186 @@
+# Taste profile
+
+How the owner's tools and web apps should look, feel and work. Every check in this skill enforces an entry here.
+
+**Using it.** The values below are the default. In a project with its own design system, keep that project's fonts, sizes, colors and corners, and apply everything else. T-1 to T-4, T-12 and T-13 always apply.
+
+**When entries pull apart,** the lower number wins. Removing something beats styling it. Even spacing beats a value on the scale.
+
+**Sources.** D-n is a decision the owner made on the project board. "Owner" is something they wrote there or while correcting Spill. Spill is the owner's app, picked as the one that already looks right (D-1). unslop and Emil Kowalski's skill fill gaps (D-8), and lose wherever they disagree with the owner.
+
+---
+
+## T-1 Purpose comes first
+
+Everything on screen has a job: it helps the user decide, act, or know the state of something. Text, labels, counts, badges, icons and boxes that are only there to be seen are removed.
+
+- **Test:** finish the sentence "Without this, the user could not ...". If the only ending is "see it", remove it.
+- **Also remove:** anything the screen already says elsewhere, and helper text that explains an obvious control.
+- **Why:** each extra thing makes the useful things harder to find.
+- **Source:** Owner, who called it the most important check: nothing goes on the UI just for display.
+
+## T-2 Compact and even
+
+Spacing is tight and considered. Matching sides get matching padding, siblings get equal gaps, and one component has one padding everywhere it appears.
+
+- Space inside a group is smaller than space between groups.
+- Space is there to group or separate. Space that does neither is waste.
+- **Why:** a tool is used all day. Tight layouts show more at once, and even ones read faster.
+- **Source:** Owner ("compact", "spacing and padding must be even and well considered"); D-2, which names oversized padding, type and cards.
+
+## T-3 One place to look first
+
+Each screen has one clear focus and one primary action. Finished and inactive things are muted. Strong color is kept for what needs the user.
+
+- **Test:** squint. One thing should still stand out, and it should be the thing the user came for.
+- **Why:** when everything is loud, the user has to read the whole screen to find their next step.
+- **Source:** D-2 (weak hierarchy); Spill, where finished cards fade and open questions do not.
+
+## T-4 Every state is designed
+
+Hover, focus, pressed, disabled, loading, empty and error each have a deliberate look.
+
+- An empty state says what belongs here and offers the action that fills it.
+- An error says what went wrong and what to do about it.
+- A disabled control says why, next to it, when the reason is not obvious.
+- Focus is a visible 3px ring in the focus color.
+- **Why:** a screen with no reaction or no empty state feels broken exactly when the user is unsure.
+- **Source:** D-2 (missing states); Spill for the focus ring and for giving the reason beside a disabled button.
+
+## T-5 Type
+
+| Use | Size / line | Weight |
+|---|---|---|
+| Counts and tight meta | 11 / 16 | 500 |
+| Descriptions, meta, pills, section labels | 12 / 16 | 400 to 500 |
+| Body, controls, rows | 13 / 18 | 400 to 500 |
+| Card and row titles | 14 / 20 | 600 |
+| Panel titles | 15 / 20 | 600 |
+| Sheet or page title | 24 / 30 | 600 |
+
+- Geist for the interface. Geist Mono for IDs, counts, times and keys. Fall back to the system fonts.
+- Use weight and color for importance before using size. Nothing goes above 600.
+- Section labels are in normal case, never spaced capitals: 12px, weight 500, `#71717a`.
+- Numbers that line up in a column use tabular figures.
+- **Why:** few sizes keep a dense screen calm, and a smaller scale leaves room for the content.
+- **Source:** Spill; D-9 for labels, picked from two samples (Spill itself uses capitals); unslop for tabular figures.
+
+## T-6 Spacing steps
+
+2, 4, 6, 8, 10, 12, 16, 20, 24. For page-level space only: 32, 40, 48, 64.
+
+| Use | Value |
+|---|---|
+| Icon to its label | 6 to 8 |
+| Title to its description | 2 |
+| Between related items | 4 to 8 |
+| Between rows of a card | 10 |
+| Card padding, all sides | 12 |
+| Sheet padding | 20 to 24 |
+
+- **Why:** a short list of steps is what makes spacing look decided.
+- **Source:** Spill, with its stray 3, 5, 7, 9 and 14px values left out; Owner ("reduce the spacing", padding that did not match the component defaults).
+
+## T-7 Surfaces
+
+| Role | Light | Dark |
+|---|---|---|
+| Canvas | `#f6f6f4` | `#111113` |
+| Card, bar, sheet | `#ffffff` | `#1a1a1d` |
+| Inset area | `#f4f4f5` | `#232327` |
+| Border, 1px | `#e4e4e7` | `#2c2c31` |
+
+- Borders separate things. Shadows are only for what floats: bars, menus, sheets.
+- Shadows are soft and neutral: `0 4px 16px` at 6% for a bar, `0 12px 40px` at 10% for a sheet.
+- A shadow is never cut off by its container.
+- **Why:** thin borders separate without taking space, and a shadow then really means "this is on top".
+- **Source:** Spill; Owner (reported a clipped shadow twice).
+
+## T-8 Corners
+
+| Use | Radius |
+|---|---|
+| Small tags, keys | 4 |
+| Small controls | 6 |
+| Buttons, inputs, options | 8 |
+| Cards, bars, menus | 12 |
+| Sheets, dialogs | 16 |
+| Pills, dots | full |
+
+- An inner corner is the outer corner minus the padding between them, and at least 4px.
+- Nothing looks rounder than the card it belongs with, pills aside.
+- **Why:** corners that do not nest look like parts from different kits.
+- **Source:** Spill, reduced from about a dozen values to six; Owner (a chat box rounder than the spec card); unslop for the nesting rule.
+
+## T-9 Color carries meaning
+
+| Role | Light | Dark |
+|---|---|---|
+| Titles, body, primary button | `#18181b` | `#f4f4f5` |
+| Supporting body text | `#3f3f46` | `#d4d4d8` |
+| Section labels | `#71717a` | `#a1a1aa` |
+| Descriptions, times, authors | `#8a8a93` | `#71717a` |
+| Needs you | `#b45309` | `#fbbf24` |
+| Done | `#15803d` | `#4ade80` |
+| Focus, selection | `#6366f1` | `#818cf8` |
+| Problem | `#b91c1c` | `#f87171` |
+
+- A color appears only where it means something. The primary action is near-black, not a hue.
+- **A title and its description differ clearly in color,** not only in size or weight.
+- Descriptions sit below the usual 4.5:1 contrast on purpose (about 3.4:1). So text the user must read to act or decide is never styled as a description.
+- Light and dark are both designed.
+- **Why:** when color is rare, one amber word is enough to say "this needs you".
+- **Source:** Spill; D-4, picked blind, then made slightly darker because it was "a bit too light". The dark description gray is Spill's, at a similar contrast (3.6:1).
+
+## T-10 Controls
+
+- Buttons, inputs and bars are 32 to 36px high. Small controls inside a row may be 24 to 28px.
+- Labels are 13px, weight 500.
+- One filled primary button, next to outlined or plain ones.
+- Icons are line icons from one set, 16px, or 12px beside 12px text, in the color of their text.
+- **Why:** one control height lets rows line up without adjusting anything.
+- **Source:** Spill.
+
+## T-11 Motion
+
+| Used | Motion |
+|---|---|
+| From the keyboard, or all day | None |
+| Often: hover, press, selection | 120 to 150ms |
+| Sometimes: menus, sheets | 150 to 200ms |
+
+- Starts fast and settles: `cubic-bezier(0.23, 1, 0.32, 1)`. Never ease-in.
+- Buttons press in slightly (`scale(0.97)`). Menus grow from the control that opened them, starting at 0.95 or more, never from 0.
+- Animate only transform, opacity and color, and name the properties.
+- Loops are only for work that is really in progress.
+- With reduced motion, movement goes and short fades stay.
+- **Why:** motion should explain a change, and the user should never wait for it.
+- **Source:** Emil Kowalski for frequency, easing, press and origin; Spill for the durations and reduced motion; Owner (a message box that kept animating in and out).
+
+## T-12 Copy
+
+- Plain and specific. It names the thing and says what to do next.
+- Buttons are verbs: "Build", "Send invoice". Labels and buttons have no closing period.
+- No filler, hype, greetings or exclamation marks.
+- A change says what it is compared with: "3 fewer than last month".
+- **Why:** the words are most of a tool's interface. Vague ones cost a click to understand.
+- **Source:** the owner's writing rules for their projects; unslop for comparisons and hype.
+
+## T-13 No decoration
+
+No gradients between colors, gradient text, glows, colored shadows, blurred blobs, sparkles, emoji as icons, or badges that carry no news.
+
+- Stat cards hold a number, its label and its change. No tiny charts to fill them.
+- **Why:** decoration spends attention and gives nothing back. It is T-1 applied to looks.
+- **Source:** T-1; D-8, from unslop.
+
+---
+
+## Open
+
+Nothing the owner has said or picked covers these yet. Do not present a guess as their taste. Follow T-1 to T-4, say what you chose, and offer it as a sample to pick from (see [learn.md](learn.md)).
+
+- Data tables: row height, dividers, selection
+- Charts
+- Long forms
+- Phone layouts
