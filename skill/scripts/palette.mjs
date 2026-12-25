@@ -3,13 +3,13 @@
 // It only prints; it changes no file. Needs Node 22 or later. No packages.
 import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { contrast, distance, fromOklch, oklch } from "./color.mjs";
+import { contrast, fromOklch, oklch } from "./color.mjs";
 
 const HELP = `palette.mjs <brand color, such as #0f6674> [--css]
 
   Prints the palette and its contrasts as JSON, or as custom properties with --css.`;
 
-// The status colors of the house (references/taste.md, T-9).
+// The status colors of the house, for a project that has none (references/taste.md, T-9).
 export const STATUS = {
   light: { needs: "#b45309", done: "#15803d", problem: "#b91c1c" },
   dark: { needs: "#fbbf24", done: "#4ade80", problem: "#f87171" },
@@ -55,7 +55,6 @@ export function palette(brand) {
     contrasts.push({ pair: "title to description (HIE-3)", contrast: apart, needs: 3, ok: apart >= 3 });
     const notes = [];
     if (contrast(p.brand, p.card) < 3) notes.push("The brand color is faint on a card. Give brand buttons a border in brandText, or use them only with their label.");
-    if (!gray) for (const s of ["needs", "done", "problem"]) if (distance(p.brandText, p[s]) < 0.1) notes.push(`The brand looks like "${s}" (${distance(p.brandText, p[s]).toFixed(2)} apart). Keep it to buttons and selection, and always write the status out.`);
     out[theme] = { colors: p, contrasts, notes };
   }
   return out;

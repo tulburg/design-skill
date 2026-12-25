@@ -234,3 +234,7 @@
 {"at":"2026-12-25T21:28:43.303Z","actor":"claude","action":"comment","card":"S-8","detail":"Reqs 1-6 done. What your samples did not show (selected rows, scrolling, long names, errors, narrow windows) follows the existing profile and is marked so in T-14 and T-15. **Do the parts table and the supplier form look right to you?**"}
 {"at":"2026-12-25T21:28:43.305Z","actor":"claude","action":"status","card":"S-8","detail":"active -> done"}
 {"at":"2026-12-25T21:28:43.305Z","actor":"claude","action":"focus","card":"Q-13","detail":"next Q-13: Color, motion, tables and forms are built. Waiting for your pick on status colors."}
+{"at":"2026-12-25T22:45:14.085Z","actor":"claude","action":"comment","card":"Q-13","detail":"The user in chat: \"each design system should come with their own status color, we don't want to be too nitpicky\". So neither A nor B. Status colors are the project's to set, and the check that compared them (COL-4) is removed."}
+{"at":"2026-12-25T22:45:14.086Z","actor":"claude","action":"status","card":"Q-13","detail":"open -> dropped"}
+{"at":"2026-12-25T22:45:14.086Z","actor":"claude","action":"comment","card":"S-10","detail":"Changed after your correction: status colors belong to each design system, so COL-4 is removed. The skill no longer compares them or suggests others."}
+{"at":"2026-12-25T22:45:14.088Z","actor":"claude","action":"focus","card":"-","detail":"cleared"}

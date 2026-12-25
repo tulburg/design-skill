@@ -511,7 +511,7 @@ export function measurePage(cfg) {
   };
 
   // Colors in use, and small colored marks with no words: measure.mjs compares them.
-  const colorUse = (list) => { const m = new Map(); for (const [e, c] of list) if (c[3] > 0.6) m.has(hex(c)) ? m.get(hex(c)).count++ : m.set(hex(c), { hex: hex(c), count: 1, strong: chroma(c) > 40, where: where(e) }); return [...m.values()]; };
+  const colorUse = (list) => { const m = new Map(); for (const [e, c] of list) if (c[3] > 0.6) m.has(hex(c)) ? m.get(hex(c)).count++ : m.set(hex(c), { hex: hex(c), count: 1, where: where(e) }); return [...m.values()]; };
   const marks = els.filter((e) => { const r = rect(e), c = rgba(css(e).backgroundColor); return r.width <= 16 && r.height <= 16 && c[3] > 0.6 && chroma(c) > 40 && !e.matches(CONTROL) && !e.textContent.trim(); });
   const colorsUsed = {
     text: colorUse(texts.filter((e) => !off(e)).map((e) => [e, rgba(css(e).color)])),

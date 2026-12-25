@@ -78,6 +78,7 @@ Passed: 36 checks.
 - Each fail has its ID, where it is, what was found and the fix. Give the measured value when there is one.
 - Within a level, put first the fix that improves the screen most.
 - **It passes only when no must check fails or could not be verified.**
+- **Do not nitpick.** Leave out a should fail that the user of the screen would not notice, and count it as passed. The project's own choices are not faults.
 - One problem is one thing to fix. Report it once, under the check that comes first in the order, unless a check says otherwise. Two faults in one element that need two fixes are two problems.
 
 ## Images

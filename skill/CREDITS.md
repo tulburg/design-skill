@@ -10,4 +10,4 @@ Adapted: whether something should animate, easing and durations, press feedback,
 
 What was left out, and why: [references/left-out.md](references/left-out.md).
 
-Color math in `scripts/color.mjs`: OKLab by Bjorn Ottosson (https://bottosson.github.io/posts/oklab/), and the color blindness model of Machado, Oliveira and Fernandes (2009).
+Color math in `scripts/color.mjs`: OKLab by Bjorn Ottosson (https://bottosson.github.io/posts/oklab/).

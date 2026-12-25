@@ -143,7 +143,7 @@ Hover, focus, pressed, disabled, loading, empty and error each have a deliberate
 - **Grays** are a ladder of lightness: text 0.21, supporting 0.37, label 0.55, description 0.64, border 0.92, canvas 0.97. In dark: 0.97, 0.87, 0.71, 0.55, 0.30, 0.18. They may lean slightly toward the brand's hue (strength up to 0.014), all by the same hue.
 - **Hover and press** are two equal steps of 0.045 in lightness, in one direction.
 - **Dark is built, not inverted.** Surfaces get lighter as they come forward: canvas 0.18, card 0.22, inset 0.26. Strong colors get lighter and a little calmer. Each role keeps its contrast.
-- **Status colors stay apart for every eye.** Any two are at least 0.1 apart, also with red-green color blindness, which about 1 man in 12 has. That takes a difference in lightness, not only in hue. They have about equal strength. The three house values above are closer than this; replacements are drawn for the owner to pick from, and until then COL-4 may report them.
+- **Status colors are the project's.** Each design system brings its own, and they are kept as they are: no check compares them or suggests others. The three in the table are only for a project that has none.
 - **Color is never the only signal.** A word, an icon or a position says it too.
 
 A project with one brand color: `node scripts/palette.mjs "#0f6674" --css` builds the rest, in light and dark, and checks each pair.
@@ -152,9 +152,9 @@ A project with one brand color: `node scripts/palette.mjs "#0f6674" --css` build
 - **A title and its description differ clearly in color,** not only in size or weight.
 - Descriptions sit below the usual 4.5:1 contrast on purpose (about 3.4:1). So text the user must read to act or decide is never styled as a description.
 - Light and dark are both designed.
-- **In any style:** a title and its description differ clearly, each color has one meaning and is never the only signal, statuses stay apart for every eye, and strong color is kept for the main action and what needs the user.
+- **In any style:** a title and its description differ clearly, each color has one meaning and is never the only signal, and strong color is kept for the main action and what needs the user.
 - **Why:** when color is rare, one amber word is enough to say "this needs you".
-- **Source:** Spill; D-4, picked blind, then made slightly darker because it was "a bit too light". The dark description gray is Spill's, at a similar contrast (3.6:1).
+- **Source:** Spill; Owner ("each design system should come with their own status color"); D-4, picked blind, then made slightly darker because it was "a bit too light". The dark description gray is Spill's, at a similar contrast (3.6:1).
 
 ## T-10 Controls
 

@@ -1,5 +1,5 @@
 // Color as the eye sees it. OKLCH: lightness 0 to 1, chroma (strength) 0 to about 0.3, hue 0 to 360.
-// OKLab is by Bjorn Ottosson; the color blindness matrices are from Machado, Oliveira and Fernandes (2009).
+// OKLab is by Bjorn Ottosson.
 const toLinear = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 const toGamma = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -41,16 +41,8 @@ export function contrast(a, b) {
   return (x + 0.05) / (z + 0.05);
 }
 
-const SEE = {
-  protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
-  deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
-  tritan: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]],
-};
-const seen = (hex, eye) => { const c = parse(hex); return SEE[eye] ? SEE[eye].map((r) => clamp(r[0] * c[0] + r[1] * c[1] + r[2] * c[2])) : c; };
-export const simulate = (hex, eye) => format(seen(hex, eye));
 // How far apart two colors look. About 0.02 is the least a person notices side by side.
-export function distance(a, b, eye = "normal") {
-  const [x, y] = [lab(seen(a, eye)), lab(seen(b, eye))];
+export function distance(a, b) {
+  const [x, y] = [lab(parse(a)), lab(parse(b))];
   return Math.hypot(...x.map((v, i) => v - y[i]));
 }
-export const EYES = ["normal", ...Object.keys(SEE)];

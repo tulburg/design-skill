@@ -1,6 +1,6 @@
 ---
 name: design-skill
-description: The owner's personal taste for tools and web apps, with 63 checks to verify a design and a workflow to refactor any design into that taste. Use whenever building, reviewing, polishing, restyling, redesigning or refactoring the interface of an app, tool, dashboard, editor, admin panel, settings page, form, table, dialog or component, in code, in a screenshot or in Spill, and when asked "does this look right", "check this design", "make this look good" or "make this mine". Also use when the owner corrects a design, to turn the correction into a check. Not for landing pages, marketing sites, slides, logos or brand work.
+description: The owner's personal taste for tools and web apps, with 62 checks to verify a design and a workflow to refactor any design into that taste. Use whenever building, reviewing, polishing, restyling, redesigning or refactoring the interface of an app, tool, dashboard, editor, admin panel, settings page, form, table, dialog or component, in code, in a screenshot or in Spill, and when asked "does this look right", "check this design", "make this look good" or "make this mine". Also use when the owner corrects a design, to turn the correction into a check. Not for landing pages, marketing sites, slides, logos or brand work.
 ---
 
 # Design skill
