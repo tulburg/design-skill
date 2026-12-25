@@ -668,5 +668,147 @@
       }
     ],
     "quiet": true
+  },
+  "S-8": {
+    "at": "2026-12-25T21:28:43.301Z",
+    "items": [
+      {
+        "text": "Read the picks D-11 and D-12",
+        "done": true
+      },
+      {
+        "text": "Table sizes in the profile",
+        "done": true
+      },
+      {
+        "text": "Table alignment",
+        "done": true
+      },
+      {
+        "text": "Leading and quiet columns",
+        "done": true
+      },
+      {
+        "text": "Selected, scrolling and long names",
+        "done": true
+      },
+      {
+        "text": "Table rule for any style",
+        "done": true
+      },
+      {
+        "text": "Form sizes in the profile",
+        "done": true
+      },
+      {
+        "text": "Form groups",
+        "done": true
+      },
+      {
+        "text": "Main button place",
+        "done": true
+      },
+      {
+        "text": "Errors and narrow windows",
+        "done": true
+      },
+      {
+        "text": "Form rule for any style",
+        "done": true
+      },
+      {
+        "text": "Remove both from the open list",
+        "done": true
+      },
+      {
+        "text": "Checks TAB-1 to TAB-4",
+        "done": true
+      },
+      {
+        "text": "Checks FRM-1 to FRM-4",
+        "done": true
+      },
+      {
+        "text": "Add them to the index",
+        "done": true
+      },
+      {
+        "text": "Find tables on a page",
+        "done": true
+      },
+      {
+        "text": "Measure alignment",
+        "done": true
+      },
+      {
+        "text": "Measure row heights and lines",
+        "done": true
+      },
+      {
+        "text": "Measure the leading column",
+        "done": true
+      },
+      {
+        "text": "Measure label position",
+        "done": true
+      },
+      {
+        "text": "Measure edges and widths",
+        "done": true
+      },
+      {
+        "text": "Measure groups",
+        "done": true
+      },
+      {
+        "text": "Measure the main button",
+        "done": true
+      },
+      {
+        "text": "Stop grouped forms counting as tables",
+        "done": true
+      },
+      {
+        "text": "Style options for rows and labels",
+        "done": true
+      },
+      {
+        "text": "Table with planted faults",
+        "done": true
+      },
+      {
+        "text": "Form with planted faults",
+        "done": true
+      },
+      {
+        "text": "Refactored table",
+        "done": true
+      },
+      {
+        "text": "Refactored form",
+        "done": true
+      },
+      {
+        "text": "Dark and narrow",
+        "done": true
+      },
+      {
+        "text": "Use both in a browser",
+        "done": true
+      },
+      {
+        "text": "Tests",
+        "done": true
+      },
+      {
+        "text": "Remeasure earlier examples",
+        "done": true
+      },
+      {
+        "text": "Write up the examples",
+        "done": true
+      }
+    ],
+    "quiet": true
   }
 }

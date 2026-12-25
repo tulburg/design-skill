@@ -22,7 +22,8 @@ const HELP = `measure.mjs <url | file.html | spill:S-1/ab-2> [options]
                          reduced motion
   --wait MS              extra time before measuring (default 300)
   --style FILE           JSON with the project's own values: spacing, sizes, weights, families,
-                         radii, heights, secondary, maxMs. Missing keys keep the house values
+                         radii, heights, secondary, maxMs, rows, labels. Missing keys keep
+                         the house values
   --shot FILE.png        also save a screenshot
   --full                 include every hit (default: the first 12 per check)`;
 
@@ -52,6 +53,8 @@ const HOUSE = {
   heights: [[24, 28], [32, 36]],
   secondary: { light: ["#8a8a93"], dark: ["#71717a"] },
   maxMs: 200,
+  rows: "lines", // or "any": the project separates rows in its own way
+  labels: "beside", // or "above", in long forms
 };
 const style = opt.style ? JSON.parse(readFileSync(opt.style, "utf8")) : {};
 const unknown = Object.keys(style).filter((k) => !(k in HOUSE));

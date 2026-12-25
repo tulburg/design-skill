@@ -8,10 +8,10 @@ How the owner's tools and web apps should look, feel and work. Every check in th
 |---|---|
 | T-1 to T-4: purpose, compact and even, one focus, every state | T-5 fonts, sizes, weights |
 | T-12 copy, T-13 no decoration | T-6 spacing steps |
-| The lines marked **In any style** in T-5 to T-11 | T-7 surfaces and shadows, T-8 corners |
-| Baseline function (FUN) | T-9 colors, T-10 control heights and icons, T-11 speed |
+| The lines marked **In any style** in T-5 to T-11, T-14 and T-15 | T-7 surfaces and shadows, T-8 corners |
+| Baseline function (FUN) | T-9 colors, T-10 control heights and icons, T-11 speed, T-14 and T-15 sizes, lines and label position |
 
-The values in T-5 to T-11 are the **house values**: what an area gets when the project has no style there. How to tell, area by area: [checks.md](checks.md#whose-style).
+The values in T-5 to T-11, T-14 and T-15 are the **house values**: what an area gets when the project has no style there. How to tell, area by area: [checks.md](checks.md#whose-style).
 
 **When entries pull apart,** the lower number wins. Removing something beats styling it. Even spacing beats a value on the scale.
 
@@ -214,13 +214,52 @@ No gradients between colors, gradient text, glows, colored shadows, blurred blob
 - **Why:** decoration spends attention and gives nothing back. It is T-1 applied to looks.
 - **Source:** T-1; D-8, from unslop.
 
+## T-14 Wide tables
+
+For five columns or more. Fewer usually read better as a list of rows.
+
+| Part | Value |
+|---|---|
+| Heading row | 32px, 12px text, weight 500, label gray |
+| Rows | 36px, 13px text, one line each |
+| Between rows | A 1px line in the border color. No stripes, no gaps |
+| Between columns | 16px, with 12px at both ends |
+
+- **Numbers** are right-aligned with tabular figures, and so is their heading. Everything else is left-aligned.
+- **One column leads:** the name, in weight 500. IDs, suppliers and other things that only identify are in the description gray. What the user compares or acts on is in the text color.
+- The status comes last. It is empty when there is nothing to say.
+- A long name ends in an ellipsis and shows in full on hover. A row never grows.
+- Selected: a faint tint and a 2px line at the left, in the focus color.
+- The heading row stays in view when the rows scroll. In a narrow window the table scrolls inside its card, and the leading column stays.
+- **In any style:** numbers line up on the right, headings line up with their column, rows have one height, and one column leads.
+- **Why:** a table is for comparing down a column. Lines carry the eye across, and quiet columns let the important ones be found.
+- **Source:** D-11, Table A picked over the same table with no lines. Heights, gaps, alignment and quiet columns are as drawn in that sample. Selected, scrolling and long names were not in it: they follow T-2, T-4 and T-9.
+
+## T-15 Long forms
+
+For eight fields or more. In a shorter form, labels may sit above.
+
+| Part | Value |
+|---|---|
+| Labels | Beside the field, left-aligned, 120px wide, 12px from it |
+| Fields | 32px high, one left edge and one width |
+| Between fields | 8px |
+| Groups | A 14px title, weight 600, and 20px between groups |
+| Whole form | About 520px wide |
+
+- Two to five fields to a group, named for what they are about.
+- The main button comes after the last field, at the left edge, with Cancel beside it.
+- An error sits under its field and lines up with it, not with the label.
+- In a narrow window (under about 480px of form) labels move above their fields.
+- **In any style:** fields share one edge and one width, long forms are grouped, errors sit at their field, and the main button follows the last field.
+- **Why:** labels in one column can be scanned without reading the fields, and the form is about a quarter shorter.
+- **Source:** D-12, Form B picked over the same form with labels above. Sizes and grouping are as drawn in that sample. Errors and narrow windows were not in it: they follow T-4 and FUN-5.
+
 ---
 
 ## Open
 
 Nothing the owner has said or picked covers these yet. Do not present a guess as their taste. Follow T-1 to T-4, say what you chose, and offer it as a sample to pick from (see [learn.md](learn.md)).
 
-- Data tables: row height, dividers, selection
 - Charts
-- Long forms
 - Phone layouts

@@ -422,6 +422,70 @@ export function measurePage(cfg) {
     put("FUN-5", texts.length, hits);
   }
 
+  // Tables of five columns or more: rows are alike, side by side, with the same number of cells.
+  {
+    const hits = { "TAB-1": [], "TAB-2": [], "TAB-3": [] };
+    let tested = 0;
+    const cellsOf = (e) => { const c = kids(e); return c.length === 1 && c[0].children.length ? cellsOf(c[0]) : c; };
+    const across = (c) => c.length >= 5 && c.every((x, i) => !i || (rect(x).left > rect(c[i - 1]).left && rect(x).top < rect(c[i - 1]).bottom));
+    const span = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+    const number = /^[-+(]?\s*[$\u20ac\u00a3]?\s*\d[\d.,\s]*\s*%?\)?$/;
+    for (const box of els) {
+      const rows = kids(box).map((e) => ({ e, c: cellsOf(e) })).filter((r) => across(r.c));
+      if (rows.length < 3 || rows.length < kids(box).length * 0.6) continue;
+      const n = rows[1].c.length, body = rows.filter((r) => r.c.length === n && !r.c.some((x) => x.matches("th[scope=col], [role=columnheader]")));
+      if (body.length < 3) continue;
+      tested++;
+      const before = box.tagName === "TBODY" ? box.parentElement.tHead?.rows[0] : box.previousElementSibling;
+      const head = rows.find((r) => !body.includes(r))?.c ?? (before && kids(before).length === n ? kids(before) : null);
+      for (let i = 0; i < n; i++) {
+        const cells = body.map((r) => r.c[i]).filter((x) => x.innerText.trim()), text = cells.map((x) => x.innerText.trim());
+        if (cells.length < 3) continue;
+        const spans = cells.map(span), rights = spans.map((r) => r.right), lefts = spans.map((r) => r.left), spread = (v) => Math.max(...v) - Math.min(...v);
+        const title = head?.[i]?.innerText.trim() || `column ${i + 1}`, digits = text.every((t) => number.test(t));
+        if (digits && spread(spans.map((r) => r.width)) > 2 && spread(rights) > 2) hits["TAB-1"].push({ where: where(box), found: `"${title}": numbers are not right-aligned` });
+        else if (head?.[i]?.innerText.trim()) {
+          const h = span(head[i]), right = spread(rights) <= 2 && spread(lefts) > 2;
+          if (right ? Math.abs(h.right - rights[0]) > 3 : spread(lefts) <= 2 && Math.abs(h.left - lefts[0]) > 3) hits["TAB-1"].push({ where: where(box), found: `"${title}": the heading does not line up with its column` });
+        }
+      }
+      const heights = [...new Set(body.map((r) => Math.round(rect(r.e).height)))].sort((a, b) => a - b);
+      if (heights.at(-1) - heights[0] > 1) hits["TAB-2"].push({ where: where(box), found: `row heights ${heights.join(", ")}` });
+      const line = (e, side) => [e, ...kids(e)].some((x) => px(css(x)[`border${side}Width`]) > 0 && css(x)[`border${side}Style`] !== "none" && rgba(css(x)[`border${side}Color`])[3] > 0);
+      if (cfg.rows === "lines" && !body.slice(1).every((r, i) => line(r.e, "Top") || line(body[i].e, "Bottom"))) hits["TAB-2"].push({ where: where(box), found: "no line between rows" });
+      const looks = new Set(body[1].c.map((x) => texts.find((t) => x === t || x.contains(t))).filter(Boolean).map((t) => `${css(t).color} ${css(t).fontWeight}`));
+      if (looks.size === 1) hits["TAB-3"].push({ where: where(box), found: "every column has the same color and weight" });
+    }
+    for (const id of Object.keys(hits)) put(id, tested, hits[id]);
+  }
+  // Forms of eight fields or more.
+  {
+    const hits = { "FRM-1": [], "FRM-2": [], "FRM-3": [], "FRM-4": [] };
+    let tested = 0;
+    for (const form of els.filter((e) => e.matches("form, [role=form]"))) {
+      const fields = controls.filter((e) => isField(e) && form.contains(e));
+      if (fields.length < 8) continue;
+      tested++;
+      const w = where(form), first = fields.map(rect);
+      const above = fields.filter((e) => { const l = e.labels?.[0], t = l && rect(l); return t && t.height > 0 && !l.contains(e) && t.bottom <= rect(e).top + 2; });
+      if (cfg.labels === "beside" && rect(form).width >= 480 && above.length > fields.length / 2) hits["FRM-1"].push({ where: w, found: `${above.length} of ${fields.length} labels are above their field` });
+      const list = (v) => [...new Set(v.map(Math.round))].sort((a, b) => a - b).filter((x, i, a) => !i || x - a[i - 1] > 1);
+      const lefts = list(first.map((r) => r.left)), widths = list(first.map((r) => r.width));
+      if (lefts.length > 1) hits["FRM-2"].push({ where: w, found: `fields start at ${lefts.length} different edges` });
+      if (widths.length > 1) hits["FRM-2"].push({ where: w, found: `field widths ${widths.join(", ")}` });
+      const titles = els.filter((e) => form.contains(e) && e.matches("h2, h3, h4, h5, legend, [role=heading]")), after = (a, b) => a.compareDocumentPosition(b) & 4;
+      const groups = titles.map((t, i) => fields.filter((e) => after(t, e) && !(titles[i + 1] && after(titles[i + 1], e))).length).filter((n) => n);
+      if (groups.length < 2) hits["FRM-3"].push({ where: w, found: `${fields.length} fields in one run` });
+      else if (Math.max(...groups) > 7) hits["FRM-3"].push({ where: w, found: `a group of ${Math.max(...groups)} fields` });
+      const main = controls.find((e) => form.contains(e) && e.matches("button:not([type=button]):not([type=reset]), input[type=submit]"));
+      if (main) {
+        if (rect(main).top < Math.max(...first.map((r) => r.top))) hits["FRM-4"].push({ where: w, found: `"${(main.innerText || main.value).trim()}" is above the last field` });
+        else if (![rect(form).left + px(css(form).paddingLeft) + px(css(form).borderLeftWidth), lefts[0]].some((x) => Math.abs(rect(main).left - x) < 2)) hits["FRM-4"].push({ where: w, found: `"${(main.innerText || main.value).trim()}" is not at the left edge` });
+      }
+    }
+    for (const id of Object.keys(hits)) put(id, tested, hits[id]);
+  }
+
   // Everything on screen, in reading order, for PUR-1.
   const inControl = (e) => { const c = e.parentElement?.closest(CONTROL); return c && controls.includes(c); };
   const inventory = all.filter((e) => e instanceof SVGSVGElement ? !inControl(e) && !e.parentElement.closest("svg") : controls.includes(e) || (texts.includes(e) && !inControl(e)) || e.tagName === "IMG").map((e, i) => {

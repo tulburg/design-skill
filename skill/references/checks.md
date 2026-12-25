@@ -46,6 +46,8 @@ So a project whose tokens are only colors keeps its colors and gets house values
 | Control heights | `heights` | CTL-1 |
 | Icons | none | CTL-2 |
 | Motion speed | `maxMs` | MOT-2 |
+| Tables | `rows`: `"any"` when the project separates rows in its own way | TAB-2, the line only |
+| Long forms | `labels`: `"above"` when the project puts them there | FRM-1 |
 
 Every other check is the same in any style.
 
@@ -115,6 +117,19 @@ These are not a style: a framework's defaults, one-off values, and the look tool
 | DEC-1 | No gradients or glows | should | measured |
 | DEC-2 | No emoji as icons | should | measured |
 | DEC-3 | Stat cards hold a number | should | judged |
+
+### [Tables and forms](checks-tables-forms.md)
+
+| ID | Check | Level | Kind |
+|---|---|---|---|
+| TAB-1 | Columns line up | should | measured |
+| TAB-2 | Rows are lines of one height | should | measured |
+| TAB-3 | One column leads | should | measured |
+| TAB-4 | A long table keeps its headings | should | judged |
+| FRM-1 | Labels sit beside the fields | should | measured |
+| FRM-2 | Fields share an edge and a width | should | measured |
+| FRM-3 | Long forms are grouped | should | measured |
+| FRM-4 | The main button follows the last field | should | measured |
 
 ### [Motion and copy](checks-motion-copy.md)
 

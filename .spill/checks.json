@@ -202,5 +202,21 @@
         "detail": "Waiting on you: open examples/orders/before.html and after.html."
       }
     ]
+  },
+  "S-8": {
+    "at": "2026-12-25T21:28:43.303Z",
+    "running": false,
+    "results": [
+      {
+        "name": "A table with 8 or more columns and a form with 10 or more fields, both with planted faults, are checked, and every planted fault is found",
+        "pass": true,
+        "detail": "9 columns, 14 fields (tests/tables-forms.test.mjs)."
+      },
+      {
+        "name": "The same two screens are refactored, and you agree with the results",
+        "pass": false,
+        "detail": "Both are refactored and pass. Waiting on you: open examples/parts/after.html and examples/supplier/after.html."
+      }
+    ]
   }
 }

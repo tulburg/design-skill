@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Parts</title><link rel="stylesheet" href="../house.css">
+<style>
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  h1 { margin-right: auto; }
+  #q { width: 200px; }
+  .card { max-height: calc(100vh - 90px); overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; min-width: 880px; }
+  th, td { height: 36px; padding: 0 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  th:first-child, td:first-child { padding-left: 12px; } th:last-child, td:last-child { padding-right: 12px; }
+  th { position: sticky; top: 0; z-index: 1; height: 32px; background: var(--card); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td:first-child, th:first-child { position: sticky; left: 0; background: var(--card); font-weight: 500; }
+  th:first-child { z-index: 2; }
+  tbody tr:hover td { background: var(--inset); }
+  .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .quiet { color: var(--desc); }
+  .sort { height: 24px; padding: 0; border: 0; border-radius: 4px; background: none; font-size: 12px; font-weight: 500; color: var(--label); cursor: pointer; }
+  .sort:hover, [aria-sort] .sort { color: var(--text); }
+  .sort:active { color: var(--desc); }
+  td .btn { width: 100%; }
+  .none td { height: auto; padding: 12px; }
+  .none p { margin-bottom: 8px; }
+  .toast { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: 0 4px 16px rgb(0 0 0 / 6%); }
+  #dt { padding-left: 4px; }
+  @media (max-width: 640px) { header { flex-wrap: wrap; } h1 { width: 100%; } #q { flex: 1; width: auto; } }
+</style></head><body>
+<header><h1>Parts</h1><input class="field" id="q" type="search" aria-label="Search parts" placeholder="Search"><button class="btn primary" id="all"></button></header>
+<div class="card" tabindex="0" role="region" aria-label="Parts table"><table><colgroup><col style="width:22%"><col style="width:9%"><col style="width:12%"><col style="width:7%"><col style="width:9%"><col style="width:10%"><col style="width:9%"><col style="width:9%"><col style="width:13%"></colgroup><thead><tr id="h"></tr></thead><tbody id="b"></tbody></table></div>
+<div class="toast" id="done" role="status" hidden><span id="dt"></span><button class="btn small" id="un">Undo</button></div>
+<script>
+let P = [["Chain, 11 speed", "CN-1104", "Velo Supply", "A2", 24, 10, 0, 31],
+  ["Brake pads, disc", "BP-0220", "Harlow Trade", "A4", 3, 12, 0, 14.5],
+  ["Inner tube, 700c", "IT-0700", "Velo Supply", "B1", 86, 40, 0, 5.2],
+  ["Bottom bracket, threaded, 68 mm shell, sealed bearings", "BB-0068", "Northgate", "C3", 7, 6, 0, 42],
+  ["Bar tape, cork", "BT-0031", "Harlow Trade", "A1", 5, 8, 20, 18],
+  ["Cable set, shift", "CS-0415", "Velo Supply", "A3", 31, 15, 0, 12.9],
+  ["Rear hub, 32 hole", "RH-0032", "Northgate", "C1", 2, 2, 4, 96],
+  ["Saddle, touring", "SD-0118", "Northgate", "D2", 9, 4, 0, 74],
+  ["Tyre, 700 x 28", "TY-0728", "Velo Supply", "B2", 41, 20, 0, 38],
+  ["Tyre, 700 x 40", "TY-0740", "Velo Supply", "B2", 11, 16, 0, 44],
+  ["Spoke, 292 mm", "SP-0292", "Northgate", "C2", 310, 200, 0, 0.8],
+  ["Derailleur hanger", "DH-0009", "Harlow Trade", "C4", 1, 5, 0, 16],
+  ["Pedals, flat", "PD-0044", "Harlow Trade", "D1", 14, 6, 0, 29],
+  ["Headset, 1 1/8 in", "HS-0118", "Northgate", "C3", 4, 4, 0, 51],
+  ["Grease, 100 g", "GR-0100", "Harlow Trade", "D4", 12, 5, 0, 7.5],
+  ["Seatpost, 27.2 mm", "SE-0272", "Northgate", "D3", 6, 3, 0, 33],
+  ["Bell, brass", "BL-0002", "Harlow Trade", "D1", 22, 10, 0, 19],
+  ["Brake cable, 1.7 m", "BC-0170", "Velo Supply", "A3", 57, 30, 0, 3.4]].map(([name, num, sup, shelf, stock, min, order, price]) => ({ name, num, sup, shelf, stock, min, order, price }));
+const $ = (i) => document.getElementById(i), esc = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const low = (p) => p.stock + p.order < p.min, need = (p) => p.min * 2 - p.stock, money = (n) => `$${n.toFixed(2)}`;
+const C = [["name", "Part"], ["num", "Number", "quiet mono"], ["sup", "Supplier", "quiet"], ["shelf", "Shelf"], ["stock", "In stock", "n"], ["min", "Reorder at", "n"], ["order", "On order", "n"], ["price", "Price", "n"], ["", "Status"]];
+let by = "", up = true, before = null;
+const list = () => { const q = $("q").value.trim().toLowerCase(), l = P.filter((p) => `${p.name} ${p.num} ${p.sup} ${p.shelf}`.toLowerCase().includes(q)); return by ? l.sort((a, b) => (a[by] > b[by] ? 1 : a[by] < b[by] ? -1 : 0) * (up ? 1 : -1)) : l.sort((a, b) => low(b) - low(a)); };
+function draw() {
+  $("h").innerHTML = C.map(([k, t, c = ""]) => `<th scope="col" class="${c.includes("n") && !c.includes("mono") ? "n" : ""} label"${k && k === by ? ` aria-sort="${up ? "ascending" : "descending"}"` : ""}>${k ? `<button class="sort" onclick="sort('${k}')">${t}${k === by ? (up ? " \u2191" : " \u2193") : ""}</button>` : t}</th>`).join("");
+  $("b").innerHTML = list().map((p) => `<tr>${C.map(([k, , c = ""]) => k ? `<td class="${c}"${k === "name" ? ` title="${esc(p.name)}"` : ""}>${k === "price" ? money(p.price) : esc(p[k])}</td>` : `<td>${low(p) ? `<button class="btn small late" aria-label="Order ${need(p)} of ${esc(p.name)}" onclick="order(['${p.num}'])">Order ${need(p)}</button>` : p.order ? "Arrives 4 Jan" : ""}</td>`).join("")}</tr>`).join("") || `<tr class="none"><td colspan="9"><p>No part matches "${esc($("q").value.trim())}".</p><button class="btn" style="width:auto" onclick="$('q').value='';draw();$('q').focus()">Clear search</button></td></tr>`;
+  const n = P.filter(low).length;
+  $("all").hidden = !n; $("all").textContent = n === 1 ? "Order 1 low part" : `Order ${n} low parts`;
+}
+function sort(k) { up = by === k ? !up : true; by = k; draw(); document.querySelector("[aria-sort] .sort").focus(); }
+function order(nums) { const old = structuredClone(P), hit = P.filter((p) => nums.includes(p.num)); hit.forEach((p) => p.order += need(p)); draw(); before = old; $("dt").textContent = hit.length === 1 ? `${hit[0].name}: ordered.` : `${hit.length} parts ordered.`; $("done").hidden = false; $("un").focus(); }
+$("all").onclick = () => order(P.filter(low).map((p) => p.num));
+$("un").onclick = () => { P = before; $("done").hidden = true; draw(); $("q").focus(); };
+$("q").oninput = draw;
+draw();
+</script></body></html>

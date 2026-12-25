@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>New supplier</title><link rel="stylesheet" href="../house.css">
+<style>
+  body { max-width: 688px; margin: 0 auto; } h1 { margin-bottom: 12px; }
+  form.panel { display: block; } .btn.primary { float: right; }
+  label { display: block; margin: 12px 0 4px; font-size: 13px; } .field { display: block; }
+</style></head><body>
+<h1>New supplier</h1>
+<form class="panel" id="fm"><button class="btn primary">Save</button>
+  <label for="name">Name</label><input class="field" id="name" type="text" style="width:100%">
+  <label for="contact">Contact</label><input class="field" id="contact" type="text" style="width:60%">
+  <label for="email">Email</label><input class="field" id="email" type="email" style="width:75%">
+  <label for="phone">Phone</label><input class="field" id="phone" type="tel" style="width:45%">
+  <label for="street">Street</label><input class="field" id="street" type="text" style="width:100%">
+  <label for="city">City</label><input class="field" id="city" type="text" style="width:60%">
+  <label for="post">Postcode</label><input class="field" id="post" type="text" style="width:75%">
+  <label for="country">Country</label><select class="field" id="country" style="width:45%"><option>United Kingdom</option><option>Ireland</option><option>France</option><option>Germany</option></select>
+  <label for="terms">Terms</label><select class="field" id="terms" style="width:100%"><option>30 days</option><option>14 days</option><option>On delivery</option></select>
+  <label for="currency">Currency</label><select class="field" id="currency" style="width:60%"><option>GBP</option><option>EUR</option><option>USD</option></select>
+  <label for="vat">VAT number</label><input class="field" id="vat" type="text" style="width:75%">
+  <label for="bank">Payment reference</label><input class="field" id="bank" type="text" style="width:45%">
+  <label for="min">Smallest order</label><input class="field" id="min" type="text" style="width:100%">
+  <label for="days">Delivery days</label><input class="field" id="days" type="text" style="width:60%">
+</form>
+<script>document.getElementById("fm").onsubmit = (e) => { e.preventDefault(); if (!document.getElementById("name").value) alert("Error"); else { alert("Saved"); e.target.reset(); } };</script></body></html>
