@@ -7,6 +7,12 @@
   .members { display: flex; flex-direction: column; }
   .member { display: flex; align-items: center; gap: 8px; min-height: 48px; border-top: 1px solid var(--border); }
   .member .who { font-size: 14px; line-height: 20px; font-weight: 600; }
+  @media (max-width: 640px) {
+    .member { flex-wrap: wrap; padding: 10px 0; }
+    .member .grow, form .grow { flex: 1 0 100%; }
+    .member select, form select { flex: 1; }
+    form.line { flex-wrap: wrap; }
+  }
   .error { font-size: 12px; line-height: 16px; color: var(--red); }
   .note { overflow-wrap: anywhere; font-size: 12px; line-height: 16px; color: var(--label); }
 </style></head><body>

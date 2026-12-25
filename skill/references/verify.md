@@ -35,12 +35,12 @@ A hit is a fail unless the check's *Does not apply* covers it. If it does, say w
 
 Measure these, and no others unless something looks wrong:
 
-1. The screen as it opens, in light and in dark, and at the narrowest width.
+1. The screen as it opens, in light and in dark, and at the narrowest width the project names, or 1024.
 2. Each tab or filter.
 3. Each kind of item selected, such as late, draft and paid.
 4. Each dialog, form and menu open, and each form sent empty, then with a wrong value.
 5. Nothing to show: each empty filter, a search with no match, and a search inside a filter.
-6. Long text, wherever the user types or names something: "Westmorland and Partners International Holdings Limited of Northern England and Wales", and 60 letters without a space. For a number, the largest the field accepts.
+6. Long text, wherever a person wrote it, on this screen or elsewhere, such as a name or a message: "Westmorland and Partners International Holdings Limited of Northern England and Wales", and 60 letters without a space. For a number, the largest the field accepts.
 
 ## 3. Judge
 

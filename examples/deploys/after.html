@@ -7,18 +7,26 @@
   .fact { text-align: right; }
   .list { display: flex; flex-direction: column; gap: 4px; }
   .deploy { border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
-  .head { display: grid; grid-template-columns: 72px 72px 1fr auto; align-items: center; gap: 12px; width: 100%; height: 36px; padding: 0 12px; border: 0; border-radius: 12px; background: none; text-align: left; cursor: pointer; }
+  .head { display: grid; grid-template-columns: 120px 72px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; height: 36px; padding: 0 12px; border: 0; border-radius: 12px; background: none; text-align: left; cursor: pointer; }
   .head:hover { background: var(--inset); }
   .head:active { transform: scale(0.997); }
   .name { font-size: 14px; line-height: 20px; font-weight: 600; }
   .body { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-top: 1px solid var(--border); }
   .run { display: flex; align-items: center; gap: 6px; font-weight: 500; }
   .run::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: live 1.6s ease-in-out infinite; }
+  .body p { overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    header { flex-wrap: wrap; gap: 8px 20px; }
+    header h1 { width: 100%; }
+    .fact { text-align: left; }
+    .head { grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 12px; height: auto; padding: 8px 12px; }
+    .who { grid-area: 2 / 1 / 3 / 4; }
+  }
   @keyframes live { 50% { opacity: 0.3; } }
 </style></head><body>
 <header><h1>Deploys</h1>
-  <div class="fact"><div class="label">Today</div><div id="today"></div></div>
-  <div class="fact"><div class="label">Average time</div><div>2m 14s</div></div>
+  <div class="fact"><div class="label">Deploys today</div><div id="today"></div></div>
+  <div class="fact"><div class="label">Average deploy time</div><div>2m 14s</div></div>
   <div class="fact"><div class="label">Uptime</div><div>99.98%</div></div></header>
 <ul class="list" id="list"></ul>
 <script>
@@ -27,7 +35,7 @@ const S = { ok: '<span class="soft">Live</span>', bad: '<span class="bad">Failed
 let open = 0, asking = false; // the failed deploy starts open: it is what the user came for
 function draw() {
   today.textContent = D.filter((d) => d.t !== "yesterday").length;
-  list.innerHTML = D.map((d, i) => `<li class="deploy"><button class="head" aria-expanded="${i === open}" onclick="toggle(${i})"><span class="name">${d.n}</span><span class="mono soft">${d.v}</span><span class="sub">${d.by}, ${d.t}</span>${S[d.s]}</button>${i !== open ? "" : `<div class="body"><p class="mono">${d.l}</p><div class="line">${asking
+  list.innerHTML = D.map((d, i) => `<li class="deploy"><button class="head" aria-expanded="${i === open}" onclick="toggle(${i})"><span class="name cut" title="${d.n}">${d.n}</span><span class="mono soft">${d.v}</span><span class="sub cut who">${d.by}, ${d.t}</span>${S[d.s]}</button>${i !== open ? "" : `<div class="body"><p class="mono">${d.l}</p><div class="line">${asking
     ? `<span class="grow">Roll ${d.n} back to the version before ${d.v}?</span><button class="btn" onclick="ask(false)">Keep it</button><button class="btn primary" onclick="back(${i})">Roll back</button>`
     : `<button class="btn ${d.s === "bad" ? "primary" : ""}" onclick="retry(${i})">${d.s === "bad" ? "Retry" : "Deploy again"}</button><button class="btn" onclick="ask(true)">Roll back</button>`}</div></div>`}</li>`).join("") || '<li class="panel">No deploys yet. The first one appears here when you push.</li>';
 }

@@ -2,6 +2,8 @@
 
 Three screens refactored with the skill. Open `before.html` and `after.html` in a browser; both work. The "before" screens were written for this test, with common faults on purpose.
 
+They are built for a desktop window. In a narrow one they stack, so nothing is cut off, but phone layouts are still an open question in the taste profile.
+
 Every function below was used in a browser after the change.
 
 ## Deploys

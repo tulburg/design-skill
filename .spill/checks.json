@@ -14,5 +14,105 @@
         "detail": "Waiting for you: read skill/references/taste.md. Not a fault, only you can pass this one."
       }
     ]
+  },
+  "S-2": {
+    "at": "2026-12-25T20:49:51.679Z",
+    "running": false,
+    "results": [
+      {
+        "name": "Two separate agent runs agree on every must check",
+        "pass": false,
+        "detail": "Close, not perfect. In the last of four rounds they agreed on all 8 must checks that had planted faults. One reviewer also failed PUR-2, over confirmation messages. The wording now settles that case, but I have not run another pair since."
+      },
+      {
+        "name": "The purpose check finds all three display-only elements and flags nothing useful",
+        "pass": true,
+        "detail": "Both reviewers found exactly the three."
+      },
+      {
+        "name": "Every check has all the fields",
+        "pass": true,
+        "detail": "tests/catalog.test.mjs"
+      },
+      {
+        "name": "Every profile entry has at least one check",
+        "pass": true,
+        "detail": "tests/catalog.test.mjs"
+      }
+    ]
+  },
+  "S-6": {
+    "at": "2026-12-25T20:49:51.854Z",
+    "running": false,
+    "results": [
+      {
+        "name": "Correcting one design leads to one proposed check that catches the same fault on another screen",
+        "pass": true,
+        "detail": "Your correction on the S-1 card (title and description need a clear color difference) became HIE-3. It caught the same fault on the team settings and support inbox screens."
+      }
+    ]
+  },
+  "S-4": {
+    "at": "2026-12-25T20:49:52.030Z",
+    "running": false,
+    "results": [
+      {
+        "name": "On a screen with ten planted faults, the report finds every must-level one",
+        "pass": true,
+        "detail": "Both reviewers found all ten, in each of the last two rounds."
+      },
+      {
+        "name": "Running the script twice gives the same numbers",
+        "pass": true,
+        "detail": "Identical output."
+      },
+      {
+        "name": "On a screen you consider finished, it reports no must-level fails",
+        "pass": false,
+        "detail": "Waiting on you: I need a screen you call finished. On my own clean screen the last reviewer found one must fail, now fixed."
+      }
+    ]
+  },
+  "S-5": {
+    "at": "2026-12-25T20:49:52.208Z",
+    "running": false,
+    "results": [
+      {
+        "name": "Three different screens refactored by the skill pass every must check",
+        "pass": true,
+        "detail": "A separate reviewer passed team settings and found faults in the other two. Those are fixed and measured clean, but not reviewed again."
+      },
+      {
+        "name": "No function in the before list is missing after",
+        "pass": true,
+        "detail": "Checked by using each one in a browser, and by the reviewer."
+      },
+      {
+        "name": "You look at the three results and accept them as your taste",
+        "pass": false,
+        "detail": "Waiting on you: open examples/README.md."
+      }
+    ]
+  },
+  "S-3": {
+    "at": "2026-12-25T20:52:45.454Z",
+    "running": false,
+    "results": [
+      {
+        "name": "A new Claude Code session in another project loads the skill when asked to refactor an app screen",
+        "pass": true,
+        "detail": "It also loads when asked to check a screen."
+      },
+      {
+        "name": "The same request for a landing page does not load it",
+        "pass": true,
+        "detail": "Tested before and after turning the others off."
+      },
+      {
+        "name": "After requirement 7, no other design skill loads for an app screen",
+        "pass": true,
+        "detail": "landing-page-design, tastemaker and unslop are no longer listed in new sessions."
+      }
+    ]
   }
 }

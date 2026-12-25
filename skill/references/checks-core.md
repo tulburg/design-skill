@@ -18,7 +18,7 @@ The core. These apply in every project, whatever its design system. How to run c
 **must** · judged · enforces T-1 · from Owner
 
 - **Rule:** The same fact, label or action appears once in a view.
-- **Does not apply:** A total and its breakdown. A list and the details of the item selected in it. A second way to do something that is quicker or easier to reach, such as a shortcut or a menu item. The heading of a dialog or form that repeats the button that opened it.
+- **Does not apply:** A total and its breakdown. A list and the details of the item selected in it. A second way to do something that is quicker or easier to reach, such as a shortcut or a menu item. The heading of a dialog or form that repeats the button that opened it. A short line that confirms what the user just did. The next step in an empty state (STA-6), even if the header has the same button.
 - **Verify:** Compare the inventory with itself: equal text, equal numbers, two controls that do the same thing.
 - **Pass:** The count is in the tab only.
 - **Fail:** "12 invoices" in the title, in the tab and above the table.
@@ -106,7 +106,7 @@ The core. These apply in every project, whatever its design system. How to run c
 **must** · measured · enforces T-9 · from D-4
 
 - **Rule:** A description, time or author is clearly lighter than the title it belongs to.
-- **Does not apply:** A title with no description.
+- **Does not apply:** A title with no description. A label for the value under it, which only sits near the title.
 - **Verify:** Script: `HIE-3`. The title's contrast must be at least 3 times the description's.
 - **Pass:** Title `#18181b`, description `#8a8a93`.
 - **Fail:** Title and description both near-black, differing only in weight.

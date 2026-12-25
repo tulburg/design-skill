@@ -42,7 +42,7 @@
     "quiet": true
   },
   "S-2": {
-    "at": "2026-12-25T20:30:47.302Z",
+    "at": "2026-12-25T20:49:51.620Z",
     "items": [
       {
         "text": "Set the format, levels and order",
@@ -106,11 +106,195 @@
       },
       {
         "text": "Plant three display-only elements and test the purpose check",
-        "done": false
+        "done": true
       },
       {
         "text": "Run two separate agents on one screen and compare",
-        "done": false
+        "done": true
+      }
+    ],
+    "quiet": true
+  },
+  "S-6": {
+    "at": "2026-12-25T20:49:51.796Z",
+    "items": [
+      {
+        "text": "Write the steps from a correction to a proposed check",
+        "done": true
+      },
+      {
+        "text": "Say what counts as agreement",
+        "done": true
+      },
+      {
+        "text": "Look for an existing check first",
+        "done": true
+      },
+      {
+        "text": "Start the change log with the corrections so far",
+        "done": true
+      },
+      {
+        "text": "Write how to show an open taste question",
+        "done": true
+      },
+      {
+        "text": "Try a real correction on another screen",
+        "done": true
+      }
+    ],
+    "quiet": true
+  },
+  "S-4": {
+    "at": "2026-12-25T20:49:51.972Z",
+    "items": [
+      {
+        "text": "Write the measuring script",
+        "done": true
+      },
+      {
+        "text": "Read a web page, an HTML file and a Spill design",
+        "done": true
+      },
+      {
+        "text": "Measure hover, focus and press",
+        "done": true
+      },
+      {
+        "text": "Reach states by clicking and typing",
+        "done": true
+      },
+      {
+        "text": "Write the verify steps and report shape",
+        "done": true
+      },
+      {
+        "text": "Write the rules for images",
+        "done": true
+      },
+      {
+        "text": "Name the states to check",
+        "done": true
+      },
+      {
+        "text": "Test on ten planted faults",
+        "done": true
+      },
+      {
+        "text": "Run the script twice and compare",
+        "done": true
+      },
+      {
+        "text": "Test on a clean screen",
+        "done": true
+      }
+    ],
+    "quiet": true
+  },
+  "S-5": {
+    "at": "2026-12-25T20:49:52.148Z",
+    "items": [
+      {
+        "text": "Write the refactor steps",
+        "done": true
+      },
+      {
+        "text": "Write the rules for changing a flow",
+        "done": true
+      },
+      {
+        "text": "Write the report shape",
+        "done": true
+      },
+      {
+        "text": "Build three test screens",
+        "done": true
+      },
+      {
+        "text": "Refactor deploys",
+        "done": true
+      },
+      {
+        "text": "Refactor team settings",
+        "done": true
+      },
+      {
+        "text": "Refactor support inbox",
+        "done": true
+      },
+      {
+        "text": "Use every function in a browser",
+        "done": true
+      },
+      {
+        "text": "Have a separate reviewer check all three",
+        "done": true
+      },
+      {
+        "text": "Fix what the reviewer found",
+        "done": true
+      },
+      {
+        "text": "Make them hold up in a narrow window",
+        "done": true
+      },
+      {
+        "text": "Write the before and after page",
+        "done": true
+      }
+    ],
+    "quiet": true
+  },
+  "S-3": {
+    "at": "2026-12-25T20:52:45.396Z",
+    "items": [
+      {
+        "text": "Write SKILL.md with scope, workflows and index",
+        "done": true
+      },
+      {
+        "text": "Write the credits file",
+        "done": true
+      },
+      {
+        "text": "Write the README",
+        "done": true
+      },
+      {
+        "text": "Link the skill into the skills folder",
+        "done": true
+      },
+      {
+        "text": "Test: refactor an app screen",
+        "done": true
+      },
+      {
+        "text": "Test: check an app screen",
+        "done": true
+      },
+      {
+        "text": "Test: redesign a landing page",
+        "done": true
+      },
+      {
+        "text": "Turn off landing-page-design",
+        "done": true
+      },
+      {
+        "text": "Turn off tastemaker",
+        "done": true
+      },
+      {
+        "text": "Turn off unslop",
+        "done": true
+      },
+      {
+        "text": "Write how to turn each back on",
+        "done": true
+      },
+      {
+        "text": "Run the three tests again",
+        "done": true
       }
     ],
     "quiet": true

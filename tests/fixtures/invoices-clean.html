@@ -131,7 +131,7 @@
   $("#main").onclick = () => { const d = data[sel]; if (d[4] === "draft") { all(); d[4] = "open"; draw("Invoice sent."); } else draw("Reminder sent."); };
   $("#paid").onclick = () => { const d = data[sel]; all(); if (d[4] === "paid") { d[4] = d[5] ? "late" : "open"; draw("Marked as unpaid."); } else { d[4] = "paid"; draw("Marked as paid."); } };
   $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(data[sel][1]); $("#copied").textContent = "Copied."; } catch { $("#copied").textContent = "Could not copy. Select the number and copy it."; } };
-  const form = (on) => { $("#form").hidden = !on; $("#ec").hidden = $("#ea").hidden = true; $("#new").hidden = on; draw(); (on ? $("#fc") : $("#new")).focus(); };
+  const form = (on) => { $("#form").hidden = !on; $("#ec").hidden = $("#ea").hidden = true; $("#new").hidden = $("#clear").hidden = on; draw(); (on ? $("#fc") : $("#new")).focus(); };
   $("#new").onclick = () => form(true); $("#cancel").onclick = () => form(false);
   $("#form").onsubmit = (e) => {
     e.preventDefault();

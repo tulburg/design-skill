@@ -18,6 +18,13 @@
   .ticket .t { overflow: hidden; font-size: 14px; line-height: 20px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
   .ticket > :nth-child(even) { text-align: right; }
   .ticket .late { line-height: 20px; }
+  #d p { overflow-wrap: anywhere; }
+  @media (max-width: 860px) {
+    main { grid-template-columns: minmax(0, 1fr); }
+    header { flex-wrap: wrap; }
+    header h1 { width: 100%; }
+    #q { flex: 1; }
+  }
   .error { font-size: 12px; line-height: 16px; color: var(--red); }
   #why { overflow-wrap: anywhere; }
   .note { overflow-wrap: anywhere; font-size: 12px; line-height: 16px; color: var(--label); }
@@ -37,7 +44,7 @@ function draw(note = "") {
   if (!z.includes(sel)) sel = z[0] ?? -1;
   $("l").innerHTML = z.map((i) => { const k = K[i]; return `<li><button class="ticket" aria-current="${i === sel}" data-i="${i}"><span class="t">${k.s}</span>${P[k.p] || "<span></span>"}<span class="sub cut">${k.w}</span><span class="soft">${k.me && f !== "mine" ? "Mine, " : ""}${k.a} ago</span></button></li>`; }).join("");
   $("l").querySelectorAll("button").forEach((b) => (b.onclick = () => { sel = +b.dataset.i; draw(); $("l").querySelector("[aria-current=true]").focus(); }));
-  $("none").hidden = z.length > 0; $("d").hidden = !z.length; $("all").hidden = f === "open" && !$("q").value; $("all").textContent = $("q").value ? "Clear search" : "Show open tickets";
+  $("none").hidden = z.length > 0; $("d").hidden = !z.length; $("all").textContent = $("q").value ? "Clear search" : f === "open" ? "Show resolved tickets" : "Show open tickets";
   $("why").textContent = $("q").value ? `No ${{ done: "resolved ticket", mine: "ticket assigned to you" }[f] ?? "open ticket"} matches "${$("q").value}".` : f === "mine" ? "Nothing is assigned to you." : f === "done" ? "Nothing is resolved yet." : "No open tickets. New ones appear here.";
   $("n").hidden = !note; $("n").textContent = note; $("n").style.marginBottom = "8px";
   const k = K[sel];
@@ -50,6 +57,6 @@ function draw(note = "") {
 }
 const tab = (v) => { f = v; document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", x.dataset.f === v)); };
 document.querySelectorAll(".tab").forEach((t) => (t.onclick = () => { tab(t.dataset.f); draw(); }));
-$("q").oninput = () => draw(); $("rf").onclick = () => draw("Up to date."); $("all").onclick = () => { if ($("q").value) $("q").value = ""; else tab("open"); draw(); $("q").focus(); };
+$("q").oninput = () => draw(); $("rf").onclick = () => draw("Up to date."); $("all").onclick = () => { if ($("q").value) $("q").value = ""; else tab(f === "open" ? "done" : "open"); draw(); $("q").focus(); };
 draw();
 </script></body></html>

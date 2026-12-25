@@ -88,7 +88,7 @@ function findChrome() {
 
 async function connect() {
   const profile = join(temp, "profile");
-  chrome = spawn(findChrome(), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
+  chrome = spawn(findChrome(), ["--headless=new", "--allow-file-access-from-files", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
     "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
   const portFile = join(profile, "DevToolsActivePort");
   let port;

@@ -4,5 +4,151 @@
       "path": "skill/references/taste.md",
       "change": "new"
     }
+  ],
+  "S-2": [
+    {
+      "path": "skill/references/checks.md",
+      "change": "new"
+    },
+    {
+      "path": "skill/references/checks-core.md",
+      "change": "new"
+    },
+    {
+      "path": "skill/references/checks-look.md",
+      "change": "new"
+    },
+    {
+      "path": "skill/references/checks-motion-copy.md",
+      "change": "new"
+    },
+    {
+      "path": "skill/references/checks-function.md",
+      "change": "new"
+    },
+    {
+      "path": "skill/references/left-out.md",
+      "change": "new"
+    },
+    {
+      "path": "tests/catalog.test.mjs",
+      "change": "new"
+    },
+    {
+      "path": "tests/fixtures/invoices-clean.html",
+      "change": "new"
+    },
+    {
+      "path": "tests/fixtures/invoices-planted.html",
+      "change": "new"
+    },
+    {
+      "path": "tests/fixtures/KEY.md",
+      "change": "new"
+    }
+  ],
+  "S-6": [
+    {
+      "path": "skill/references/learn.md",
+      "change": "new"
+    },
+    {
+      "path": "skill/references/changes.md",
+      "change": "new"
+    }
+  ],
+  "S-4": [
+    {
+      "path": "skill/references/verify.md",
+      "change": "new"
+    },
+    {
+      "path": "skill/scripts/measure.mjs",
+      "change": "new"
+    },
+    {
+      "path": "skill/scripts/page.mjs",
+      "change": "new"
+    }
+  ],
+  "S-5": [
+    {
+      "path": "skill/references/refactor.md",
+      "change": "new"
+    },
+    {
+      "path": "examples/README.md",
+      "change": "new"
+    },
+    {
+      "path": "examples/house.css",
+      "change": "new"
+    },
+    {
+      "path": "examples/deploys/before.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/deploys/after.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/deploys/before.png",
+      "change": "new"
+    },
+    {
+      "path": "examples/deploys/after.png",
+      "change": "new"
+    },
+    {
+      "path": "examples/team/before.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/team/after.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/team/before.png",
+      "change": "new"
+    },
+    {
+      "path": "examples/team/after.png",
+      "change": "new"
+    },
+    {
+      "path": "examples/inbox/before.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/inbox/after.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/inbox/before.png",
+      "change": "new"
+    },
+    {
+      "path": "examples/inbox/after.png",
+      "change": "new"
+    }
+  ],
+  "S-3": [
+    {
+      "path": "skill/SKILL.md",
+      "change": "new"
+    },
+    {
+      "path": "skill/CREDITS.md",
+      "change": "new"
+    },
+    {
+      "path": "README.md",
+      "change": "new"
+    },
+    {
+      "path": "docs/other-skills.md",
+      "change": "new"
+    }
   ]
 }
