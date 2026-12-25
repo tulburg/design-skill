@@ -42,67 +42,67 @@
     "quiet": true
   },
   "S-2": {
-    "at": "2026-12-25T20:25:28.125Z",
+    "at": "2026-12-25T20:30:47.302Z",
     "items": [
       {
         "text": "Set the format, levels and order",
-        "done": false
+        "done": true
       },
       {
         "text": "Write purpose checks",
-        "done": false
+        "done": true
       },
       {
         "text": "Write spacing checks",
-        "done": false
+        "done": true
       },
       {
         "text": "Write hierarchy checks",
-        "done": false
+        "done": true
       },
       {
         "text": "Write state checks",
-        "done": false
+        "done": true
       },
       {
         "text": "Write type checks",
-        "done": false
+        "done": true
       },
       {
         "text": "Write surface, corner and color checks",
-        "done": false
+        "done": true
       },
       {
         "text": "Write control and decoration checks",
-        "done": false
+        "done": true
       },
       {
         "text": "Write motion checks",
-        "done": false
+        "done": true
       },
       {
         "text": "Write copy checks",
-        "done": false
+        "done": true
       },
       {
         "text": "Write baseline function checks",
-        "done": false
+        "done": true
       },
       {
         "text": "Say how to spot a project's own design system",
-        "done": false
+        "done": true
       },
       {
         "text": "List the rules left out, with reasons",
-        "done": false
+        "done": true
       },
       {
         "text": "Write a test for the format and coverage",
-        "done": false
+        "done": true
       },
       {
         "text": "Run the test",
-        "done": false
+        "done": true
       },
       {
         "text": "Plant three display-only elements and test the purpose check",
@@ -112,6 +112,7 @@
         "text": "Run two separate agents on one screen and compare",
         "done": false
       }
-    ]
+    ],
+    "quiet": true
   }
 }

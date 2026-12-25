@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Support inbox</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Roboto,system-ui,sans-serif;background:#eef2ff;color:#1e293b;display:flex;min-height:100vh}
+aside{width:280px;background:#1e1b4b;color:#fff;padding:36px 28px}aside h1{font-size:26px;margin:0 0 6px}aside p{font-size:13px;color:#8b8bc0;margin:0 0 36px}
+.nav{padding:15px 18px;border-radius:14px;margin-bottom:12px;cursor:pointer;font-size:16px}.nav.on{background:linear-gradient(90deg,#6366f1,#a855f7)}.sec{text-transform:uppercase;letter-spacing:.15em;font-size:11px;color:#8b8bc0;margin:20px 0 12px}
+main{flex:1;padding:44px 40px}.top{display:flex;gap:16px;margin-bottom:28px}.top input{flex:1;height:54px;border-radius:99px;border:0;padding:0 26px;font-size:16px;box-shadow:0 4px 24px rgba(99,102,241,.25);outline:none}
+.t{background:#fff;border-radius:20px;padding:24px 28px 20px 24px;margin-bottom:20px;box-shadow:0 6px 24px rgba(99,102,241,.18);transition:all .35s;cursor:pointer}.t:hover{transform:translateY(-6px)}
+.t h3{margin:0;font-size:19px}.t p{margin:8px 0 16px;font-size:15px}.tag{display:inline-block;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700;margin-right:8px;color:#fff}.c1{background:#f59e0b}.c2{background:#0ea5e9}.c3{background:#10b981}.c4{background:#ec4899}
+.b{height:46px;border:0;border-radius:99px;padding:0 24px;background:#6366f1;color:#fff;font-weight:700;font-size:15px;cursor:pointer;outline:none}.r{display:none;margin-top:16px}.t.open .r{display:block}textarea{width:100%;height:110px;border:2px solid #c7d2fe;border-radius:14px;padding:14px;font:inherit;outline:none;margin-bottom:12px}
+</style></head><body>
+<aside><h1>💬 HelpHub</h1><p>Customer happiness, simplified</p><div class="sec">Mailboxes</div><div class="nav on" data-f="open">📥 Open tickets</div><div class="nav" data-f="mine">🙋 Assigned to me</div><div class="nav" data-f="done">✅ Resolved tickets</div></aside>
+<main><div class="top"><input id="q" placeholder="Search for anything..."><button class="b" id="rf">Refresh</button></div><div id="l"></div></main>
+<script>
+let K=[{s:"Charged twice for November",w:"Lena Ortiz",a:"3 hours",p:"high",me:1,st:"open",m:"I see two payments of $48 on my card. Can you refund one?"},{s:"Can't add a second user",w:"Tom Hale",a:"5 hours",p:"normal",me:0,st:"open",m:"The invite button does nothing on my phone."},{s:"Export is missing columns",w:"Aiko Mori",a:"yesterday",p:"normal",me:1,st:"open",m:"The CSV has no dates since Monday."},{s:"How do I change my plan?",w:"Dan Fox",a:"2 days",p:"low",me:0,st:"done",m:"I want to move to yearly billing."}];
+let f="open",o=-1;const L=document.getElementById("l"),Q=document.getElementById("q");
+function draw(){const z=K.map((k,i)=>[k,i]).filter(([k])=>(f=="done"?k.st=="done":k.st=="open"&&(f!="mine"||k.me))&&(k.s+k.w+k.m).toLowerCase().includes(Q.value.toLowerCase()));
+L.innerHTML=z.map(([k,i])=>`<div class="t ${o==i?"open":""}" onclick="tog(event,${i})"><h3>${k.s}</h3><p>${k.m}</p><span class="tag c1">${k.p.toUpperCase()}</span><span class="tag c2">${k.w}</span><span class="tag c3">${k.a} ago</span>${k.me?'<span class="tag c4">MINE</span>':""}<div class="r"><textarea placeholder="Write your awesome reply..."></textarea><button class="b" onclick="snd(${i})">Send Reply</button> <button class="b" onclick="as(${i})">${k.me?"Unassign":"Assign to me"}</button> <button class="b" onclick="res(${i})">${k.st=="done"?"Reopen":"Resolve"}</button></div></div>`).join("")}
+function tog(e,i){if(e.target.closest(".r"))return;o=o==i?-1:i;draw()}function snd(i){alert("Reply sent to "+K[i].w);o=-1;draw()}function as(i){K[i].me^=1;draw()}function res(i){K[i].st=K[i].st=="done"?"open":"done";o=-1;draw()}
+document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>{f=n.dataset.f;document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("on",x==n));draw()});Q.oninput=draw;document.getElementById("rf").onclick=draw;draw();
+</script></body></html>

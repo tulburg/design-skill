@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoices</title>
+<style>
+  :root { color-scheme: light dark; --canvas: #f6f6f4; --card: #fff; --inset: #f4f4f5; --border: #e4e4e7; --text: #18181b; --soft: #3f3f46; --label: #71717a; --desc: #8a8a93; --on-text: #fff; --amber: #b45309; --focus: #6366f1; }
+  @media (prefers-color-scheme: dark) { :root { --canvas: #111113; --card: #1a1a1d; --inset: #232327; --border: #2c2c31; --text: #f4f4f5; --soft: #d4d4d8; --label: #a1a1aa; --desc: #71717a; --on-text: #18181b; --amber: #fbbf24; --focus: #818cf8; } }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--canvas); color: var(--text); font: 400 13px/18px Geist, -apple-system, system-ui, sans-serif; padding: 24px; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; }
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  h1 { font-size: 24px; line-height: 30px; font-weight: 600; margin-right: auto; }
+  button, input { font: inherit; color: inherit; }
+  .btn { height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); font-weight: 500; cursor: pointer; transition: background 120ms, transform 120ms; }
+  .btn:hover { background: var(--inset); }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: var(--text); border-color: var(--text); color: var(--on-text); }
+  .btn.primary:hover { background: color-mix(in srgb, var(--text) 86%, var(--card)); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .btn:disabled:active { transform: none; }
+  :focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 60%, transparent); }
+  .search { height: 32px; width: 220px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+  .search:focus-visible { box-shadow: none; }
+  .search:hover { border-color: var(--desc); }
+  .tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+  .tab { height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--soft); font-weight: 500; cursor: pointer; }
+  .tab:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
+  .tab:active { transform: scale(0.97); }
+  .tab[aria-selected="true"] { color: var(--text); background: color-mix(in srgb, var(--text) 9%, transparent); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; align-items: start; }
+  .list { display: flex; flex-direction: column; gap: 4px; padding: 0; list-style: none; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 100px 120px minmax(80px, auto); align-items: center; gap: 12px; width: 100%; height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); text-align: left; cursor: pointer; }
+  li:nth-child(3) { margin-top: 6px; }
+  .row:hover { background: var(--inset); }
+  .row:active { transform: scale(0.997); }
+  .row[aria-current="true"] { border-color: var(--focus); }
+  .row .client { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+  .row .num { color: var(--desc); }
+  .row.paid .client, .row.paid .amt, .row.paid .due { color: var(--soft); font-weight: 400; }
+  .row .late { color: var(--amber); font-weight: 500; }
+  .row .amt { text-align: right; font-variant-numeric: tabular-nums; }
+  .panel { display: flex; flex-direction: column; gap: 10px; padding: 12px 24px 12px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+  .panel h2 { overflow-wrap: anywhere; font-size: 15px; line-height: 20px; font-weight: 600; }
+  .sub { margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--desc); }
+  .facts { display: grid; grid-template-columns: 72px 1fr; gap: 4px 8px; }
+  .facts dt { font-size: 12px; font-weight: 500; color: var(--label); }
+  .actions { display: flex; gap: 8px; }
+  .note { font-size: 12px; line-height: 16px; color: var(--label); }
+  .note:empty { display: none; }
+  .empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+  .icon { display: grid; flex: none; place-items: center; width: 28px; height: 28px; padding: 0; margin-left: auto; border: 0; border-radius: 6px; background: none; color: var(--label); cursor: pointer; }
+  .icon:hover { background: var(--inset); }
+  .icon:active { transform: scale(0.97); }
+  .top { display: flex; align-items: start; gap: 8px; }
+  .why { overflow-wrap: anywhere; }
+  form.panel input { width: 100%; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  form.panel label { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--label); }
+  form.panel input { font-size: 13px; font-weight: 400; color: var(--text); }
+  .error { font-size: 12px; line-height: 16px; color: light-dark(#b91c1c, #f87171); }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-property: background !important; } }
+</style>
+</head>
+<body>
+<header>
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z"/></svg>
+  <div style="margin-right:auto"><h1>Invoices</h1><p class="sub">Manage all your invoices in one place</p></div>
+  <input class="search" type="search" aria-label="Search invoices" placeholder="Search">
+  <button class="btn" id="new">New invoice</button>
+</header>
+<div class="tabs" role="tablist" aria-label="Filter">
+  <button class="tab" role="tab" aria-selected="true" data-f="all">All</button>
+  <button class="tab" role="tab" aria-selected="false" data-f="late">Overdue</button>
+  <button class="tab" role="tab" aria-selected="false" data-f="draft">Draft</button>
+</div>
+<main>
+  <div>
+    <ul class="list"></ul>
+    <div class="empty" hidden><p class="why" id="why"></p><button class="btn" id="clear">Show all invoices</button></div>
+  </div>
+  <div>
+    <section class="panel" id="detail" aria-label="Selected invoice">
+      <div class="top"><div><h2></h2><p class="sub" style="color: var(--text)"></p><p class="note" id="copied" role="status"></p></div>
+        <button class="icon" id="copy"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
+      <dl class="facts"><dt>Amount</dt><dd id="amt"></dd><dt>Due</dt><dd id="due"></dd><dt>Status</dt><dd id="st"></dd></dl>
+      <div class="actions"><button class="btn primary" id="main"></button><button class="btn primary" id="paid">Mark as paid</button></div>
+      <p class="note" id="note" role="status"></p>
+    </section>
+    <form class="panel" id="form" novalidate hidden>
+      <h2>New invoice</h2>
+      <div class="field"><label for="fc">Client</label><input class="search" id="fc" aria-describedby="ec"><p class="error" id="ec" role="alert" hidden></p></div>
+      <div class="field"><label for="fa">Amount</label><input class="search" id="fa" inputmode="decimal" placeholder="1200" aria-describedby="ea"><p class="error" id="ea" role="alert" hidden></p></div>
+      <div class="actions"><button class="btn primary">Create draft</button><button class="btn" type="button" id="cancel">Cancel</button></div>
+    </form>
+  </div>
+</main>
+<footer class="sub" style="margin-top:24px">Crafted with care for modern teams</footer>
+<script>
+  // client, number, due date, amount, state (late, open, draft, paid), days late
+  let data = [
+    ["Northwind Studio", "INV-1042", "16 Dec", "$2,400", "late", 9], ["Harbor & Lane", "INV-1047", "23 Dec", "$860", "late", 2],
+    ["Fielding Labs", "INV-1051", "29 Dec", "$1,975", "open"], ["Otto Prints", "INV-1052", "4 Jan", "$320", "open"],
+    ["Marlow Clinic", "INV-1053", "8 Jan", "$5,100", "open"], ["Juniper Foods", "INV-1054", "12 Jan", "$1,240", "draft"],
+  ];
+  let filter = "all", query = "", sel = 0;
+  const $ = (s) => document.querySelector(s), list = $(".list");
+  const status = (d) => ({ late: `${d[5]} days late`, open: "Sent", draft: "Not sent", paid: "Paid" })[d[4]];
+  const shown = () => data.map((d, i) => [d, i]).filter(([d]) => (filter === "all" || d[4] === filter) && [d[0], d[1], d[2], d[3], status(d)].join(" ").toLowerCase().includes(query.toLowerCase()));
+  function draw(note = "") {
+    const s = shown();
+    if (s.length && !s.some(([, i]) => i === sel)) sel = s[0][1];
+    list.replaceChildren(...s.map(([d, i]) => {
+      const li = document.createElement("li"), b = document.createElement("button");
+      b.className = "row" + (d[4] === "paid" ? " paid" : ""); b.setAttribute("aria-current", i === sel);
+      b.innerHTML = `<span class="client"></span><span class="num mono">${d[1]}</span><span class="due ${d[4] === "late" ? "late" : ""}">${d[4] === "open" ? `Due ${d[2]}` : status(d)}</span><span class="amt">${d[3]}</span>`;
+      b.firstChild.textContent = b.firstChild.title = d[0]; b.onclick = () => { sel = i; if (!$("#form").hidden) form(false); draw(); list.querySelector("[aria-current=true]").focus(); };
+      li.append(b); return li;
+    }));
+    $(".empty").hidden = s.length > 0; $("#detail").hidden = !s.length || !$("#form").hidden;
+    $("#why").textContent = query ? `No ${{ late: "overdue invoice", draft: "draft" }[filter] ?? "invoice"} matches "${query}".` : filter === "late" ? "Nothing is overdue." : filter === "draft" ? "No drafts. New invoices start as one." : "No invoices yet.";
+    const d = data[sel];
+    $("h2").textContent = d[0]; $("#detail .sub").textContent = d[1]; $("#amt").textContent = d[3]; $("#due").textContent = d[2]; $("#st").textContent = status(d);
+    $("#main").textContent = d[4] === "draft" ? "Send invoice" : "Send reminder";
+    $("#main").hidden = d[4] === "paid"; $("#paid").disabled = d[4] === "draft"; $("#paid").textContent = d[4] === "paid" ? "Mark as unpaid" : "Mark as paid";
+    $("#note").textContent = note; $("#copied").textContent = "";
+    const start = !query && filter !== "late"; // no drafts, or no invoices at all
+    $("#clear").textContent = start ? "New invoice" : query && filter === "all" ? "Clear search" : "Show all invoices"; $("#clear").onclick = () => { if (start) return form(true); all(); draw(); };
+  }
+  const tab = (f) => { filter = f; document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", x.dataset.f === f)); };
+  document.querySelectorAll(".tab").forEach((t) => (t.onclick = () => { tab(t.dataset.f); draw(); }));
+  $(".search").oninput = (e) => { query = e.target.value.trim(); draw(); };
+  const all = () => { tab("all"); query = $("header .search").value = ""; };
+  $("#main").onclick = () => { const d = data[sel]; if (d[4] === "draft") { all(); d[4] = "open"; draw("Invoice sent."); } else draw("Reminder sent."); };
+  $("#paid").onclick = () => { const d = data[sel]; all(); if (d[4] === "paid") { d[4] = d[5] ? "late" : "open"; draw("Marked as unpaid."); } else { d[4] = "paid"; draw("Marked as paid."); } };
+  $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(data[sel][1]); $("#copied").textContent = "Copied."; } catch { $("#copied").textContent = "Could not copy. Select the number and copy it."; } };
+  const form = (on) => { $("#form").hidden = !on; $("#ec").hidden = $("#ea").hidden = true; $("#new").hidden = on; draw(); (on ? $("#fc") : $("#new")).focus(); };
+  $("#new").onclick = () => form(true); $("#cancel").onclick = () => form(false);
+  $("#form").onsubmit = (e) => {
+    e.preventDefault();
+    const c = $("#fc").value.trim(), v = $("#fa").value.trim(), a = /^\$?(\d{1,6}|\d{1,3},\d{3})$/.test(v) ? Number(v.replace(/[$,]/g, "")) : 0;
+    $("#ec").textContent = "Enter a client name."; $("#ec").hidden = !!c;
+    $("#ea").textContent = "Enter whole dollars from 1 to 999,999, like 1200."; $("#ea").hidden = a > 0;
+    if (!c || !(a > 0)) return (c ? $("#fa") : $("#fc")).focus();
+    data.unshift([c, `INV-${1049 + data.length}`, "24 Jan", `$${a.toLocaleString("en-US")}`, "draft"]); sel = 0; all(); $("#form").reset(); form(false);
+  };
+  draw();
+</script>
+</body>
+</html>

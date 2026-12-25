@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Support inbox</title><link rel="stylesheet" href="../house.css">
+<style>
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  header h1 { margin-right: auto; }
+  #q { width: 220px; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+  .tab { height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--soft); font-weight: 500; cursor: pointer; }
+  .tab:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
+  .tab:active { transform: scale(0.97); }
+  .tab[aria-selected="true"] { color: var(--text); background: color-mix(in srgb, var(--text) 9%, transparent); }
+  main { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .list { display: flex; flex-direction: column; gap: 4px; }
+  .ticket { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); text-align: left; cursor: pointer; }
+  .ticket:hover { background: var(--inset); }
+  .ticket:active { transform: scale(0.997); }
+  .ticket[aria-current="true"] { border-color: var(--focus); }
+  .ticket .t { overflow: hidden; font-size: 14px; line-height: 20px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+  .ticket > :nth-child(even) { text-align: right; }
+  .ticket .late { line-height: 20px; }
+  .error { font-size: 12px; line-height: 16px; color: var(--red); }
+  #why { overflow-wrap: anywhere; }
+  .note { overflow-wrap: anywhere; font-size: 12px; line-height: 16px; color: var(--label); }
+</style></head><body>
+<header><h1>Support inbox</h1><input class="field" id="q" type="search" aria-label="Search tickets" placeholder="Search"><button class="btn" id="rf">Refresh</button></header>
+<div class="tabs" role="tablist" aria-label="Mailbox"><button class="tab" role="tab" data-f="open" aria-selected="true">Open</button><button class="tab" role="tab" data-f="mine" aria-selected="false">Mine</button><button class="tab" role="tab" data-f="done" aria-selected="false">Resolved</button></div>
+<main><div><ul class="list" id="l"></ul><div class="panel" id="none" hidden><p id="why"></p><div class="line"><button class="btn" id="all">Show open tickets</button></div></div></div>
+  <div><p class="note" id="n" role="status" hidden></p><section class="panel" id="d" aria-label="Ticket"></section></div></main>
+<script>
+let K = [{s:"Charged twice for November",w:"Lena Ortiz",a:"3 hours",p:"high",me:1,st:"open",m:"I see two payments of $48 on my card. Can you refund one?"},{s:"Can't add a second user",w:"Tom Hale",a:"5 hours",p:"normal",me:0,st:"open",m:"The invite button does nothing on my phone."},{s:"Export is missing columns",w:"Aiko Mori",a:"1 day",p:"normal",me:1,st:"open",m:"The CSV has no dates since Monday."},{s:"How do I change my plan?",w:"Dan Fox",a:"2 days",p:"low",me:0,st:"done",m:"I want to move to yearly billing."}];
+const $ = (i) => document.getElementById(i), P = { high: '<span class="late">High</span>', normal: "", low: '<span class="soft">Low</span>' };
+const drafts = {};
+let f = "open", sel = 0;
+const shown = () => K.map((k, i) => i).filter((i) => { const k = K[i]; return (f === "done" ? k.st === "done" : k.st === "open" && (f !== "mine" || k.me)) && (k.s + k.w + k.m).toLowerCase().includes($("q").value.toLowerCase()); });
+function draw(note = "") {
+  const z = shown();
+  if (!z.includes(sel)) sel = z[0] ?? -1;
+  $("l").innerHTML = z.map((i) => { const k = K[i]; return `<li><button class="ticket" aria-current="${i === sel}" data-i="${i}"><span class="t">${k.s}</span>${P[k.p] || "<span></span>"}<span class="sub cut">${k.w}</span><span class="soft">${k.me && f !== "mine" ? "Mine, " : ""}${k.a} ago</span></button></li>`; }).join("");
+  $("l").querySelectorAll("button").forEach((b) => (b.onclick = () => { sel = +b.dataset.i; draw(); $("l").querySelector("[aria-current=true]").focus(); }));
+  $("none").hidden = z.length > 0; $("d").hidden = !z.length; $("all").hidden = f === "open" && !$("q").value; $("all").textContent = $("q").value ? "Clear search" : "Show open tickets";
+  $("why").textContent = $("q").value ? `No ${{ done: "resolved ticket", mine: "ticket assigned to you" }[f] ?? "open ticket"} matches "${$("q").value}".` : f === "mine" ? "Nothing is assigned to you." : f === "done" ? "Nothing is resolved yet." : "No open tickets. New ones appear here.";
+  $("n").hidden = !note; $("n").textContent = note; $("n").style.marginBottom = "8px";
+  const k = K[sel];
+  if (!k) return;
+  $("d").innerHTML = `<div class="line"><h2 class="grow cut" title="${k.s}">${k.s}</h2><button class="btn" id="as">${k.me ? "Unassign me" : "Assign to me"}</button><button class="btn" id="rs">${k.st === "done" ? "Reopen" : "Resolve"}</button></div><p>${k.m}</p><textarea class="field" id="re" aria-label="Reply to ${k.w}" placeholder="Reply to ${k.w}" aria-describedby="er"></textarea><p class="error" id="er" role="alert" hidden></p><div class="line"><button class="btn primary" id="sd">Send reply</button></div>`;
+  $("re").value = drafts[sel] ?? ""; $("re").oninput = () => { drafts[sel] = $("re").value; $("er").hidden = true; };
+  $("as").onclick = () => { k.me ^= 1; draw(k.me ? `"${k.s}" is assigned to you.` : `"${k.s}" is no longer assigned to you.`); ($("d").hidden ? $("q") : $("as")).focus(); };
+  $("rs").onclick = () => { k.st = k.st === "done" ? "open" : "done"; draw(`"${k.s}" ${k.st === "done" ? "resolved" : "reopened"}.`); ($("l").querySelector("[aria-current=true]") ?? $("q")).focus(); };
+  $("sd").onclick = () => { if (!$("re").value.trim()) { $("er").textContent = "Write a reply first."; $("er").hidden = false; return $("re").focus(); } delete drafts[sel]; draw(`Reply sent to ${k.w}.`); $("re").focus(); };
+}
+const tab = (v) => { f = v; document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", x.dataset.f === v)); };
+document.querySelectorAll(".tab").forEach((t) => (t.onclick = () => { tab(t.dataset.f); draw(); }));
+$("q").oninput = () => draw(); $("rf").onclick = () => draw("Up to date."); $("all").onclick = () => { if ($("q").value) $("q").value = ""; else tab("open"); draw(); $("q").focus(); };
+draw();
+</script></body></html>

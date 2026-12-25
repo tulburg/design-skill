@@ -1,0 +1,33 @@
+/* The taste profile as CSS, shared by the "after" screens. */
+:root { color-scheme: light dark; --canvas: #f6f6f4; --card: #fff; --inset: #f4f4f5; --border: #e4e4e7; --text: #18181b; --soft: #3f3f46; --label: #71717a; --desc: #8a8a93; --on-text: #fff; --amber: #b45309; --red: #b91c1c; --focus: #6366f1; --ease: cubic-bezier(0.23, 1, 0.32, 1); }
+@media (prefers-color-scheme: dark) { :root { --canvas: #111113; --card: #1a1a1d; --inset: #232327; --border: #2c2c31; --text: #f4f4f5; --soft: #d4d4d8; --label: #a1a1aa; --desc: #71717a; --on-text: #18181b; --amber: #fbbf24; --red: #f87171; --focus: #818cf8; } }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { padding: 24px; background: var(--canvas); color: var(--text); font: 400 13px/18px Geist, -apple-system, system-ui, sans-serif; }
+h1 { font-size: 24px; line-height: 30px; font-weight: 600; }
+h2 { font-size: 15px; line-height: 20px; font-weight: 600; }
+ul { padding: 0; list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.sub { font-size: 12px; line-height: 16px; color: var(--desc); }
+.label { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--label); }
+.mono { font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; }
+.btn { height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background 120ms, transform 120ms var(--ease); }
+.btn:hover { background: var(--inset); }
+.btn:active { transform: scale(0.97); }
+.btn.primary { border-color: var(--text); background: var(--text); color: var(--on-text); }
+.btn.primary:hover { background: color-mix(in srgb, var(--text) 86%, var(--card)); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn.small { height: 28px; padding: 0 8px; border-radius: 6px; }
+.field { height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+textarea.field { width: 100%; height: 76px; padding: 8px 12px; resize: vertical; }
+.field:hover { border-color: var(--desc); }
+.field[aria-invalid="true"] { border-color: var(--red); }
+:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 60%, transparent); }
+.panel { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.line { display: flex; align-items: center; gap: 8px; }
+.grow { flex: 1; min-width: 0; }
+.soft { font-size: 12px; line-height: 16px; color: var(--soft); }
+.cut { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.late { color: var(--amber); font-weight: 500; }
+.bad { color: var(--red); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-property: background !important; animation: none !important; } }

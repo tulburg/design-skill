@@ -1,0 +1,10 @@
+# Changes
+
+What the owner's corrections changed, newest first.
+
+| Date | Change | Because |
+|---|---|---|
+| 2026-12-25 | Section labels in normal case (T-5, TYP-3) | Picked panel B from two samples (D-9) |
+| 2026-12-25 | Description gray `#a1a1aa` to `#8a8a93` (T-9, HIE-3) | "It was still a bit too light, but i personally prefer a clear color difference from title to description" |
+| 2026-12-25 | Descriptions lighter than the usual contrast minimum (T-9, FUN-1) | Picked card A blind (D-4) |
+| 2026-12-25 | Purpose is the first check, even spacing the second (T-1, T-2) | "things most be on the UI for a purpose" |

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Team settings</title><link rel="stylesheet" href="../house.css">
+<style>
+  body { max-width: 688px; margin: 0 auto; }
+  h1 { margin-bottom: 12px; }
+  main { display: flex; flex-direction: column; gap: 12px; }
+  .members { display: flex; flex-direction: column; }
+  .member { display: flex; align-items: center; gap: 8px; min-height: 48px; border-top: 1px solid var(--border); }
+  .member .who { font-size: 14px; line-height: 20px; font-weight: 600; }
+  .error { font-size: 12px; line-height: 16px; color: var(--red); }
+  .note { overflow-wrap: anywhere; font-size: 12px; line-height: 16px; color: var(--label); }
+</style></head><body>
+<h1>Team settings</h1>
+<main>
+  <section class="panel"><label class="label" for="tn">Team name</label>
+    <div class="line"><input class="field grow" id="tn" value="Harborlight"><button class="btn" id="sv" disabled>Save</button></div>
+    <p class="note" id="sn" role="status" hidden></p></section>
+  <section class="panel"><h2>Members</h2>
+    <form class="line" id="f" novalidate><input class="field grow" id="em" type="email" aria-label="Email to invite" placeholder="Email" aria-describedby="er"><select class="field" id="ro" aria-label="Role"><option>Member</option><option>Admin</option><option>Viewer</option></select><button class="btn primary">Invite</button></form>
+    <p class="error" id="er" role="alert" hidden></p>
+    <div class="line" id="done" role="status" hidden><span class="note grow" id="dt"></span><button class="btn small" id="un">Undo</button></div>
+    <ul class="members" id="ms"></ul></section>
+</main>
+<script>
+let M = [["Ada Nwosu","ada@harborlight.co","Admin"],["Jonas Weber","jonas@harborlight.co","Member"],["Mei Tanaka","mei@harborlight.co","Member"],["Ravi Shah","ravi@harborlight.co","Viewer"]];
+const esc = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), $ = (i) => document.getElementById(i);
+let name = $("tn").value, before = null;
+const say = (t, old) => { before = old; $("dt").textContent = t; $("done").hidden = false; };
+function draw() {
+  $("ms").innerHTML = M.map((m, i) => `<li class="member"><div class="grow"><div class="who cut" title="${esc(m[0] || m[1])}">${esc(m[0] || m[1])}</div>${m[0] ? `<div class="sub cut">${esc(m[1])}</div>` : ""}</div>${m[0] ? "" : `<span class="soft">Not joined yet</span>`}<select class="field" aria-label="Role of ${esc(m[0] || m[1])}" onchange="setRole(${i}, this.value)">${["Member","Admin","Viewer"].map((r) => `<option ${r === m[2] ? "selected" : ""}>${r}</option>`).join("")}</select><button class="btn" onclick="rm(${i})" aria-label="Remove ${esc(m[0] || m[1])}">Remove</button></li>`).join("") || '<li class="member">Nobody is on the team yet. Invite the first person above.</li>';
+}
+function setRole(i, r) { const old = structuredClone(M); M[i][2] = r; draw(); say(`${M[i][0] || M[i][1]} is now ${r}.`, old); $("ms").children[i].querySelector("select").focus(); }
+function rm(i) { const old = structuredClone(M), [m] = M.splice(i, 1); draw(); say(`${m[0] || m[1]} removed.`, old); $("un").focus(); }
+$("un").onclick = () => { M = before; $("done").hidden = true; draw(); $("em").focus(); };
+$("f").onsubmit = (e) => {
+  e.preventDefault();
+  const v = $("em").value.trim().toLowerCase(), bad = !/^\S+@\S+\.\S+$/.test(v) ? "Enter a full email address, like name@company.com." : M.some((m) => m[1] === v) ? "This person is already on the team." : "";
+  $("er").textContent = bad; $("er").hidden = !bad; $("em").setAttribute("aria-invalid", !!bad);
+  if (bad) return $("em").focus();
+  const old = structuredClone(M); M.push(["", v, $("ro").value]); $("em").value = ""; draw(); say(`${v} invited.`, old);
+};
+$("tn").oninput = () => { $("sv").disabled = !$("tn").value.trim() || $("tn").value === name; const none = !$("tn").value.trim(); $("sn").textContent = none ? "Enter a team name." : ""; $("sn").className = none ? "error" : "note"; $("sn").hidden = !none; };
+$("sv").onclick = () => { name = $("tn").value; $("sv").disabled = true; $("sn").textContent = "Team name saved."; $("sn").hidden = false; };
+draw();
+</script></body></html>

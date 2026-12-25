@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Deploys</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#e9e5ff;min-height:100vh;padding:48px}
+.hero{margin-bottom:40px}.hero h1{font-size:44px;font-weight:800;margin:0;background:linear-gradient(90deg,#a78bfa,#ec4899);-webkit-background-clip:text;color:transparent}
+.hero p{font-size:18px;color:#c4b5fd;margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:40px}
+.stat{padding:28px 24px;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(167,139,250,.5);box-shadow:0 0 40px rgba(139,92,246,.35);transition:all .4s}
+.stat:hover{transform:scale(1.05)}.stat .k{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:#c4b5fd}.stat .v{font-size:36px;font-weight:800;margin-top:12px}.stat .d{color:#f9a8d4;font-size:14px;margin-top:8px}
+.panel{padding:32px;border-radius:24px;background:rgba(255,255,255,.06)}
+.panel h2{margin:0 0 6px;font-size:24px;font-weight:800}.panel>p{margin:0 0 24px;color:#e9e5ff}
+.dep{display:flex;align-items:center;gap:20px;padding:22px 24px 18px;border-radius:18px;background:rgba(255,255,255,.07);margin-bottom:16px}
+.dep:nth-child(4){margin-bottom:26px}.dep b{font-size:17px}.dep .meta{font-size:14px;color:#c4b5fd}.grow{flex:1}
+.pill{padding:6px 14px;border-radius:99px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.ok{background:#22c55e;color:#fff;box-shadow:0 0 18px #22c55e}.bad{background:#ef4444;color:#fff}.run{background:#a855f7;color:#fff;animation:p 1.4s infinite}
+@keyframes p{50%{transform:scale(1.08);opacity:.6}}
+button{border:0;border-radius:99px;padding:14px 26px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,#8b5cf6,#ec4899);cursor:pointer;outline:none;transition:all .3s}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center}.modal.on{display:grid}.box{width:520px;padding:40px;border-radius:28px;background:#241f47}
+pre{white-space:pre-wrap;font-size:13px;background:#000;padding:16px;border-radius:12px;color:#fca5a5}
+</style></head><body>
+<div class="hero"><h1>Welcome back, Sam! 🚀</h1><p>Supercharge your deployments with real-time insights ✨</p></div>
+<div class="stats">
+<div class="stat"><div class="k">🔥 Deploys today</div><div class="v" id="s1"></div><div class="d">+12%!</div></div>
+<div class="stat"><div class="k">⚠️ Failed</div><div class="v" id="s2"></div><div class="d">Needs love</div></div>
+<div class="stat"><div class="k">⏱️ Avg time</div><div class="v">2m 14s</div><div class="d">Blazing fast</div></div>
+<div class="stat"><div class="k">💜 Uptime</div><div class="v">99.98%</div><div class="d">Keep it up!</div></div></div>
+<div class="panel"><h2>Recent Deploys 📦</h2><p>All of your most recent deployments in one place.</p><div id="list"></div></div>
+<div class="modal" id="m"><div class="box"><h2 id="mt"></h2><pre id="ml"></pre><button id="rb">Roll Back 🔄</button> <button id="rt">Retry ⚡</button> <button id="cl">Close</button></div></div>
+<script>
+const D=[{n:"api",v:"4f2a91c",by:"Priya",t:"12 minutes ago",s:"bad",l:"Migration 0042 failed: column \"region\" already exists"},{n:"web",v:"b81d3e0",by:"Sam",t:"now",s:"run",l:"Building: 41 of 68 modules"},{n:"worker",v:"19cc7a4",by:"Lee",t:"1 hour ago",s:"ok",l:"Healthy on 3 machines"},{n:"web",v:"a02f6b7",by:"Sam",t:"2 hours ago",s:"ok",l:"Healthy on 4 machines"},{n:"api",v:"7de0b15",by:"Priya",t:"yesterday",s:"ok",l:"Healthy on 3 machines"}];
+const T={ok:"Live ✅",bad:"Failed ❌",run:"Building"};let cur=0;
+function draw(){document.getElementById("list").innerHTML=D.map((d,i)=>`<div class="dep"><div class="grow"><b>${d.n}</b><div class="meta">${d.v} by ${d.by}, ${d.t}</div></div><span class="pill ${d.s}">${T[d.s]}</span><button onclick="show(${i})">View Details</button></div>`).join("");s1.textContent=D.length-1;s2.textContent=D.filter(d=>d.s=="bad").length}
+function show(i){cur=i;mt.textContent=D[i].n+" "+D[i].v;ml.textContent=D[i].l;m.classList.add("on")}
+cl.onclick=()=>m.classList.remove("on");rt.onclick=()=>{D[cur].s="run";D[cur].t="now";D[cur].l="Building: 1 of 68 modules";m.classList.remove("on");draw()};
+rb.onclick=()=>{if(confirm("Roll back "+D[cur].n+"?")){D[cur].s="ok";D[cur].l="Rolled back to the version before";m.classList.remove("on");draw()}};draw();
+</script></body></html>

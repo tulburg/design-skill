@@ -1,0 +1,203 @@
+#!/usr/bin/env node
+// Runs the measured checks on a page and prints the numbers as JSON. It only reads: the page is
+// opened in a separate, temporary Chrome, and nothing is written except --shot.
+// Needs Node 22 or later and Chrome or Chromium. No packages.
+import { spawn, spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { measurePage } from "./page.mjs";
+
+const HELP = `measure.mjs <url | file.html | spill:S-1/ab-2> [options]
+
+  --width N --height N   window size (default 1280 x 800)
+  --dark                 use the dark color scheme
+  --scope CSS            measure only inside this element
+  --click CSS            click this first, to reach a state
+  --type CSS=text        type into this first; --click and --type repeat, in order
+  --wait MS              extra time before measuring (default 300)
+  --system FILE          JSON with the project's own values: spacing, sizes, weights, radii,
+                         heights, secondary, maxMs. Missing keys keep the profile's values
+  --shot FILE.png        also save a screenshot
+  --full                 include every hit (default: the first 12 per check)`;
+
+const args = process.argv.slice(2);
+const opt = { width: 1280, height: 800, wait: 300, click: [] };
+let target;
+for (let i = 0; i < args.length; i++) {
+  const a = args[i];
+  if (a === "--help" || a === "-h") { console.log(HELP); process.exit(0); }
+  else if (a === "--dark" || a === "--full") opt[a.slice(2)] = true;
+  else if (a === "--click" || a === "--type") opt.click.push([a.slice(2), args[++i] ?? ""]);
+  else if (["--width", "--height", "--wait"].includes(a)) opt[a.slice(2)] = Number(args[++i]);
+  else if (["--scope", "--system", "--shot"].includes(a)) opt[a.slice(2)] = args[++i];
+  else if (a.startsWith("--")) fail(`Unknown option ${a}\n\n${HELP}`);
+  else target = a;
+}
+if (!target) fail(HELP);
+function fail(msg) { console.error(msg); process.exit(1); }
+
+// The profile's values (references/taste.md). --system replaces any of them.
+const PROFILE = {
+  spacing: [0, 1, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64],
+  sizes: [11, 12, 13, 14, 15, 24],
+  weights: [400, 500, 600],
+  radii: [0, 4, 6, 8, 12, 16],
+  heights: [[24, 28], [32, 36]],
+  secondary: ["#8a8a93", "#71717a"],
+  maxMs: 200,
+};
+const system = opt.system ? JSON.parse(readFileSync(opt.system, "utf8")) : {};
+const cfg = { ...PROFILE, ...system, scope: opt.scope ?? null };
+
+const temp = mkdtempSync(join(tmpdir(), "measure-"));
+let chrome;
+const cleanup = () => {
+  chrome?.kill("SIGKILL");
+  try { rmSync(temp, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch {}
+};
+process.on("exit", cleanup);
+for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => process.exit(1));
+
+function toUrl(t) {
+  const spill = t.match(/^spill:(S-\d+)\/(ab-\d+)$/);
+  if (spill) {
+    const r = spawnSync("spill", ["call", "spill_design_read", "--spec", spill[1], "--node", spill[2]], { encoding: "utf8" });
+    if (r.status !== 0) fail(`Could not read ${t}: ${r.stderr || r.error?.message}`);
+    const html = r.stdout.slice(r.stdout.indexOf("<"));
+    const file = join(temp, "design.html");
+    writeFileSync(file, `<!doctype html><meta charset="utf-8"><title>${t}</title><style>body{margin:0}</style>${html}`);
+    return pathToFileURL(file).href;
+  }
+  if (/^https?:|^file:/.test(t)) return t;
+  if (!existsSync(t)) fail(`No such file: ${t}`);
+  return pathToFileURL(resolve(t)).href;
+}
+
+function findChrome() {
+  const paths = [
+    process.env.CHROME_PATH,
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+    "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
+  ];
+  return paths.find((p) => p && existsSync(p)) ?? fail("Chrome or Chromium not found. Set CHROME_PATH.");
+}
+
+async function connect() {
+  const profile = join(temp, "profile");
+  chrome = spawn(findChrome(), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
+    "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
+  const portFile = join(profile, "DevToolsActivePort");
+  let port;
+  for (let i = 0; i < 150 && !port; i++) {
+    if (existsSync(portFile)) port = readFileSync(portFile, "utf8").split("\n")[0];
+    if (!port) await sleep(100);
+  }
+  if (!port) fail("Chrome did not start.");
+  const tab = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page");
+  const ws = new WebSocket(tab.webSocketDebuggerUrl);
+  await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = () => no(new Error("Could not connect to Chrome.")); });
+  let id = 0;
+  const waiting = new Map(), events = new Map();
+  ws.onmessage = (m) => {
+    const d = JSON.parse(m.data);
+    if (d.id) {
+      const w = waiting.get(d.id);
+      waiting.delete(d.id);
+      d.error ? w.no(new Error(d.error.message)) : w.ok(d.result);
+    } else { events.get(d.method)?.(d.params); events.delete(d.method); }
+  };
+  return {
+    send: (method, params = {}) => new Promise((ok, no) => { waiting.set(++id, { ok, no }); ws.send(JSON.stringify({ id, method, params })); }),
+    once: (method, ms) => new Promise((ok) => { events.set(method, () => ok(true)); setTimeout(() => ok(false), ms); }),
+    close: () => ws.close(),
+  };
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const page = await connect();
+const run = async (expression, byValue = true) => {
+  const r = await page.send("Runtime.evaluate", { expression, returnByValue: byValue, awaitPromise: true });
+  if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
+  return byValue ? r.result.value : r.result;
+};
+const media = (reduced) => page.send("Emulation.setEmulatedMedia", { features: [
+  { name: "prefers-color-scheme", value: opt.dark ? "dark" : "light" },
+  { name: "prefers-reduced-motion", value: reduced ? "reduce" : "no-preference" },
+] });
+
+for (const d of ["Page", "DOM", "CSS", "Runtime"]) await page.send(`${d}.enable`);
+await page.send("Emulation.setDeviceMetricsOverride", { width: opt.width, height: opt.height, deviceScaleFactor: 1, mobile: false });
+await media(false);
+const url = toUrl(target);
+const loaded = page.once("Page.loadEventFired", 20000);
+const nav = await page.send("Page.navigate", { url });
+if (nav.errorText) fail(`Could not open ${url}: ${nav.errorText}`);
+if (!(await loaded)) console.error("The page did not finish loading in 20 seconds; measuring what is there.");
+await run("document.fonts.ready.then(() => 1)");
+await sleep(opt.wait);
+for (const [how, value] of opt.click) {
+  const cut = value.lastIndexOf("="), css = how === "type" ? value.slice(0, cut) : value;
+  if (!(await run(`(() => { const e = document.querySelector(${JSON.stringify(css)}); e?.${how === "type" ? "focus" : "click"}(); return !!e; })()`))) fail(`--${how} found nothing: ${css}`);
+  if (how === "type") await page.send("Input.insertText", { text: value.slice(cut + 1) });
+  await sleep(opt.wait);
+}
+if (opt.scope && !(await run(`!!document.querySelector(${JSON.stringify(opt.scope)})`))) fail(`--scope found nothing: ${opt.scope}`);
+
+const call = (extra) => run(`(${measurePage})(${JSON.stringify({ ...cfg, ...extra })})`);
+const out = await call({});
+
+if (opt.shot) {
+  const s = await page.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
+  writeFileSync(opt.shot, Buffer.from(s.data, "base64"));
+}
+
+// MOT-5: look again with reduced motion on.
+await media(true);
+await sleep(50);
+out.results["MOT-5"] = (await call({ only: "MOT-5" })).results["MOT-5"];
+await media(false);
+
+// STA-1 to STA-3: put each kind of control into the state and compare its styles.
+const count = await run(`(${measurePage})(${JSON.stringify({ ...cfg, only: "controls" })})`);
+await page.send("DOM.getDocument", { depth: 0 });
+await run("document.activeElement?.blur()"); // --type leaves the field focused
+await run(`(() => { const s = document.createElement("style"); s.textContent = "*,*::before,*::after{transition:none!important;animation:none!important}"; document.head.append(s); })()`);
+const states = { "STA-1": ["hover"], "STA-2": ["focus", "focus-visible"], "STA-3": ["hover", "active"] };
+const hits = { "STA-1": [], "STA-2": [], "STA-3": [] };
+const tested = { "STA-1": 0, "STA-2": 0, "STA-3": 0 };
+for (let i = 0; i < count.length; i++) {
+  const obj = await run(`window.__controls[${i}]`, false);
+  const { nodeId } = await page.send("DOM.requestNode", { objectId: obj.objectId });
+  if (!nodeId) continue;
+  const look = () => run(`window.__look(${i})`);
+  const rest = await look();
+  let hover;
+  for (const [id, forcedPseudoClasses] of Object.entries(states)) {
+    if (id === "STA-3" && !count[i].button) continue;
+    if (id === "STA-1" && count[i].field) continue;
+    await page.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses });
+    const now = await look();
+    if (id === "STA-1") hover = now;
+    tested[id]++;
+    if (now === (id === "STA-3" ? hover ?? rest : rest)) hits[id].push({ where: count[i].where, found: `no change (${count[i].like} like it)` });
+  }
+  await page.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [] });
+}
+for (const id of Object.keys(hits)) out.results[id] = { status: !tested[id] ? "none" : hits[id].length ? "fail" : "pass", tested: tested[id], hits: hits[id] };
+
+// Stable order, and short unless --full: passes and checks with nothing to test are only named.
+const pass = [], nothing = [], results = {};
+for (const id of Object.keys(out.results).sort((a, b) => a.localeCompare(b, "en", { numeric: true }))) {
+  const { hits: found = [], ...r } = out.results[id];
+  if (r.status === "none") nothing.push(id);
+  else if (!found.length && !r.unverified) pass.push(id);
+  else results[id] = { ...r, hits: opt.full ? found : found.slice(0, 12), ...(!opt.full && found.length > 12 && { more: found.length - 12 }) };
+}
+out.page = { target, width: opt.width, height: opt.height, theme: opt.dark ? "dark" : "light", ...(opt.scope && { scope: opt.scope }), ...(opt.click.length && { after: opt.click.map((c) => c.join(" ")) }), values: opt.system ? "project" : "profile", ...out.page };
+console.log(JSON.stringify({ page: out.page, results, pass, nothingToTest: nothing, inventory: out.inventory }, null, 1));
+page.close();
+process.exit(0);

@@ -1,0 +1,67 @@
+# Refactor a design
+
+Turn a design into what the owner likes, without losing anything it does.
+
+## 1. Know what it does
+
+Before changing anything:
+
+1. Run [verify.md](verify.md). The fails are the work list.
+2. List every **function**: each thing a user can do or find out here, including ones behind menus, shortcuts, hover and empty or error states. Read the code as well as the screen.
+3. Save a screenshot as "before".
+
+Put the design somewhere safe to change:
+
+| Given | Work on |
+|---|---|
+| A web app | The code, in place, on its own branch. Never the branch it is on now. Not a git project? Copy the files first. |
+| An HTML file | A copy beside it. |
+| A Spill design | A copy, as a new variant: `spill_design_duplicate` with `variant`. |
+| A screenshot | A working HTML page that rebuilds it. |
+
+## 2. Change it, large to small
+
+Finish each step across the whole screen before the next.
+
+1. **Remove** what has no job (PUR). Keep a list of what went and why.
+2. **Flow, layout, focus** (HIE). Put the main task first. Put controls next to what they change.
+3. **Spacing and type** (SPC, TYP). Set the gap on containers. Compact, then even.
+4. **Color, surfaces, corners** (COL, SUR, CTL, DEC).
+5. **States, motion, words** (STA, MOT, COP).
+6. **Baseline** (FUN).
+
+Use the project's own components and tokens where it has them. Add no new dependency without asking.
+
+### Changing the flow
+
+Anything about the design may change, including the steps of a task, without asking first.
+
+- Change a flow to make it shorter or clearer: fewer steps, fewer screens, fewer choices at once. Never for novelty.
+- Every function on the list can still be done. Moving it is fine, losing it is not.
+- Actions that delete, pay, send or publish keep their confirmation or undo. If one had neither, say so in the report.
+- Leave what the app does alone: data, requests and rules stay as they are.
+
+## 3. Check it
+
+1. Verify again, in light and dark, and in every state you touched.
+2. Go through the function list and **use** each one in the browser. Reading the code is not enough.
+3. Fix what fails and repeat. After three rounds, stop and say what is left and why.
+
+## 4. Report
+
+```
+<Screen>: 11 must fails, now 0. 8 should fails, now 1.
+Before: <image>   After: <image>
+
+Removed
+- "Welcome back, Sam!": says nothing the user can use.
+
+Flow
+- Approving took 3 steps (open, review tab, approve). Now 1: approve from the row, with undo.
+
+Fixed: PUR-1, SPC-1, SPC-3, HIE-2 ...
+Left: CTL-1, the date picker comes from a library.
+Functions: 9 before, 9 after, all used in the browser.
+```
+
+Say plainly what you did not check. If the owner corrects the result, go to [learn.md](learn.md).
