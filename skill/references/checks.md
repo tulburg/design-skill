@@ -120,12 +120,15 @@ These are not a style: a framework's defaults, one-off values, and the look tool
 
 | ID | Check | Level | Kind |
 |---|---|---|---|
-| MOT-1 | It should animate at all | should | judged |
+| MOT-1 | Motion has a job | should | judged |
 | MOT-2 | Short, and quick to start | should | measured |
 | MOT-3 | Only cheap properties move | should | measured |
 | MOT-4 | Loops mean work in progress | should | measured |
 | MOT-5 | Reduced motion is respected | must | measured |
 | MOT-6 | Things open from their trigger | should | judged |
+| MOT-7 | Nobody waits for motion | must | measured |
+| MOT-8 | Many things move together | should | measured |
+| MOT-9 | Closing is quicker than opening | should | judged |
 | COP-1 | Words are plain | should | judged |
 | COP-2 | Changes say compared with what | should | judged |
 | COP-3 | One format per kind of value | should | judged |

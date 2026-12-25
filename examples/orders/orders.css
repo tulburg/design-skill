@@ -1,0 +1,59 @@
+/* Layout of the work order screen, shared by both pages. */
+:root { --green: #15803d; }
+@media (prefers-color-scheme: dark) { :root { --green: #4ade80; } }
+body { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; }
+nav { display: flex; flex-direction: column; gap: 2px; }
+.side { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--soft); font-weight: 500; cursor: pointer; }
+.side .label { color: var(--soft); }
+.side:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.side[aria-pressed="true"] { background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); }
+.side[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--text) 13%, transparent); }
+.side:active, .side[aria-pressed="true"]:active { background: color-mix(in srgb, var(--text) 17%, transparent); }
+header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+h1 { margin-right: auto; }
+#q { width: 200px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 12px; align-items: start; }
+section { position: relative; border: 1px solid var(--border); border-radius: 12px; background: var(--card); overflow: hidden; }
+.head, .row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 96px 72px 100px; align-items: center; gap: 12px; width: 100%; padding: 0 12px; }
+.head { height: 32px; border-bottom: 1px solid var(--border); }
+#rows { position: relative; }
+#rows li + li { border-top: 1px solid var(--border); }
+#rows li { background: var(--card); }
+.row { height: 36px; border: 0; background: none; text-align: left; cursor: pointer; }
+.row:hover { background: var(--inset); }
+.row:active { background: var(--border); }
+.row[aria-current="true"] { background: color-mix(in srgb, var(--focus) 5%, transparent); box-shadow: inset 2px 0 0 var(--focus); }
+.row:focus-visible, .row[aria-current="true"]:focus-visible { box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--focus) 60%, transparent); }
+.what, .st { font-weight: 500; }
+.past .what, .past .due { color: var(--soft); font-weight: 400; }
+.ok { color: var(--green); font-weight: 500; }
+.soft2 { color: var(--soft); font-weight: 500; }
+.none { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+/* The form opens over the details, so nothing below has to move. */
+aside { display: grid; align-items: start; }
+#fm, #d { grid-area: 1 / 1; min-width: 0; }
+#fm { z-index: 1; }
+#fm:not([hidden]) + #d { visibility: hidden; }
+.top { display: flex; align-items: flex-start; gap: 8px; }
+.top h2 { flex: 1; min-width: 0; padding-top: 6px; overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: 80px 1fr; gap: 4px 0; }
+dt { font-size: 12px; line-height: 18px; font-weight: 500; color: var(--label); }
+dd { margin: 0; }
+.body { color: var(--soft); overflow-wrap: anywhere; }
+.set { display: flex; flex-direction: column; gap: 4px; }
+.error { font-size: 12px; line-height: 16px; color: var(--red); }
+.btn[aria-busy] { display: inline-flex; align-items: center; gap: 8px; cursor: default; }
+.spin { width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 700ms linear infinite; }
+@keyframes spin { to { rotate: 1turn; } }
+.toast { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 48px); padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: 0 4px 16px rgb(0 0 0 / 6%); overflow-wrap: anywhere; }
+#dt { padding-left: 4px; }
+@media (max-width: 960px) {
+  main, body { align-content: start; grid-template-columns: minmax(0, 1fr); }
+  nav { flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; } h1 { width: 100%; } #q { flex: 1; width: auto; }
+  .head { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; height: auto; padding: 8px 12px; }
+  .row > :nth-child(1) { display: none; } .row > :nth-child(3) { grid-area: 2 / 1; } .row > :nth-child(4) { grid-area: 1 / 2; text-align: right; } .row > :nth-child(5) { grid-area: 2 / 2; text-align: right; }
+}

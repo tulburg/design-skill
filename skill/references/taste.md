@@ -168,20 +168,34 @@ A project with one brand color: `node scripts/palette.mjs "#0f6674" --css` build
 
 ## T-11 Motion
 
-| Used | Motion |
+Motion has three jobs: show where something came from or went, show that an action registered, and show that work is going on. Everything else stays still. A screen with no motion is fine.
+
+| How often it is met | Motion |
 |---|---|
-| From the keyboard, or all day | None |
+| From the keyboard, or many times an hour (filters, tabs, search) | None |
 | Often: hover, press, selection | 120 to 150ms |
-| Sometimes: menus, sheets | 150 to 200ms |
+| Sometimes: menus, sheets, a change in a list | 150 to 200ms |
+
+| Moment | What moves |
+|---|---|
+| Added to a list | It fades in, from 4px away. The others slide to make room, all at once. |
+| Removed | It fades out in 120ms while the others close the gap. |
+| Moved in a list | It slides to its new place. More than about 120px away: it fades in there, from 8px on the side it came from. |
+| Opens, closes | Opens in 160ms, closes in about two thirds of that. |
+| A value or status changes in place | The new one shows at once, with a faint tint behind it that fades within a second. Numbers do not count up. |
+| Waiting | The button is busy at once. After 400ms, and only then, it says what it is doing, with a sign of work. |
+| Undo | The same change, played back. |
 
 - Starts fast and settles: `cubic-bezier(0.23, 1, 0.32, 1)`. Never ease-in.
 - Buttons press in slightly (`scale(0.97)`). Menus grow from the control that opened them, starting at 0.95 or more, never from 0.
-- Animate only transform, opacity and color, and name the properties.
+- **The user never waits for it.** Controls work while things move, and a new action starts from where things are now, not from where they were going.
+- Animate only transform, opacity and color, and name the properties. For a list, measure the rows before and after the change and move them with transform.
+- Many items move together, never one after another.
 - Loops are only for work that is really in progress.
-- With reduced motion, movement goes and short fades stay.
-- **In any style:** nothing slow, nothing that loops without a reason, and reduced motion respected.
+- With reduced motion, movement goes and short fades stay, and every change can still be followed.
+- **In any style:** motion has one of the three jobs, nobody waits for it, many items move together, nothing loops without a reason, and reduced motion is respected. Speed and curve are the project's.
 - **Why:** motion should explain a change, and the user should never wait for it.
-- **Source:** Emil Kowalski for frequency, easing, press and origin; Spill for the durations and reduced motion; Owner (a message box that kept animating in and out).
+- **Source:** Emil Kowalski for frequency, easing, press, origin and interruption; Spill for the durations and reduced motion; Owner (a message box that kept animating in and out; "add some motion improvement"). The moments are a first proposal, not yet corrected by the owner.
 
 ## T-12 Copy
 

@@ -27,7 +27,7 @@ Finish each step across the whole screen before the next.
 2. **Flow, layout, focus** (HIE). Put the main task first. Put controls next to what they change.
 3. **Spacing and type** (SPC, TYP). Set the gap on containers. Compact, then even.
 4. **Color, surfaces, corners** (COL, SUR, CTL, DEC).
-5. **States, motion, words** (STA, MOT, COP).
+5. **States, motion, words** (STA, MOT, COP). Where an action changes a list, opens something or takes time, show the change as in T-11.
 6. **Baseline** (FUN).
 
 Use the project's own components and tokens where it has them. Add no new dependency without asking.

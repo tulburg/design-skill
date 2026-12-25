@@ -1,6 +1,6 @@
 # Examples
 
-Four screens refactored with the skill. The first three had no style of their own, so they got the house look. The last one is shown in two project styles, and keeps both. Open `before.html` and `after.html` in a browser; both work. The "before" screens were written for this test, with common faults on purpose.
+Five screens refactored with the skill. The first three had no style of their own, so they got the house look. The fourth is shown in two project styles, and keeps both. The fifth is about motion. Open `before.html` and `after.html` in a browser; both work. The "before" screens were written for this test, with common faults on purpose.
 
 They are built for a desktop window. In a narrow one they stack, so nothing is cut off, but phone layouts are still an open question in the taste profile.
 
@@ -58,3 +58,19 @@ The same app and the same faults, in two projects that look different.
 - **Fixed in both:** uneven padding and gaps, five filled buttons competing with "Add job", customer names in the same color as the bike, no hover or focus, and an "Error" box that did not say what was wrong.
 
 `paper-style.json` and `teal-style.json` are the values passed to the script with `--style`.
+
+## Work orders, for motion
+
+![](orders/after.png)
+
+Open `orders/before.html` and `orders/after.html` in a browser. They are the same app and look the same; only the motion differs. Try each of these in both, slowly and then as fast as you can:
+
+| Do this | Before | After |
+|---|---|---|
+| Remove an order, then undo | The list goes dead for over a second while every row arrives one by one | The row fades and the others close the gap in 180ms. Undo plays it back. |
+| Mark an order as done | The whole list plays its entrance again | The order appears among the finished ones, and the rest make room |
+| Open and close "New order" | It grows by pushing the page, and closes slower than it opens | A short fade over the details. Closing is quicker. |
+| Press a filter | Every row animates, every time | Instant |
+| Approve a quote | Nothing says it is working for the first moment, then the list animates | The button says "Sending approval" once the wait is long enough to notice, then the new status is tinted for a moment |
+
+Undo brings back the last change only.

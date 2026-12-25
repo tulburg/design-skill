@@ -540,132 +540,133 @@
     "quiet": true
   },
   "S-9": {
-    "at": "2026-12-25T21:20:35.554Z",
+    "at": "2026-12-25T21:25:12.441Z",
     "items": [
       {
         "text": "Write what motion is for",
-        "done": false
+        "done": true
       },
       {
         "text": "Items added, removed and moved",
-        "done": false
+        "done": true
       },
       {
         "text": "Opening and closing",
-        "done": false
+        "done": true
       },
       {
         "text": "Values changing in place",
-        "done": false
+        "done": true
       },
       {
         "text": "Waiting",
-        "done": false
+        "done": true
       },
       {
         "text": "Undo",
-        "done": false
+        "done": true
       },
       {
         "text": "Interruption and repeat use",
-        "done": false
+        "done": true
       },
       {
         "text": "Reduced motion",
-        "done": false
+        "done": true
       },
       {
         "text": "Rewrite MOT-1 so still is fine",
-        "done": false
+        "done": true
       },
       {
         "text": "Check: changes in a list are shown",
-        "done": false
+        "done": true
       },
       {
         "text": "Check: motion never blocks",
-        "done": false
+        "done": true
       },
       {
         "text": "Check: closing is quicker",
-        "done": false
+        "done": true
       },
       {
         "text": "Script: find motion run by JavaScript",
-        "done": false
+        "done": true
       },
       {
         "text": "Script: record what a click moves",
-        "done": false
+        "done": true
       },
       {
         "text": "Script: record layout animation",
-        "done": false
+        "done": true
       },
       {
         "text": "Script: measure dropped frames",
-        "done": false
+        "done": true
       },
       {
         "text": "Script: check controls work during motion",
-        "done": false
+        "done": true
       },
       {
         "text": "Fixture with motion faults",
-        "done": false
+        "done": true
       },
       {
         "text": "Fixture that stays still",
-        "done": false
+        "done": true
       },
       {
         "text": "Write the tests",
-        "done": false
+        "done": true
       },
       {
         "text": "Build the full work order screen",
-        "done": false
+        "done": true
       },
       {
         "text": "Add an order",
-        "done": false
+        "done": true
       },
       {
         "text": "Finish an order",
-        "done": false
+        "done": true
       },
       {
         "text": "Remove and undo",
-        "done": false
+        "done": true
       },
       {
         "text": "Show waiting",
-        "done": false
+        "done": true
       },
       {
         "text": "Repeat actions quickly",
-        "done": false
+        "done": true
       },
       {
         "text": "Reduced motion on the screen",
-        "done": false
+        "done": true
       },
       {
         "text": "Try it in light, dark and narrow",
-        "done": false
+        "done": true
       },
       {
         "text": "Measure the earlier examples again",
-        "done": false
+        "done": true
       },
       {
         "text": "Write up the example",
-        "done": false
+        "done": true
       },
       {
         "text": "Commit and push",
-        "done": false
+        "done": true
       }
-    ]
+    ],
+    "quiet": true
   }
 }

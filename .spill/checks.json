@@ -171,5 +171,36 @@
         "detail": "Drawn on this card. Waiting on Q-13."
       }
     ]
+  },
+  "S-9": {
+    "at": "2026-12-25T21:25:12.442Z",
+    "running": false,
+    "results": [
+      {
+        "name": "A screen with planted motion faults is checked, and every one is found",
+        "pass": true,
+        "detail": "Slow, one after another, layout animated by script, dead controls, reduced motion ignored (tests/motion.test.mjs). Slower closing shows in the recording."
+      },
+      {
+        "name": "A still screen gets no motion fail",
+        "pass": true,
+        "detail": "Team settings, recorded."
+      },
+      {
+        "name": "One full screen is refactored: adding, finishing, removing and undoing each show what changed",
+        "pass": true,
+        "detail": "examples/orders, 14 orders with details, filters, search and a form."
+      },
+      {
+        "name": "Every action on it can be repeated quickly without waiting or glitching",
+        "pass": true,
+        "detail": "Five orders removed 60ms apart, undo, and a double press on Approve, in a browser."
+      },
+      {
+        "name": "You use that screen and like how it moves",
+        "pass": false,
+        "detail": "Waiting on you: open examples/orders/before.html and after.html."
+      }
+    ]
   }
 }

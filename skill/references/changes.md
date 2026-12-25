@@ -4,6 +4,7 @@ What the owner's corrections changed, newest first.
 
 | Date | Change | Because |
 |---|---|---|
+| 2026-12-25 | Motion for lists, opening, waiting and undo; a still screen is fine (T-11, MOT-1, MOT-7 to MOT-9) | "add some motion improvement and color science" |
 | 2026-12-25 | Color by lightness, strength and hue; three checks and a palette command (T-9, COL-3 to COL-5) | "add some motion improvement and color science" |
 | 2026-12-25 | A project keeps its own style, one area at a time (taste.md, "Whose style" in checks.md) | "there should still be room for individual styling and design system" |
 | 2026-12-25 | Section labels in normal case (T-5, TYP-3) | Picked panel B from two samples (D-9) |
