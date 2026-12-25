@@ -2,23 +2,23 @@
 
 Motion checks need a running page. On an image, report them as could not verify. How to run checks and report them: [verify.md](verify.md).
 
-## MOT-1 It should animate at all
+## MOT-1 Motion has a job
 
-**should** · judged · enforces T-11 · from Emil Kowalski
+**should** · judged · enforces T-11 · from Emil Kowalski; Owner
 
-- **Rule:** Things done from the keyboard or all day do not animate.
+- **Rule:** Each animation shows where something came from or went, that an action registered, or that work is going on. Things done from the keyboard or many times an hour do not animate.
 - **Does not apply:** Hover and press feedback. A screen where nothing moves: still is fine, and missing feedback is STA-1 or STA-3.
-- **Verify:** List what animates. Say how often a daily user meets it.
-- **Pass:** A command menu that opens at once.
-- **Fail:** A 300ms fade each time the palette opens.
-- **Fix:** Remove the animation.
+- **Verify:** List what animates, with `--record` for what an action moves. Say its job, and how often a daily user meets it.
+- **Pass:** A finished order slides down to the finished ones.
+- **Fail:** Every row fades in each time a filter is pressed.
+- **Fix:** Remove the animation, or let it show the change instead.
 
 ## MOT-2 Short, and quick to start
 
 **should** · measured · enforces T-11 · from Emil Kowalski; Spill
 
 - **Rule:** Interface motion is 200ms or less and never uses ease-in.
-- **Does not apply:** Large sheets, up to 300ms. Progress shown over time.
+- **Does not apply:** Large sheets, up to 300ms. Progress shown over time. A faint tint that fades after a change, up to a second.
 - **Verify:** Script: `MOT-2`.
 - **Pass:** 150ms with the profile's curve.
 - **Fail:** 500ms ease-in on a menu.
@@ -30,7 +30,7 @@ Motion checks need a running page. On an image, report them as could not verify.
 
 - **Rule:** Transitions name transform, opacity or color. Never `all`, width, height, top, left, margin or padding.
 - **Does not apply:** A progress bar's width.
-- **Verify:** Script: `MOT-3`.
+- **Verify:** Script: `MOT-3`. With `--record` it also finds layout moved by JavaScript.
 - **Pass:** `transition: background 120ms`
 - **Fail:** `transition: all 300ms`
 - **Fix:** Name the properties, and move things with transform.
@@ -52,7 +52,7 @@ Motion checks need a running page. On an image, report them as could not verify.
 
 - **Rule:** With reduced motion on, nothing slides, scales or loops.
 - **Does not apply:** Screens with no movement.
-- **Verify:** Script: `MOT-5` turns the setting on and looks again.
+- **Verify:** Script: `MOT-5` turns the setting on and looks again. With `--record` it also plays the same clicks again.
 - **Pass:** The sheet fades in place.
 - **Fail:** The sheet still slides.
 - **Fix:** Add a `prefers-reduced-motion` rule that keeps only fades.
@@ -67,6 +67,39 @@ Motion checks need a running page. On an image, report them as could not verify.
 - **Pass:** Origin at the button, starts at 0.97.
 - **Fail:** Grows from its own center, starting at 0.
 - **Fix:** Set the origin to the trigger and start at 0.95 or more.
+
+## MOT-7 Nobody waits for motion
+
+**must** · measured · enforces T-11 · from Emil Kowalski; Owner
+
+- **Rule:** Controls work while things move, and everything has settled within 400ms of the action.
+- **Does not apply:** The button that is busy with the user's own request. A tint that fades.
+- **Verify:** Script: `MOT-7`, with `--record`. Then press the same control quickly, five times: nothing jumps back, piles up or is ignored.
+- **Pass:** Three orders finished in a second, each sliding away while the next is pressed.
+- **Fail:** The list ignores clicks for 600ms while a row collapses.
+- **Fix:** Change the data first and animate after. Start from the current position, not from the old end.
+
+## MOT-8 Many things move together
+
+**should** · measured · enforces T-11 · from Baseline
+
+- **Rule:** Items that move because of one action start together.
+- **Does not apply:** A first item followed by the ones that make room for it, within 50ms.
+- **Verify:** Script: `MOT-8`, with `--record`.
+- **Pass:** Fourteen rows close a gap in one move.
+- **Fail:** Rows arrive one by one, 60ms apart.
+- **Fix:** Remove the delays.
+
+## MOT-9 Closing is quicker than opening
+
+**should** · judged · enforces T-11 · from Emil Kowalski
+
+- **Rule:** Things leave in about two thirds of the time they took to arrive.
+- **Does not apply:** Things that close at once.
+- **Verify:** Record both: `--click "#open" --click "#close" --record`. Compare the two.
+- **Pass:** 160ms in, 110ms out.
+- **Fail:** 200ms in, 400ms out.
+- **Fix:** Shorten the way out.
 
 ## COP-1 Words are plain
 

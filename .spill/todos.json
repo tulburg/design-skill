@@ -396,5 +396,419 @@
       }
     ],
     "quiet": true
+  },
+  "S-10": {
+    "at": "2026-12-25T21:20:35.536Z",
+    "items": [
+      {
+        "text": "Write color conversions",
+        "done": true
+      },
+      {
+        "text": "Write contrast and color blindness math",
+        "done": true
+      },
+      {
+        "text": "Check the math against known values",
+        "done": true
+      },
+      {
+        "text": "Search for better status colors, light",
+        "done": true
+      },
+      {
+        "text": "Search for better status colors, dark",
+        "done": true
+      },
+      {
+        "text": "Palette: tinted grays",
+        "done": true
+      },
+      {
+        "text": "Palette: brand, hover, pressed",
+        "done": true
+      },
+      {
+        "text": "Palette: text on the brand color",
+        "done": true
+      },
+      {
+        "text": "Palette: brand as text and focus",
+        "done": true
+      },
+      {
+        "text": "Palette: dark theme",
+        "done": true
+      },
+      {
+        "text": "Palette: CSS output",
+        "done": true
+      },
+      {
+        "text": "Palette: contrast of each pair",
+        "done": true
+      },
+      {
+        "text": "Try five brand colors",
+        "done": true
+      },
+      {
+        "text": "Script: collect colors in use",
+        "done": true
+      },
+      {
+        "text": "Script: lightness, strength, hue",
+        "done": true
+      },
+      {
+        "text": "Script: distance between status colors",
+        "done": true
+      },
+      {
+        "text": "Script: near-identical colors",
+        "done": true
+      },
+      {
+        "text": "Script: list dots without words",
+        "done": true
+      },
+      {
+        "text": "Profile: describe color as lightness, strength, hue",
+        "done": true
+      },
+      {
+        "text": "Profile: building a palette",
+        "done": true
+      },
+      {
+        "text": "Profile: building a dark theme",
+        "done": true
+      },
+      {
+        "text": "Profile: status colors",
+        "done": true
+      },
+      {
+        "text": "Check: color is not the only signal",
+        "done": true
+      },
+      {
+        "text": "Check: status colors stay apart",
+        "done": true
+      },
+      {
+        "text": "Check: no near-identical colors",
+        "done": true
+      },
+      {
+        "text": "Update verify and refactor",
+        "done": true
+      },
+      {
+        "text": "Update counts and index",
+        "done": true
+      },
+      {
+        "text": "Fixture with color faults",
+        "done": true
+      },
+      {
+        "text": "Write the tests",
+        "done": true
+      },
+      {
+        "text": "Measure the earlier examples again",
+        "done": true
+      },
+      {
+        "text": "Draw today's status colors on a full screen",
+        "done": true
+      },
+      {
+        "text": "Draw the new ones on the same screen",
+        "done": true
+      },
+      {
+        "text": "Ask you to pick",
+        "done": true
+      },
+      {
+        "text": "Commit and push",
+        "done": false
+      }
+    ],
+    "quiet": true
+  },
+  "S-9": {
+    "at": "2026-12-25T21:25:12.441Z",
+    "items": [
+      {
+        "text": "Write what motion is for",
+        "done": true
+      },
+      {
+        "text": "Items added, removed and moved",
+        "done": true
+      },
+      {
+        "text": "Opening and closing",
+        "done": true
+      },
+      {
+        "text": "Values changing in place",
+        "done": true
+      },
+      {
+        "text": "Waiting",
+        "done": true
+      },
+      {
+        "text": "Undo",
+        "done": true
+      },
+      {
+        "text": "Interruption and repeat use",
+        "done": true
+      },
+      {
+        "text": "Reduced motion",
+        "done": true
+      },
+      {
+        "text": "Rewrite MOT-1 so still is fine",
+        "done": true
+      },
+      {
+        "text": "Check: changes in a list are shown",
+        "done": true
+      },
+      {
+        "text": "Check: motion never blocks",
+        "done": true
+      },
+      {
+        "text": "Check: closing is quicker",
+        "done": true
+      },
+      {
+        "text": "Script: find motion run by JavaScript",
+        "done": true
+      },
+      {
+        "text": "Script: record what a click moves",
+        "done": true
+      },
+      {
+        "text": "Script: record layout animation",
+        "done": true
+      },
+      {
+        "text": "Script: measure dropped frames",
+        "done": true
+      },
+      {
+        "text": "Script: check controls work during motion",
+        "done": true
+      },
+      {
+        "text": "Fixture with motion faults",
+        "done": true
+      },
+      {
+        "text": "Fixture that stays still",
+        "done": true
+      },
+      {
+        "text": "Write the tests",
+        "done": true
+      },
+      {
+        "text": "Build the full work order screen",
+        "done": true
+      },
+      {
+        "text": "Add an order",
+        "done": true
+      },
+      {
+        "text": "Finish an order",
+        "done": true
+      },
+      {
+        "text": "Remove and undo",
+        "done": true
+      },
+      {
+        "text": "Show waiting",
+        "done": true
+      },
+      {
+        "text": "Repeat actions quickly",
+        "done": true
+      },
+      {
+        "text": "Reduced motion on the screen",
+        "done": true
+      },
+      {
+        "text": "Try it in light, dark and narrow",
+        "done": true
+      },
+      {
+        "text": "Measure the earlier examples again",
+        "done": true
+      },
+      {
+        "text": "Write up the example",
+        "done": true
+      },
+      {
+        "text": "Commit and push",
+        "done": true
+      }
+    ],
+    "quiet": true
+  },
+  "S-8": {
+    "at": "2026-12-25T21:28:43.301Z",
+    "items": [
+      {
+        "text": "Read the picks D-11 and D-12",
+        "done": true
+      },
+      {
+        "text": "Table sizes in the profile",
+        "done": true
+      },
+      {
+        "text": "Table alignment",
+        "done": true
+      },
+      {
+        "text": "Leading and quiet columns",
+        "done": true
+      },
+      {
+        "text": "Selected, scrolling and long names",
+        "done": true
+      },
+      {
+        "text": "Table rule for any style",
+        "done": true
+      },
+      {
+        "text": "Form sizes in the profile",
+        "done": true
+      },
+      {
+        "text": "Form groups",
+        "done": true
+      },
+      {
+        "text": "Main button place",
+        "done": true
+      },
+      {
+        "text": "Errors and narrow windows",
+        "done": true
+      },
+      {
+        "text": "Form rule for any style",
+        "done": true
+      },
+      {
+        "text": "Remove both from the open list",
+        "done": true
+      },
+      {
+        "text": "Checks TAB-1 to TAB-4",
+        "done": true
+      },
+      {
+        "text": "Checks FRM-1 to FRM-4",
+        "done": true
+      },
+      {
+        "text": "Add them to the index",
+        "done": true
+      },
+      {
+        "text": "Find tables on a page",
+        "done": true
+      },
+      {
+        "text": "Measure alignment",
+        "done": true
+      },
+      {
+        "text": "Measure row heights and lines",
+        "done": true
+      },
+      {
+        "text": "Measure the leading column",
+        "done": true
+      },
+      {
+        "text": "Measure label position",
+        "done": true
+      },
+      {
+        "text": "Measure edges and widths",
+        "done": true
+      },
+      {
+        "text": "Measure groups",
+        "done": true
+      },
+      {
+        "text": "Measure the main button",
+        "done": true
+      },
+      {
+        "text": "Stop grouped forms counting as tables",
+        "done": true
+      },
+      {
+        "text": "Style options for rows and labels",
+        "done": true
+      },
+      {
+        "text": "Table with planted faults",
+        "done": true
+      },
+      {
+        "text": "Form with planted faults",
+        "done": true
+      },
+      {
+        "text": "Refactored table",
+        "done": true
+      },
+      {
+        "text": "Refactored form",
+        "done": true
+      },
+      {
+        "text": "Dark and narrow",
+        "done": true
+      },
+      {
+        "text": "Use both in a browser",
+        "done": true
+      },
+      {
+        "text": "Tests",
+        "done": true
+      },
+      {
+        "text": "Remeasure earlier examples",
+        "done": true
+      },
+      {
+        "text": "Write up the examples",
+        "done": true
+      }
+    ],
+    "quiet": true
   }
 }

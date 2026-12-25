@@ -145,5 +145,78 @@
         "detail": "Open. You said the pages have too little content to judge, and will judge on real work instead."
       }
     ]
+  },
+  "S-10": {
+    "at": "2026-12-25T21:20:35.535Z",
+    "running": false,
+    "results": [
+      {
+        "name": "Palettes from five very different brand colors, including yellow and near-black, pass FUN-1 and HIE-3 in light and dark",
+        "pass": true,
+        "detail": "Seven colors, by contrast of each color pair (tests/color.test.mjs)."
+      },
+      {
+        "name": "A screen where only color tells two statuses apart fails, and passes once words are added",
+        "pass": true,
+        "detail": "The script lists each wordless mark; the agent makes the final call (COL-3)."
+      },
+      {
+        "name": "Two almost identical grays on one screen are found",
+        "pass": true,
+        "detail": "COL-5"
+      },
+      {
+        "name": "You see today's status colors and the new ones on one full screen, and pick",
+        "pass": false,
+        "detail": "Drawn on this card. Waiting on Q-13."
+      }
+    ]
+  },
+  "S-9": {
+    "at": "2026-12-25T21:25:12.442Z",
+    "running": false,
+    "results": [
+      {
+        "name": "A screen with planted motion faults is checked, and every one is found",
+        "pass": true,
+        "detail": "Slow, one after another, layout animated by script, dead controls, reduced motion ignored (tests/motion.test.mjs). Slower closing shows in the recording."
+      },
+      {
+        "name": "A still screen gets no motion fail",
+        "pass": true,
+        "detail": "Team settings, recorded."
+      },
+      {
+        "name": "One full screen is refactored: adding, finishing, removing and undoing each show what changed",
+        "pass": true,
+        "detail": "examples/orders, 14 orders with details, filters, search and a form."
+      },
+      {
+        "name": "Every action on it can be repeated quickly without waiting or glitching",
+        "pass": true,
+        "detail": "Five orders removed 60ms apart, undo, and a double press on Approve, in a browser."
+      },
+      {
+        "name": "You use that screen and like how it moves",
+        "pass": false,
+        "detail": "Waiting on you: open examples/orders/before.html and after.html."
+      }
+    ]
+  },
+  "S-8": {
+    "at": "2026-12-25T21:28:43.303Z",
+    "running": false,
+    "results": [
+      {
+        "name": "A table with 8 or more columns and a form with 10 or more fields, both with planted faults, are checked, and every planted fault is found",
+        "pass": true,
+        "detail": "9 columns, 14 fields (tests/tables-forms.test.mjs)."
+      },
+      {
+        "name": "The same two screens are refactored, and you agree with the results",
+        "pass": false,
+        "detail": "Both are refactored and pass. Waiting on you: open examples/parts/after.html and examples/supplier/after.html."
+      }
+    ]
   }
 }

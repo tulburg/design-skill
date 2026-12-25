@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Work orders</title><link rel="stylesheet" href="../house.css"><link rel="stylesheet" href="orders.css">
+<style>
+  .btn, .side, .row { transition: all 400ms ease-in; }
+  #fm, .toast { overflow: hidden; }
+</style></head><body>
+<nav id="nav" aria-label="Show"></nav>
+<div class="app">
+  <header><h1>Work orders</h1><input class="field" id="q" type="search" aria-label="Search orders" placeholder="Search"><button class="btn" id="nw">New order</button></header>
+  <main>
+    <section><div class="head label" aria-hidden="true"><span>Order</span><span>Problem</span><span>Building</span><span>Due</span><span>Status</span></div><ul id="rows"></ul></section>
+    <aside>
+      <form class="panel" id="fm" novalidate hidden><h2>New order</h2>
+        <div class="set"><label class="label" for="w">Problem</label><input class="field" id="w" aria-describedby="er"></div>
+        <p class="error" id="er" role="alert" hidden>Say what the problem is.</p>
+        <div class="set"><label class="label" for="bu">Building</label><select class="field" id="bu"><option>Canal Court</option><option>Mill House</option><option>Orchard Row</option><option>Station Works</option></select></div>
+        <div class="line"><button class="btn primary">Add order</button><button class="btn" type="button" id="cx">Cancel</button></div></form>
+      <div class="panel" id="d"></div>
+    </aside>
+  </main>
+</div>
+<div class="toast" id="done" role="status" hidden><span id="dt"></span><button class="btn small" id="un">Undo</button></div>
+<script>
+// The same app with the motion faults this example is about.
+const motion = {
+  enter() { document.querySelectorAll("#rows li").forEach((li, i) => li.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: i * 60, easing: "ease-in", fill: "backwards" })); },
+  filter(change) { change(); this.enter(); },
+  open(e, on) {
+    e.hidden = false;
+    const full = e.scrollHeight, from = performance.now(), ms = on ? 300 : 600;
+    const step = (t) => { const p = Math.min(1, (t - from) / ms); e.style.height = `${full * (on ? p : 1 - p)}px`; if (p < 1) requestAnimationFrame(step); else { e.style.height = ""; e.hidden = !on; } };
+    requestAnimationFrame(step);
+  },
+  list(change) { change(); document.getElementById("rows").style.pointerEvents = "none"; this.enter(); setTimeout(() => { document.getElementById("rows").style.pointerEvents = ""; }, 1200); },
+  change(id, change) { change(); this.enter(); },
+};
+</script>
+<script src="orders.js"></script>
+<script>draw();</script>
+</body></html>

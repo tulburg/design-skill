@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Backups</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { padding: 24px; background: #f6f6f4; color: #18181b; font: 400 13px/18px Geist, -apple-system, system-ui, sans-serif; }
+  h1 { margin-bottom: 12px; font-size: 24px; line-height: 30px; font-weight: 600; }
+  ul { display: flex; flex-direction: column; gap: 4px; max-width: 720px; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) 140px 120px; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 8px; background: #fff; }
+  .meta { font-size: 12px; line-height: 16px; color: #71717a; }
+  li:nth-child(even) .meta { color: #6f7278; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .ok { background: #15803d; }
+  .late { background: #b45309; }
+  .bad { background: #b91c1c; }
+</style></head><body><h1>Backups</h1>
+<ul>
+  <li><span>orders-db</span><span class="meta">2 hours ago</span><span class="dot ok"></span></li>
+  <li><span>media</span><span class="meta">5 hours ago</span><span class="dot late"></span></li>
+  <li><span>customer-files</span><span class="meta">1 day ago</span><span class="dot bad"></span></li>
+  <li><span>mail</span><span class="meta">2 hours ago</span><span class="dot ok"></span></li>
+  <li><span>search-index</span><span class="meta">3 hours ago</span><span class="dot late"></span></li>
+</ul></body></html>

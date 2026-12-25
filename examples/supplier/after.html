@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>New supplier</title><link rel="stylesheet" href="../house.css">
+<style>
+  body { max-width: 568px; margin: 0 auto; }
+  h1 { margin-bottom: 12px; }
+  form.panel { gap: 20px; padding: 20px; }
+  fieldset { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 0; border: 0; }
+  legend { margin-bottom: 8px; padding: 0; font-size: 14px; line-height: 20px; font-weight: 600; }
+  .set { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: 4px 12px; }
+  .set .field { width: 100%; }
+  .error { grid-column: 2; font-size: 12px; line-height: 16px; color: var(--red); }
+  @media (max-width: 520px) { .set { grid-template-columns: minmax(0, 1fr); } .error { grid-column: 1; } }
+</style></head><body>
+<h1>New supplier</h1>
+<form class="panel" id="fm" novalidate>
+  <fieldset><legend>Company</legend>
+    <div class="set"><label class="label" for="name">Name</label><input class="field" id="name" type="text" required aria-describedby="name-e"><p class="error" id="name-e" role="alert" hidden></p></div>
+    <div class="set"><label class="label" for="contact">Contact</label><input class="field" id="contact" type="text"></div>
+    <div class="set"><label class="label" for="email">Email</label><input class="field" id="email" type="email" required aria-describedby="email-e"><p class="error" id="email-e" role="alert" hidden></p></div>
+    <div class="set"><label class="label" for="phone">Phone</label><input class="field" id="phone" type="tel"></div></fieldset>
+  <fieldset><legend>Delivery address</legend>
+    <div class="set"><label class="label" for="street">Street</label><input class="field" id="street" type="text"></div>
+    <div class="set"><label class="label" for="city">City</label><input class="field" id="city" type="text"></div>
+    <div class="set"><label class="label" for="post">Postcode</label><input class="field" id="post" type="text"></div>
+    <div class="set"><label class="label" for="country">Country</label><select class="field" id="country"><option>United Kingdom</option><option>Ireland</option><option>France</option><option>Germany</option></select></div></fieldset>
+  <fieldset><legend>Payment</legend>
+    <div class="set"><label class="label" for="terms">Terms</label><select class="field" id="terms"><option>30 days</option><option>14 days</option><option>On delivery</option></select></div>
+    <div class="set"><label class="label" for="currency">Currency</label><select class="field" id="currency"><option>GBP</option><option>EUR</option><option>USD</option></select></div>
+    <div class="set"><label class="label" for="vat">VAT number</label><input class="field" id="vat" type="text"></div>
+    <div class="set"><label class="label" for="bank">Payment reference</label><input class="field" id="bank" type="text"></div></fieldset>
+  <fieldset><legend>Ordering</legend>
+    <div class="set"><label class="label" for="min">Smallest order</label><input class="field" id="min" type="text"></div>
+    <div class="set"><label class="label" for="days">Delivery days</label><input class="field" id="days" type="text"></div></fieldset>
+  <div class="line"><button class="btn primary">Add supplier</button><button class="btn" type="button" id="cx">Clear</button><span class="label" id="ok" role="status" hidden></span></div>
+</form>
+<script>
+const $ = (i) => document.getElementById(i);
+const bad = { name: (v) => v ? "" : "Enter the supplier's name.", email: (v) => /^\S+@\S+\.\S+$/.test(v) ? "" : "Enter a full email address, like name@company.com." };
+const show = (i, m) => { $(i + "-e").textContent = m; $(i + "-e").hidden = !m; $(i).setAttribute("aria-invalid", !!m); };
+for (const i in bad) $(i).oninput = () => { if (!$(i + "-e").hidden) show(i, bad[i]($(i).value.trim())); };
+$("fm").onsubmit = (e) => { e.preventDefault(); $("ok").hidden = true; const wrong = Object.keys(bad).filter((i) => { const m = bad[i]($(i).value.trim()); show(i, m); return m; }); if (wrong.length) return $(wrong[0]).focus(); $("ok").textContent = `${$("name").value.trim()} added.`; $("ok").hidden = false; $("fm").reset(); $("name").focus(); };
+$("cx").onclick = () => { $("fm").reset(); for (const i in bad) show(i, ""); $("ok").hidden = true; };
+</script></body></html>

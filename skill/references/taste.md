@@ -8,10 +8,10 @@ How the owner's tools and web apps should look, feel and work. Every check in th
 |---|---|
 | T-1 to T-4: purpose, compact and even, one focus, every state | T-5 fonts, sizes, weights |
 | T-12 copy, T-13 no decoration | T-6 spacing steps |
-| The lines marked **In any style** in T-5 to T-11 | T-7 surfaces and shadows, T-8 corners |
-| Baseline function (FUN) | T-9 colors, T-10 control heights and icons, T-11 speed |
+| The lines marked **In any style** in T-5 to T-11, T-14 and T-15 | T-7 surfaces and shadows, T-8 corners |
+| Baseline function (FUN) | T-9 colors, T-10 control heights and icons, T-11 speed, T-14 and T-15 sizes, lines and label position |
 
-The values in T-5 to T-11 are the **house values**: what an area gets when the project has no style there. How to tell, area by area: [checks.md](checks.md#whose-style).
+The values in T-5 to T-11, T-14 and T-15 are the **house values**: what an area gets when the project has no style there. How to tell, area by area: [checks.md](checks.md#whose-style).
 
 **When entries pull apart,** the lower number wins. Removing something beats styling it. Even spacing beats a value on the scale.
 
@@ -138,13 +138,23 @@ Hover, focus, pressed, disabled, loading, empty and error each have a deliberate
 | Focus, selection | `#6366f1` | `#818cf8` |
 | Problem | `#b91c1c` | `#f87171` |
 
+**How the eye sees them.** Judge and change colors by lightness (0 to 1), strength and hue (OKLCH), not by hex: equal steps there look equal.
+
+- **Grays** are a ladder of lightness: text 0.21, supporting 0.37, label 0.55, description 0.64, border 0.92, canvas 0.97. In dark: 0.97, 0.87, 0.71, 0.55, 0.30, 0.18. They may lean slightly toward the brand's hue (strength up to 0.014), all by the same hue.
+- **Hover and press** are two equal steps of 0.045 in lightness, in one direction.
+- **Dark is built, not inverted.** Surfaces get lighter as they come forward: canvas 0.18, card 0.22, inset 0.26. Strong colors get lighter and a little calmer. Each role keeps its contrast.
+- **Status colors are the project's.** Each design system brings its own, and they are kept as they are: no check compares them or suggests others. The three in the table are only for a project that has none.
+- **Color is never the only signal.** A word, an icon or a position says it too.
+
+A project with one brand color: `node scripts/palette.mjs "#0f6674" --css` builds the rest, in light and dark, and checks each pair.
+
 - A color appears only where it means something. The primary action is near-black, not a hue.
 - **A title and its description differ clearly in color,** not only in size or weight.
 - Descriptions sit below the usual 4.5:1 contrast on purpose (about 3.4:1). So text the user must read to act or decide is never styled as a description.
 - Light and dark are both designed.
-- **In any style:** a title and its description differ clearly, each color has one meaning, and strong color is kept for the main action and what needs the user.
+- **In any style:** a title and its description differ clearly, each color has one meaning and is never the only signal, and strong color is kept for the main action and what needs the user.
 - **Why:** when color is rare, one amber word is enough to say "this needs you".
-- **Source:** Spill; D-4, picked blind, then made slightly darker because it was "a bit too light". The dark description gray is Spill's, at a similar contrast (3.6:1).
+- **Source:** Spill; Owner ("each design system should come with their own status color"); D-4, picked blind, then made slightly darker because it was "a bit too light". The dark description gray is Spill's, at a similar contrast (3.6:1).
 
 ## T-10 Controls
 
@@ -158,20 +168,34 @@ Hover, focus, pressed, disabled, loading, empty and error each have a deliberate
 
 ## T-11 Motion
 
-| Used | Motion |
+Motion has three jobs: show where something came from or went, show that an action registered, and show that work is going on. Everything else stays still. A screen with no motion is fine.
+
+| How often it is met | Motion |
 |---|---|
-| From the keyboard, or all day | None |
+| From the keyboard, or many times an hour (filters, tabs, search) | None |
 | Often: hover, press, selection | 120 to 150ms |
-| Sometimes: menus, sheets | 150 to 200ms |
+| Sometimes: menus, sheets, a change in a list | 150 to 200ms |
+
+| Moment | What moves |
+|---|---|
+| Added to a list | It fades in, from 4px away. The others slide to make room, all at once. |
+| Removed | It fades out in 120ms while the others close the gap. |
+| Moved in a list | It slides to its new place. More than about 120px away: it fades in there, from 8px on the side it came from. |
+| Opens, closes | Opens in 160ms, closes in about two thirds of that. |
+| A value or status changes in place | The new one shows at once, with a faint tint behind it that fades within a second. Numbers do not count up. |
+| Waiting | The button is busy at once. After 400ms, and only then, it says what it is doing, with a sign of work. |
+| Undo | The same change, played back. |
 
 - Starts fast and settles: `cubic-bezier(0.23, 1, 0.32, 1)`. Never ease-in.
 - Buttons press in slightly (`scale(0.97)`). Menus grow from the control that opened them, starting at 0.95 or more, never from 0.
-- Animate only transform, opacity and color, and name the properties.
+- **The user never waits for it.** Controls work while things move, and a new action starts from where things are now, not from where they were going.
+- Animate only transform, opacity and color, and name the properties. For a list, measure the rows before and after the change and move them with transform.
+- Many items move together, never one after another.
 - Loops are only for work that is really in progress.
-- With reduced motion, movement goes and short fades stay.
-- **In any style:** nothing slow, nothing that loops without a reason, and reduced motion respected.
+- With reduced motion, movement goes and short fades stay, and every change can still be followed.
+- **In any style:** motion has one of the three jobs, nobody waits for it, many items move together, nothing loops without a reason, and reduced motion is respected. Speed and curve are the project's.
 - **Why:** motion should explain a change, and the user should never wait for it.
-- **Source:** Emil Kowalski for frequency, easing, press and origin; Spill for the durations and reduced motion; Owner (a message box that kept animating in and out).
+- **Source:** Emil Kowalski for frequency, easing, press, origin and interruption; Spill for the durations and reduced motion; Owner (a message box that kept animating in and out; "add some motion improvement"). The moments are a first proposal, not yet corrected by the owner.
 
 ## T-12 Copy
 
@@ -190,13 +214,52 @@ No gradients between colors, gradient text, glows, colored shadows, blurred blob
 - **Why:** decoration spends attention and gives nothing back. It is T-1 applied to looks.
 - **Source:** T-1; D-8, from unslop.
 
+## T-14 Wide tables
+
+For five columns or more. Fewer usually read better as a list of rows.
+
+| Part | Value |
+|---|---|
+| Heading row | 32px, 12px text, weight 500, label gray |
+| Rows | 36px, 13px text, one line each |
+| Between rows | A 1px line in the border color. No stripes, no gaps |
+| Between columns | 16px, with 12px at both ends |
+
+- **Numbers** are right-aligned with tabular figures, and so is their heading. Everything else is left-aligned.
+- **One column leads:** the name, in weight 500. IDs, suppliers and other things that only identify are in the description gray. What the user compares or acts on is in the text color.
+- The status comes last. It is empty when there is nothing to say.
+- A long name ends in an ellipsis and shows in full on hover. A row never grows.
+- Selected: a faint tint and a 2px line at the left, in the focus color.
+- The heading row stays in view when the rows scroll. In a narrow window the table scrolls inside its card, and the leading column stays.
+- **In any style:** numbers line up on the right, headings line up with their column, rows have one height, and one column leads.
+- **Why:** a table is for comparing down a column. Lines carry the eye across, and quiet columns let the important ones be found.
+- **Source:** D-11, Table A picked over the same table with no lines. Heights, gaps, alignment and quiet columns are as drawn in that sample. Selected, scrolling and long names were not in it: they follow T-2, T-4 and T-9.
+
+## T-15 Long forms
+
+For eight fields or more. In a shorter form, labels may sit above.
+
+| Part | Value |
+|---|---|
+| Labels | Beside the field, left-aligned, 120px wide, 12px from it |
+| Fields | 32px high, one left edge and one width |
+| Between fields | 8px |
+| Groups | A 14px title, weight 600, and 20px between groups |
+| Whole form | About 520px wide |
+
+- Two to five fields to a group, named for what they are about.
+- The main button comes after the last field, at the left edge, with Cancel beside it.
+- An error sits under its field and lines up with it, not with the label.
+- In a narrow window (under about 480px of form) labels move above their fields.
+- **In any style:** fields share one edge and one width, long forms are grouped, errors sit at their field, and the main button follows the last field.
+- **Why:** labels in one column can be scanned without reading the fields, and the form is about a quarter shorter.
+- **Source:** D-12, Form B picked over the same form with labels above. Sizes and grouping are as drawn in that sample. Errors and narrow windows were not in it: they follow T-4 and FUN-5.
+
 ---
 
 ## Open
 
 Nothing the owner has said or picked covers these yet. Do not present a guess as their taste. Follow T-1 to T-4, say what you chose, and offer it as a sample to pick from (see [learn.md](learn.md)).
 
-- Data tables: row height, dividers, selection
 - Charts
-- Long forms
 - Phone layouts

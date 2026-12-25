@@ -46,6 +46,8 @@ So a project whose tokens are only colors keeps its colors and gets house values
 | Control heights | `heights` | CTL-1 |
 | Icons | none | CTL-2 |
 | Motion speed | `maxMs` | MOT-2 |
+| Tables | `rows`: `"any"` when the project separates rows in its own way | TAB-2, the line only |
+| Long forms | `labels`: `"above"` when the project puts them there | FRM-1 |
 
 Every other check is the same in any style.
 
@@ -107,22 +109,40 @@ These are not a style: a framework's defaults, one-off values, and the look tool
 | SUR-4 | Corners nest | should | measured |
 | COL-1 | Color means something | should | judged |
 | COL-2 | Light and dark both work | should | judged |
+| COL-3 | Color is never the only signal | must | judged |
+| COL-5 | No near-identical colors | should | measured |
 | CTL-1 | Control heights match | should | measured |
 | CTL-2 | Icons are one set | should | measured |
 | DEC-1 | No gradients or glows | should | measured |
 | DEC-2 | No emoji as icons | should | measured |
 | DEC-3 | Stat cards hold a number | should | judged |
 
+### [Tables and forms](checks-tables-forms.md)
+
+| ID | Check | Level | Kind |
+|---|---|---|---|
+| TAB-1 | Columns line up | should | measured |
+| TAB-2 | Rows are lines of one height | should | measured |
+| TAB-3 | One column leads | should | measured |
+| TAB-4 | A long table keeps its headings | should | judged |
+| FRM-1 | Labels sit beside the fields | should | measured |
+| FRM-2 | Fields share an edge and a width | should | measured |
+| FRM-3 | Long forms are grouped | should | measured |
+| FRM-4 | The main button follows the last field | should | measured |
+
 ### [Motion and copy](checks-motion-copy.md)
 
 | ID | Check | Level | Kind |
 |---|---|---|---|
-| MOT-1 | It should animate at all | should | judged |
+| MOT-1 | Motion has a job | should | judged |
 | MOT-2 | Short, and quick to start | should | measured |
 | MOT-3 | Only cheap properties move | should | measured |
 | MOT-4 | Loops mean work in progress | should | measured |
 | MOT-5 | Reduced motion is respected | must | measured |
 | MOT-6 | Things open from their trigger | should | judged |
+| MOT-7 | Nobody waits for motion | must | measured |
+| MOT-8 | Many things move together | should | measured |
+| MOT-9 | Closing is quicker than opening | should | judged |
 | COP-1 | Words are plain | should | judged |
 | COP-2 | Changes say compared with what | should | judged |
 | COP-3 | One format per kind of value | should | judged |

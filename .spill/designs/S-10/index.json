@@ -1,0 +1,41 @@
+{
+  "next": 757,
+  "artboards": [
+    {
+      "id": "ab-1",
+      "title": "Light A",
+      "variant": "A",
+      "width": "1280px",
+      "height": "680px",
+      "created": "2026-12-25T21:20:15.462Z",
+      "status": "waiting"
+    },
+    {
+      "id": "ab-190",
+      "title": "Light B",
+      "variant": "B",
+      "width": "1280px",
+      "height": "680px",
+      "created": "2026-12-25T21:20:16.097Z",
+      "status": "waiting"
+    },
+    {
+      "id": "ab-379",
+      "title": "Dark A",
+      "variant": "A",
+      "width": "1280px",
+      "height": "680px",
+      "created": "2026-12-25T21:20:16.751Z",
+      "status": "waiting"
+    },
+    {
+      "id": "ab-568",
+      "title": "Dark B",
+      "variant": "B",
+      "width": "1280px",
+      "height": "680px",
+      "created": "2026-12-25T21:20:17.412Z",
+      "status": "waiting"
+    }
+  ]
+}

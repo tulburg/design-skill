@@ -7,7 +7,9 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { distance, oklch } from "./color.mjs";
 import { measurePage } from "./page.mjs";
+import { recordMotion } from "./record.mjs";
 
 const HELP = `measure.mjs <url | file.html | spill:S-1/ab-2> [options]
 
@@ -16,9 +18,12 @@ const HELP = `measure.mjs <url | file.html | spill:S-1/ab-2> [options]
   --scope CSS            measure only inside this element
   --click CSS            click this first, to reach a state
   --type CSS=text        type into this first; --click and --type repeat, in order
+  --record               watch what each --click moves, and play the clicks again with
+                         reduced motion
   --wait MS              extra time before measuring (default 300)
   --style FILE           JSON with the project's own values: spacing, sizes, weights, families,
-                         radii, heights, secondary, maxMs. Missing keys keep the house values
+                         radii, heights, secondary, maxMs, rows, labels. Missing keys keep
+                         the house values
   --shot FILE.png        also save a screenshot
   --full                 include every hit (default: the first 12 per check)`;
 
@@ -28,7 +33,7 @@ let target;
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === "--help" || a === "-h") { console.log(HELP); process.exit(0); }
-  else if (a === "--dark" || a === "--full") opt[a.slice(2)] = true;
+  else if (a === "--dark" || a === "--full" || a === "--record") opt[a.slice(2)] = true;
   else if (a === "--click" || a === "--type") opt.click.push([a.slice(2), args[++i] ?? ""]);
   else if (["--width", "--height", "--wait"].includes(a)) opt[a.slice(2)] = Number(args[++i]);
   else if (["--scope", "--style", "--shot"].includes(a)) opt[a.slice(2)] = args[++i];
@@ -48,6 +53,8 @@ const HOUSE = {
   heights: [[24, 28], [32, 36]],
   secondary: { light: ["#8a8a93"], dark: ["#71717a"] },
   maxMs: 200,
+  rows: "lines", // or "any": the project separates rows in its own way
+  labels: "beside", // or "above", in long forms
 };
 const style = opt.style ? JSON.parse(readFileSync(opt.style, "utf8")) : {};
 const unknown = Object.keys(style).filter((k) => !(k in HOUSE));
@@ -143,12 +150,23 @@ if (nav.errorText) fail(`Could not open ${url}: ${nav.errorText}`);
 if (!(await loaded)) console.error("The page did not finish loading in 20 seconds; measuring what is there.");
 await run("document.fonts.ready.then(() => 1)");
 await sleep(opt.wait);
+const motion = [];
+async function steps(records) {
 for (const [how, value] of opt.click) {
   const cut = value.lastIndexOf("="), css = how === "type" ? value.slice(0, cut) : value;
+  if (how === "click" && opt.record) {
+    const r = await run(`(${recordMotion})(${JSON.stringify(css)})`);
+    if (!r) fail(`--click found nothing: ${css}`);
+    records.push({ after: `click ${css}`, ...r });
+    await sleep(opt.wait);
+    continue;
+  }
   if (!(await run(`(() => { const e = document.querySelector(${JSON.stringify(css)}); e?.${how === "type" ? "focus" : "click"}(); return !!e; })()`))) fail(`--${how} found nothing: ${css}`);
   if (how === "type") await page.send("Input.insertText", { text: value.slice(cut + 1) });
   await sleep(opt.wait);
 }
+}
+await steps(motion);
 if (opt.scope && !(await run(`!!document.querySelector(${JSON.stringify(opt.scope)})`))) fail(`--scope found nothing: ${opt.scope}`);
 
 const call = (extra) => run(`(${measurePage})(${JSON.stringify({ ...cfg, ...extra })})`);
@@ -157,6 +175,16 @@ const out = await call({});
 if (opt.shot) {
   const s = await page.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
   writeFileSync(opt.shot, Buffer.from(s.data, "base64"));
+}
+
+// COL-3 and COL-5: color as the only signal, and colors that are almost the same.
+{
+  const { text, border, marks } = out.colorsUsed, two = (n) => Math.round(n * 100) / 100;
+  const pairs = (list) => list.flatMap((a, i) => list.slice(i + 1).map((b) => [a, b]));
+  out.results["COL-3"] = { status: marks.length ? "list" : "none", hits: marks.map((m) => ({ where: m.where, found: `${m.hex} mark with no words${m.named ? " on screen, only a hidden name" : ""}`, beside: m.beside })) };
+  const same = [["text", text], ["border", border]].flatMap(([use, list]) => pairs(list).filter(([a, b]) => distance(a.hex, b.hex) < 0.03).map(([a, b]) => ({ where: `${a.where} and ${b.where}`, found: `${use} ${a.hex} (${a.count}) and ${b.hex} (${b.count}) are almost the same color` })));
+  out.results["COL-5"] = { status: text.length + border.length < 2 ? "none" : same.length ? "fail" : "pass", tested: text.length + border.length, hits: same };
+  out.page.colors = [...text].sort((a, b) => b.count - a.count).slice(0, 12).map((c) => { const { L, C, H } = oklch(c.hex); return `${c.hex} lightness ${two(L)}, strength ${two(C)}, hue ${Math.round(H)} (${c.count})`; });
 }
 
 // MOT-5: look again with reduced motion on.
@@ -192,6 +220,30 @@ for (let i = 0; i < count.length; i++) {
   await page.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [] });
 }
 for (const id of Object.keys(hits)) out.results[id] = { status: !tested[id] ? "none" : hits[id].length ? "fail" : "pass", tested: tested[id], hits: hits[id] };
+
+// With --record: what the clicks moved, and the same clicks again with reduced motion on.
+if (opt.record && motion.length) {
+  const all = (f) => motion.flatMap((m) => f(m).map((h) => ({ where: h.where, found: `${m.after}: ${h.found}` })));
+  const add = (id, hits) => { const r = (out.results[id] ??= { hits: [] }); r.hits = [...(r.hits ?? []), ...hits]; r.tested = (r.tested ?? 0) + motion.length; r.status = r.hits.length ? "fail" : "pass"; };
+  const easeIn = (v = "") => { const n = v.match(/cubic-bezier\(([^)]+)\)/)?.[1].split(",").map(Number); return v === "ease-in" || (!!n && n[0] >= 0.4 && n[1] <= 0.05 && n[2] >= 0.9); };
+  const brief = (list) => { const m = new Map(); for (const h of list) m.has(h.found) ? m.get(h.found).count++ : m.set(h.found, { ...h, count: 1 }); return [...m.values()].map(({ count, ...h }) => ({ where: h.where, found: count > 1 ? `${h.found} (${count} like it)` : h.found })); };
+  add("MOT-2", all((m) => brief(m.moved.filter((a) => a.by === "script" && !a.tint && (a.ms > cfg.maxMs + 20 || easeIn(a.ease))).map((a) => ({ where: a.where, found: `${a.what}: ${a.ms}ms${easeIn(a.ease) ? ", ease-in" : ""}, by script` })))));
+  add("MOT-3", all((m) => m.layout.map((l) => ({ where: l.where, found: `layout changed on every frame for ${l.ms}ms` }))));
+  add("MOT-7", all((m) => [...(m.settledAfter > 400 ? [{ where: "whole screen", found: `settled after ${m.settledAfter}ms, needs 400ms` }] : []), ...brief(m.blocked.map((b) => ({ where: b.where, found: "could not be pressed while things moved" })))]));
+  add("MOT-8", all((m) => (m.starts.length > 3 && m.starts.at(-1) - m.starts[0] > 80 ? [{ where: "whole screen", found: `things start one after another, at ${m.starts.slice(0, 6).join(", ")}ms${m.starts.length > 6 ? " and on" : ""}` }] : [])));
+  await media(true);
+  const again = page.once("Page.loadEventFired", 20000), calm = [];
+  await page.send("Page.navigate", { url: "about:blank" });
+  await again;
+  const back = page.once("Page.loadEventFired", 20000);
+  await page.send("Page.navigate", { url });
+  await back;
+  await sleep(opt.wait);
+  await steps(calm);
+  const moves = (a) => !a.tint && /transform|translate|scale|rotate|height|width|margin|top|left|frame by frame/.test(a.what);
+  add("MOT-5", calm.flatMap((m) => [...brief(m.moved.filter(moves).map((a) => ({ where: a.where, found: `${m.after}: ${a.what} still moves with reduced motion` }))), ...m.layout.map((l) => ({ where: l.where, found: `${m.after}: layout still moves with reduced motion` }))]));
+  out.page.motion = motion.map((m) => ({ ...m, moved: brief(m.moved.map((a) => ({ where: a.where, found: `${a.what}: ${a.ms}ms, ${a.by}${a.tint ? ", tint" : ""}` }))) }));
+}
 
 // Stable order, and short unless --full: passes and checks with nothing to test are only named.
 const pass = [], nothing = [], results = {};

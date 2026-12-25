@@ -264,5 +264,215 @@
       "path": "tests/fixtures/unknown-style.json",
       "change": "new"
     }
+  ],
+  "S-10": [
+    {
+      "path": "skill/scripts/color.mjs",
+      "change": "new"
+    },
+    {
+      "path": "skill/scripts/palette.mjs",
+      "change": "new"
+    },
+    {
+      "path": "tests/color.test.mjs",
+      "change": "new"
+    },
+    {
+      "path": "tests/fixtures/color-planted.html",
+      "change": "new"
+    },
+    {
+      "path": "tests/fixtures/color-clean.html",
+      "change": "new"
+    },
+    {
+      "path": "skill/scripts/measure.mjs",
+      "change": "changed"
+    },
+    {
+      "path": "skill/scripts/page.mjs",
+      "change": "changed"
+    },
+    {
+      "path": "skill/SKILL.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/CREDITS.md",
+      "change": "changed"
+    },
+    {
+      "path": "README.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/taste.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/checks.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/checks-look.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/verify.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/refactor.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/changes.md",
+      "change": "changed"
+    }
+  ],
+  "S-9": [
+    {
+      "path": "skill/scripts/record.mjs",
+      "change": "new"
+    },
+    {
+      "path": "tests/motion.test.mjs",
+      "change": "new"
+    },
+    {
+      "path": "examples/orders/before.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/orders/after.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/orders/orders.js",
+      "change": "new"
+    },
+    {
+      "path": "examples/orders/orders.css",
+      "change": "new"
+    },
+    {
+      "path": "examples/orders/after.png",
+      "change": "new"
+    },
+    {
+      "path": "skill/scripts/measure.mjs",
+      "change": "changed"
+    },
+    {
+      "path": "skill/SKILL.md",
+      "change": "changed"
+    },
+    {
+      "path": "README.md",
+      "change": "changed"
+    },
+    {
+      "path": "examples/README.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/taste.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/checks.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/checks-motion-copy.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/verify.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/refactor.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/changes.md",
+      "change": "changed"
+    }
+  ],
+  "S-8": [
+    {
+      "path": "skill/references/checks-tables-forms.md",
+      "change": "new"
+    },
+    {
+      "path": "tests/tables-forms.test.mjs",
+      "change": "new"
+    },
+    {
+      "path": "tests/fixtures/tables-forms-style.json",
+      "change": "new"
+    },
+    {
+      "path": "examples/parts/before.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/parts/after.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/parts/after.png",
+      "change": "new"
+    },
+    {
+      "path": "examples/supplier/before.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/supplier/after.html",
+      "change": "new"
+    },
+    {
+      "path": "examples/supplier/after.png",
+      "change": "new"
+    },
+    {
+      "path": "skill/scripts/page.mjs",
+      "change": "changed"
+    },
+    {
+      "path": "skill/scripts/measure.mjs",
+      "change": "changed"
+    },
+    {
+      "path": "skill/SKILL.md",
+      "change": "changed"
+    },
+    {
+      "path": "README.md",
+      "change": "changed"
+    },
+    {
+      "path": "examples/README.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/taste.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/checks.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/verify.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/changes.md",
+      "change": "changed"
+    }
   ]
 }

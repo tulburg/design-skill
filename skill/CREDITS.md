@@ -9,3 +9,5 @@ Adapted: decoration that makes a screen look machine-made, matching rows and car
 Adapted: whether something should animate, easing and durations, press feedback, opening from the trigger, animating only transform and opacity, reduced motion.
 
 What was left out, and why: [references/left-out.md](references/left-out.md).
+
+Color math in `scripts/color.mjs`: OKLab by Bjorn Ottosson (https://bottosson.github.io/posts/oklab/).

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Work orders</title><link rel="stylesheet" href="../house.css"><link rel="stylesheet" href="orders.css">
+<style>
+  /* Opening and closing are plain transitions, so pressing again mid-way turns them around. */
+  #fm, .toast { transition: opacity 110ms, transform 110ms var(--ease), display 110ms allow-discrete; }
+  #fm:not([hidden]), .toast:not([hidden]) { transition-duration: 160ms; }
+  #fm[hidden], .toast[hidden] { opacity: 0; }
+  #fm[hidden] { transform: translateY(-4px); }
+  .toast[hidden] { transform: translateY(4px); }
+  @starting-style { #fm:not([hidden]) { opacity: 0; transform: translateY(-4px); } .toast:not([hidden]) { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { #fm, .toast { transition: opacity 110ms !important; transform: none !important; } .spin { animation: spin 1ms steps(1) 1 !important; } }
+</style></head><body>
+<nav id="nav" aria-label="Show"></nav>
+<div class="app">
+  <header><h1>Work orders</h1><input class="field" id="q" type="search" aria-label="Search orders" placeholder="Search"><button class="btn" id="nw">New order</button></header>
+  <main>
+    <section><div class="head label" aria-hidden="true"><span>Order</span><span>Problem</span><span>Building</span><span>Due</span><span>Status</span></div><ul id="rows"></ul></section>
+    <aside>
+      <form class="panel" id="fm" novalidate hidden><h2>New order</h2>
+        <div class="set"><label class="label" for="w">Problem</label><input class="field" id="w" aria-describedby="er"></div>
+        <p class="error" id="er" role="alert" hidden>Say what the problem is.</p>
+        <div class="set"><label class="label" for="bu">Building</label><select class="field" id="bu"><option>Canal Court</option><option>Mill House</option><option>Orchard Row</option><option>Station Works</option></select></div>
+        <div class="line"><button class="btn primary">Add order</button><button class="btn" type="button" id="cx">Cancel</button></div></form>
+      <div class="panel" id="d"></div>
+    </aside>
+  </main>
+</div>
+<div class="toast" id="done" role="status" hidden><span id="dt"></span><button class="btn small" id="un">Undo</button></div>
+<script>
+// Motion that explains what changed (T-11). The data changes first; what follows is only for show.
+const EASE = "cubic-bezier(0.23, 1, 0.32, 1)", calm = matchMedia("(prefers-reduced-motion: reduce)");
+const items = () => new Map([...document.querySelectorAll(".row")].map((r) => [r.dataset.id, r.parentElement]));
+const motion = {
+  filter: (change) => change(), // done many times an hour: instant
+  open: (e, on) => { e.hidden = !on; },
+  list(change) {
+    // Where each row is now, on screen, even in the middle of an earlier move.
+    const old = new Map([...items()].map(([id, li]) => [id, { li, top: li.getBoundingClientRect().top }])), ul = document.getElementById("rows");
+    change();
+    const base = ul.getBoundingClientRect().top;
+    for (const [id, li] of items()) {
+      const was = old.get(id), top = li.getBoundingClientRect().top;
+      old.delete(id);
+      if (!was) li.animate([{ opacity: 0, transform: calm.matches ? "none" : "translateY(-4px)" }, { opacity: 1, transform: "none" }], { duration: 160, easing: EASE });
+      else if (calm.matches || Math.abs(was.top - top) < 1) continue;
+      else if (Math.abs(was.top - top) > 120) li.animate([{ opacity: 0, transform: `translateY(${was.top < top ? -8 : 8}px)` }, { opacity: 1, transform: "none" }], { duration: 180, easing: EASE });
+      else li.animate([{ transform: `translateY(${was.top - top}px)` }, { transform: "none" }], { duration: 180, easing: EASE });
+    }
+    // Rows that are gone fade out where they were, without being in the way.
+    for (const { li, top } of old.values()) {
+      Object.assign(li.style, { position: "absolute", left: 0, right: 0, top: `${top - base}px`, zIndex: -1, pointerEvents: "none" });
+      li.inert = true; li.querySelectorAll("[data-id]").forEach((r) => r.classList.remove("row"));
+      ul.append(li);
+      li.animate({ opacity: [1, 0] }, { duration: 120 }).finished.finally(() => li.remove());
+    }
+  },
+  change(id, change) {
+    change();
+    items().get(id)?.querySelector(".st").animate({ backgroundColor: ["color-mix(in srgb, var(--focus) 24%, transparent)", "transparent"] }, { duration: 800, easing: "ease-out" });
+  },
+};
+</script>
+<script src="orders.js"></script>
+<script>draw();</script>
+</body></html>

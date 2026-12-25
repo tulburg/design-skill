@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Parts</title><link rel="stylesheet" href="../house.css">
+<style>
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; } h1 { margin-right: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); }
+  th { padding: 12px; text-align: center; font-size: 13px; cursor: pointer; }
+  td { padding: 9px 12px; } tr:nth-child(even) td { background: var(--inset); }
+</style></head><body>
+<header><h1>Parts</h1><input class="field" id="q" aria-label="Search parts" placeholder="Search"><button class="btn primary" id="all">Order low parts</button></header>
+<table><thead><tr id="h"></tr></thead><tbody id="b"></tbody></table>
+<script>
+let P = [["Chain, 11 speed", "CN-1104", "Velo Supply", "A2", 24, 10, 0, 31],
+  ["Brake pads, disc", "BP-0220", "Harlow Trade", "A4", 3, 12, 0, 14.5],
+  ["Inner tube, 700c", "IT-0700", "Velo Supply", "B1", 86, 40, 0, 5.2],
+  ["Bottom bracket, threaded, 68 mm shell, sealed bearings", "BB-0068", "Northgate", "C3", 7, 6, 0, 42],
+  ["Bar tape, cork", "BT-0031", "Harlow Trade", "A1", 5, 8, 20, 18],
+  ["Cable set, shift", "CS-0415", "Velo Supply", "A3", 31, 15, 0, 12.9],
+  ["Rear hub, 32 hole", "RH-0032", "Northgate", "C1", 2, 2, 4, 96],
+  ["Saddle, touring", "SD-0118", "Northgate", "D2", 9, 4, 0, 74],
+  ["Tyre, 700 x 28", "TY-0728", "Velo Supply", "B2", 41, 20, 0, 38],
+  ["Tyre, 700 x 40", "TY-0740", "Velo Supply", "B2", 11, 16, 0, 44],
+  ["Spoke, 292 mm", "SP-0292", "Northgate", "C2", 310, 200, 0, 0.8],
+  ["Derailleur hanger", "DH-0009", "Harlow Trade", "C4", 1, 5, 0, 16],
+  ["Pedals, flat", "PD-0044", "Harlow Trade", "D1", 14, 6, 0, 29],
+  ["Headset, 1 1/8 in", "HS-0118", "Northgate", "C3", 4, 4, 0, 51],
+  ["Grease, 100 g", "GR-0100", "Harlow Trade", "D4", 12, 5, 0, 7.5],
+  ["Seatpost, 27.2 mm", "SE-0272", "Northgate", "D3", 6, 3, 0, 33],
+  ["Bell, brass", "BL-0002", "Harlow Trade", "D1", 22, 10, 0, 19],
+  ["Brake cable, 1.7 m", "BC-0170", "Velo Supply", "A3", 57, 30, 0, 3.4]].map(([name, num, sup, shelf, stock, min, order, price]) => ({ name, num, sup, shelf, stock, min, order, price }));
+const $ = (i) => document.getElementById(i), esc = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const low = (p) => p.stock + p.order < p.min, need = (p) => p.min * 2 - p.stock, money = (n) => `$${n.toFixed(2)}`;
+const C = [["name", "Part"], ["num", "Number"], ["sup", "Supplier"], ["shelf", "Shelf"], ["stock", "In stock"], ["min", "Reorder at"], ["order", "On order"], ["price", "Price"], ["", "Action"]];
+let by = "name", up = true;
+function draw() {
+  const q = $("q").value.toLowerCase();
+  $("h").innerHTML = C.map(([k, t]) => `<th scope="col" onclick="up = by === '${k}' ? !up : true; by = '${k}'; draw()">${t}</th>`).join("");
+  $("b").innerHTML = P.filter((p) => (p.name + p.num + p.sup).toLowerCase().includes(q)).sort((a, b) => (a[by] > b[by] ? 1 : -1) * (up ? 1 : -1)).map((p) => `<tr>${C.map(([k]) => k ? `<td>${k === "price" ? money(p.price) : esc(p[k])}</td>` : `<td>${low(p) ? `<a onclick="order('${p.num}')">Order</a>` : ""}</td>`).join("")}</tr>`).join("");
+}
+function order(n) { const p = P.find((x) => x.num === n); p.order += need(p); draw(); }
+$("all").onclick = () => { P.filter(low).forEach((p) => p.order += need(p)); draw(); };
+$("q").oninput = draw;
+draw();
+</script></body></html>

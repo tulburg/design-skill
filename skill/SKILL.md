@@ -1,6 +1,6 @@
 ---
 name: design-skill
-description: The owner's personal taste for tools and web apps, with 49 checks to verify a design and a workflow to refactor any design into that taste. Use whenever building, reviewing, polishing, restyling, redesigning or refactoring the interface of an app, tool, dashboard, editor, admin panel, settings page, form, table, dialog or component, in code, in a screenshot or in Spill, and when asked "does this look right", "check this design", "make this look good" or "make this mine". Also use when the owner corrects a design, to turn the correction into a check. Not for landing pages, marketing sites, slides, logos or brand work.
+description: The owner's personal taste for tools and web apps, with 62 checks to verify a design and a workflow to refactor any design into that taste. Use whenever building, reviewing, polishing, restyling, redesigning or refactoring the interface of an app, tool, dashboard, editor, admin panel, settings page, form, table, dialog or component, in code, in a screenshot or in Spill, and when asked "does this look right", "check this design", "make this look good" or "make this mine". Also use when the owner corrects a design, to turn the correction into a check. Not for landing pages, marketing sites, slides, logos or brand work.
 ---
 
 # Design skill
@@ -36,9 +36,10 @@ When two rules pull apart, the earlier one wins.
 
 ## Files
 
-- `references/taste.md`: the profile, 13 entries
-- `references/checks.md`: order, levels and the index of all checks. The checks are in `checks-core.md`, `checks-look.md`, `checks-motion-copy.md` and `checks-function.md`
+- `references/taste.md`: the profile, 15 entries
+- `references/checks.md`: order, levels and the index of all checks. The checks are in `checks-core.md`, `checks-look.md`, `checks-tables-forms.md`, `checks-motion-copy.md` and `checks-function.md`
 - `references/verify.md`, `refactor.md`, `learn.md`: the workflows
 - `references/changes.md`, `left-out.md`: what changed, and what was left out
 - `scripts/measure.mjs`: the measuring script
+- `scripts/palette.mjs`: builds a light and dark palette from one brand color
 - `CREDITS.md`: sources
