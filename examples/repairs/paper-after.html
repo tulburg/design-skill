@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Repairs</title><link rel="stylesheet" href="../house.css">
+<style>
+  /* The project's own: type, color, corners and control height. The rest is house.css. */
+  :root { color-scheme: light; --canvas: #f6f1e6; --card: #fffdf8; --inset: #f6f1e6; --border: #dccfb8; --text: #2b2118; --soft: #4d4033; --label: #6b5d4c; --desc: #8f816d; --brand: #2f5d3a; --on-brand: #fff; --focus: #2f5d3a; --amber: #a63d1a; --red: #a63d1a; --row: 2px; }
+  body { font: 400 14px/20px "Avenir Next", Avenir, sans-serif; }
+  h1, .name { font-family: Charter, Georgia, serif; font-weight: 700; }
+  h1 { font-size: 22px; line-height: 28px; }
+  .name { font-size: 16px; line-height: 22px; }
+  .btn { font-weight: 600; }
+  .btn, .field { height: 36px; }
+  .btn, .btn.small, .field, .panel { border-radius: 2px; }
+  body { max-width: 868px; margin: 0 auto; }
+  h1 { margin-bottom: 12px; }
+  form { margin-bottom: 12px; }
+  form .field { flex: 1 1 120px; min-width: 0; }
+  .btn.primary { border-color: var(--brand); background: var(--brand); color: var(--on-brand); }
+  .btn.primary:hover { background: color-mix(in srgb, var(--brand) 86%, var(--card)); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+  .tab { padding: 0 8px; border: 0; background: none; color: var(--soft); }
+  .tab[aria-pressed="true"] { background: color-mix(in srgb, var(--brand) 14%, transparent); color: var(--text); }
+  .tab:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+  .tab[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--brand) 20%, transparent); }
+  ul { display: flex; flex-direction: column; gap: 4px; }
+  .job { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 116px 68px 96px; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--row); background: var(--card); }
+  .job .btn { width: 100%; }
+  .what { overflow-wrap: anywhere; }
+  .error, .note { font-size: 12px; line-height: 16px; color: var(--label); overflow-wrap: anywhere; }
+  .error { color: var(--red); }
+  @media (max-width: 720px) {
+    form .line { flex-wrap: wrap; }
+    form .field { flex: 1 0 100%; }
+    .job { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+    .job > * { grid-column: 1; }
+    .job .btn { grid-area: 1 / 2; }
+  }
+</style></head><body>
+<h1>Repairs</h1>
+<form class="panel" id="fm" novalidate>
+  <div class="line"><input class="field" id="b" aria-label="Bike" placeholder="Bike" aria-describedby="er"><input class="field" id="c" aria-label="Customer" placeholder="Customer"><input class="field" id="w" aria-label="Repair" placeholder="Repair"><button class="btn primary">Add job</button></div>
+  <p class="error" id="er" role="alert" hidden></p>
+</form>
+<div class="tabs" id="tb" role="group" aria-label="Show jobs"></div>
+<div class="line" id="dn" role="status" style="margin-bottom: 8px" hidden><span class="note grow" id="dt"></span><button class="btn small" id="un">Undo</button></div>
+<ul id="l"></ul>
+<script>
+let J = [
+  { b: "Brompton C Line", c: "Ines Duarte", w: "Rear hub slips in third gear", d: -1, s: 1 },
+  { b: "Genesis Croix de Fer", c: "Owen Price", w: "New brake pads and cables", d: 0, s: 2 },
+  { b: "Trek Domane", c: "Sana Malik", w: "Full service", d: 1, s: 1 },
+  { b: "Surly Cross-Check", c: "Theo Lindqvist", w: "Replace bottom bracket", d: 3, s: 0 },
+  { b: "Islabikes Beinn", c: "Ruth Adeyemi", w: "Straighten front wheel", d: 4, s: 0 },
+];
+const S = ["Waiting", "In repair", "Ready"], next = ["Start", "Mark ready", "Hand over"], did = ["in repair", "ready", "handed over"];
+const due = (d) => d < 0 ? "Due yesterday" : d === 0 ? "Due today" : d === 1 ? "Due tomorrow" : `Due in ${d} days`;
+const $ = (i) => document.getElementById(i), esc = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+let f = -1, before = null;
+const say = (t, old) => { before = old; $("dt").textContent = t; $("dn").hidden = false; };
+function draw() {
+  $("tb").innerHTML = ["All", ...S].map((t, i) => { const n = i ? J.filter((j) => j.s === i - 1).length : J.length; return `<button class="btn small tab" aria-pressed="${f === i - 1}" onclick="show(${i - 1})">${t} ${n}</button>`; }).join("");
+  $("l").innerHTML = J.map((j, i) => f >= 0 && j.s !== f ? "" : `<li class="job"><div><div class="name cut" title="${esc(j.b)}">${esc(j.b)}</div><div class="sub cut" title="${esc(j.c)}">${esc(j.c)}</div></div><div class="what">${esc(j.w)}</div><div class="${j.d < 0 && j.s < 2 ? "late" : ""}">${due(j.d)}</div><div class="soft">${S[j.s]}</div><button class="btn small" aria-label="${next[j.s]}: ${esc(j.b)}" onclick="step(${i})">${next[j.s]}</button></li>`).join("") ||
+    `<li class="panel"><p>${f < 0 ? "No jobs. Add the first one above." : `No jobs are ${["waiting", "in repair", "ready"][f]}.`}</p>${f < 0 ? "" : '<div class="line"><button class="btn" onclick="show(-1)">Show all jobs</button></div>'}</li>`;
+}
+function show(n) { f = n; draw(); $("tb").children[n + 1].focus(); }
+function step(i) { const old = structuredClone(J), j = J[i]; j.s === 2 ? J.splice(i, 1) : j.s++; draw(); say(`${j.b} is ${did[old[i].s]}.`, old); $("un").focus(); }
+$("un").onclick = () => { J = before; $("dn").hidden = true; draw(); $("tb").children[f + 1].focus(); };
+$("fm").onsubmit = (e) => {
+  e.preventDefault();
+  const empty = ["b", "c", "w"].filter((x) => !$(x).value.trim()), say2 = { b: "the bike", c: "the customer", w: "the repair" };
+  ["b", "c", "w"].forEach((x) => $(x).setAttribute("aria-invalid", empty.includes(x)));
+  $("er").hidden = !empty.length; $("er").textContent = empty.length ? `Enter ${empty.map((x) => say2[x]).join(", ").replace(/, ([^,]*)$/, " and $1")}.` : "";
+  if (empty.length) return $(empty[0]).focus();
+  const old = structuredClone(J), [b, c, w] = ["b", "c", "w"].map((x) => $(x).value.trim());
+  J.push({ b, c, w, d: 5, s: 0 }); $("fm").reset(); f = -1; draw(); say(`${b} added.`, old); $("b").focus();
+};
+draw();
+</script></body></html>

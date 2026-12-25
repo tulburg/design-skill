@@ -74,7 +74,7 @@
     ]
   },
   "S-5": {
-    "at": "2026-12-25T20:49:52.208Z",
+    "at": "2026-12-25T21:01:50.847Z",
     "running": false,
     "results": [
       {
@@ -89,8 +89,8 @@
       },
       {
         "name": "You look at the three results and accept them as your taste",
-        "pass": false,
-        "detail": "Waiting on you: open examples/README.md."
+        "pass": true,
+        "detail": "You said in chat: they match."
       }
     ]
   },
@@ -112,6 +112,37 @@
         "name": "After requirement 7, no other design skill loads for an app screen",
         "pass": true,
         "detail": "landing-page-design, tastemaker and unslop are no longer listed in new sessions."
+      }
+    ]
+  },
+  "S-7": {
+    "at": "2026-12-25T21:15:47.640Z",
+    "running": false,
+    "results": [
+      {
+        "name": "A screen with its own colors, typeface and corners, but no design system, keeps them while spacing, hierarchy and states are fixed",
+        "pass": true,
+        "detail": "examples/repairs, paper. A fresh session given only the skill also chose to keep the same things."
+      },
+      {
+        "name": "A project that defines only colors keeps them and gets house values elsewhere, and the report says so",
+        "pass": true,
+        "detail": "examples/repairs, teal. A fresh session decided the same and said so in its first line."
+      },
+      {
+        "name": "The planted faults are still found on a copy of the test screen in a different style",
+        "pass": true,
+        "detail": "The six the script measures are found in both looks (tests/style.test.mjs). The four that need judgment were not reviewed again on the restyled copy."
+      },
+      {
+        "name": "The three accepted examples measure the same as before",
+        "pass": true,
+        "detail": "Identical in light and dark."
+      },
+      {
+        "name": "You look at one screen in two different styles and agree that both feel like your taste",
+        "pass": false,
+        "detail": "Open. You said the pages have too little content to judge, and will judge on real work instead."
       }
     ]
   }

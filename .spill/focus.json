@@ -1,13 +1,12 @@
 {
   "discussing": [
-    "S-2"
+    "S-9",
+    "S-10"
   ],
   "next": [
-    "S-6",
-    "S-4",
-    "S-5",
-    "S-3"
+    "Q-11",
+    "Q-12"
   ],
-  "note": "Building the check catalog.",
-  "at": "2026-12-25T20:25:28.126Z"
+  "note": "Motion and color are drafted. Press Build on either to start it.",
+  "at": "2026-12-25T21:15:47.640Z"
 }

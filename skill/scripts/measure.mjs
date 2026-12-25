@@ -17,8 +17,8 @@ const HELP = `measure.mjs <url | file.html | spill:S-1/ab-2> [options]
   --click CSS            click this first, to reach a state
   --type CSS=text        type into this first; --click and --type repeat, in order
   --wait MS              extra time before measuring (default 300)
-  --system FILE          JSON with the project's own values: spacing, sizes, weights, radii,
-                         heights, secondary, maxMs. Missing keys keep the profile's values
+  --style FILE           JSON with the project's own values: spacing, sizes, weights, families,
+                         radii, heights, secondary, maxMs. Missing keys keep the house values
   --shot FILE.png        also save a screenshot
   --full                 include every hit (default: the first 12 per check)`;
 
@@ -31,25 +31,29 @@ for (let i = 0; i < args.length; i++) {
   else if (a === "--dark" || a === "--full") opt[a.slice(2)] = true;
   else if (a === "--click" || a === "--type") opt.click.push([a.slice(2), args[++i] ?? ""]);
   else if (["--width", "--height", "--wait"].includes(a)) opt[a.slice(2)] = Number(args[++i]);
-  else if (["--scope", "--system", "--shot"].includes(a)) opt[a.slice(2)] = args[++i];
+  else if (["--scope", "--style", "--shot"].includes(a)) opt[a.slice(2)] = args[++i];
   else if (a.startsWith("--")) fail(`Unknown option ${a}\n\n${HELP}`);
   else target = a;
 }
 if (!target) fail(HELP);
 function fail(msg) { console.error(msg); process.exit(1); }
 
-// The profile's values (references/taste.md). --system replaces any of them.
-const PROFILE = {
+// The house values (references/taste.md). --style replaces any of them.
+const HOUSE = {
   spacing: [0, 1, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64],
   sizes: [11, 12, 13, 14, 15, 24],
   weights: [400, 500, 600],
+  families: 2,
   radii: [0, 4, 6, 8, 12, 16],
   heights: [[24, 28], [32, 36]],
-  secondary: ["#8a8a93", "#71717a"],
+  secondary: { light: ["#8a8a93"], dark: ["#71717a"] },
   maxMs: 200,
 };
-const system = opt.system ? JSON.parse(readFileSync(opt.system, "utf8")) : {};
-const cfg = { ...PROFILE, ...system, scope: opt.scope ?? null };
+const style = opt.style ? JSON.parse(readFileSync(opt.style, "utf8")) : {};
+const unknown = Object.keys(style).filter((k) => !(k in HOUSE));
+if (unknown.length) fail(`Unknown in ${opt.style}: ${unknown.join(", ")}. Use ${Object.keys(HOUSE).join(", ")}.`);
+const cfg = { ...HOUSE, ...style, scope: opt.scope ?? null };
+if (Array.isArray(cfg.secondary)) cfg.secondary = { light: cfg.secondary, dark: cfg.secondary };
 
 const temp = mkdtempSync(join(tmpdir(), "measure-"));
 let chrome;
@@ -63,7 +67,7 @@ for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => process.exit(1));
 function toUrl(t) {
   const spill = t.match(/^spill:(S-\d+)\/(ab-\d+)$/);
   if (spill) {
-    const r = spawnSync("spill", ["call", "spill_design_read", "--spec", spill[1], "--node", spill[2]], { encoding: "utf8" });
+    const r = spawnSync("spill", ["code"], { input: `print(spill.design.read("${spill[1]}", "${spill[2]}"));`, encoding: "utf8" });
     if (r.status !== 0) fail(`Could not read ${t}: ${r.stderr || r.error?.message}`);
     const html = r.stdout.slice(r.stdout.indexOf("<"));
     const file = join(temp, "design.html");
@@ -197,7 +201,7 @@ for (const id of Object.keys(out.results).sort((a, b) => a.localeCompare(b, "en"
   else if (!found.length && !r.unverified) pass.push(id);
   else results[id] = { ...r, hits: opt.full ? found : found.slice(0, 12), ...(!opt.full && found.length > 12 && { more: found.length - 12 }) };
 }
-out.page = { target, width: opt.width, height: opt.height, theme: opt.dark ? "dark" : "light", ...(opt.scope && { scope: opt.scope }), ...(opt.click.length && { after: opt.click.map((c) => c.join(" ")) }), values: opt.system ? "project" : "profile", ...out.page };
+out.page = { target, width: opt.width, height: opt.height, theme: opt.dark ? "dark" : "light", ...(opt.scope && { scope: opt.scope }), ...(opt.click.length && { after: opt.click.map((c) => c.join(" ")) }), values: { project: Object.keys(style), house: Object.keys(HOUSE).filter((k) => !(k in style)) }, ...out.page };
 console.log(JSON.stringify({ page: out.page, results, pass, nothingToTest: nothing, inventory: out.inventory }, null, 1));
 page.close();
 process.exit(0);

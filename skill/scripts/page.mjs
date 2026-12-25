@@ -239,7 +239,7 @@ export function measurePage(cfg) {
   const filled = controls.filter((e) => isButton(e) && !off(e) && !hidden(e) && (ownText(e) || e.innerText?.trim())).filter((e) => {
     const own = rgba(css(e).backgroundColor), bg = e.parentElement && behind(e.parentElement);
     if (css(e).backgroundImage.includes("gradient(")) return true;
-    return bg && own[3] > 0.5 && contrast(over(own, bg), bg) >= 3;
+    return bg && own[3] > 0.5 && (contrast(over(own, bg), bg) >= 3 || chroma(over(own, bg)) > 120); // a bright brand color, such as yellow, is filled too
   });
   {
     const regions = new Map();
@@ -306,7 +306,7 @@ export function measurePage(cfg) {
     const fam = new Map();
     for (const e of typed) { const f = split(css(e).fontFamily)[0].replace(/["']/g, ""); fam.set(f, (fam.get(f) ?? 0) + 1); }
     const list = [...fam].sort((a, b) => b[1] - a[1]).map(([f, n]) => `${f} (${n})`);
-    put("TYP-5", typed.length, fam.size > 2 ? [{ where: "whole screen", found: list.join(", ") }] : [], { uses: list });
+    put("TYP-5", typed.length, fam.size > cfg.families ? [{ where: "whole screen", found: list.join(", ") }] : [], { uses: list });
   }
 
   // Surfaces
@@ -378,9 +378,8 @@ export function measurePage(cfg) {
 
   // Baseline
   {
-    // The profile's pair is light then dark: in light, the dark one is the label gray and gets no exemption.
-    const own = cfg.secondary.join() === "#8a8a93,#71717a", dark = matchMedia("(prefers-color-scheme: dark)").matches;
-    const second = (own ? [cfg.secondary[dark ? 1 : 0]] : cfg.secondary).map(rgba), near = (c) => second.some((s) => [0, 1, 2].every((i) => Math.abs(s[i] - c[i]) < 6));
+    // Per theme: the house gray for dark is the label gray in light, and gets no exemption there.
+    const second = (cfg.secondary[matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"] ?? []).map(rgba), near = (c) => second.some((s) => [0, 1, 2].every((i) => Math.abs(s[i] - c[i]) < 6));
     const hits = [], unknown = [];
     let tested = 0;
     for (const e of texts) {
@@ -431,6 +430,22 @@ export function measurePage(cfg) {
     return `${i + 1}. ${type}: ${text.slice(0, 80) || "(no text)"}${type !== "text" && type !== "icon" && off(e) ? " (disabled)" : ""}`;
   });
 
+  // What each style area uses and how often, most used first, to tell a deliberate style from strays.
+  const tally = (list) => { const m = new Map(); for (const v of list) m.set(v, (m.get(v) ?? 0) + 1); return [...m].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([v, n]) => `${v} (${n})`); };
+  const strong = (list) => list.map((c) => rgba(c)).filter((c) => c[3] > 0.3 && chroma(c) > 24).map(hex);
+  const inUse = {
+    families: tally(typed.map((e) => split(css(e).fontFamily)[0].replace(/["']/g, ""))),
+    sizes: tally(typed.map((e) => `${round(px(css(e).fontSize))}px`)),
+    weights: tally(typed.map((e) => css(e).fontWeight)),
+    textColors: tally(typed.map((e) => hex(rgba(css(e).color)))),
+    strongColors: tally([...strong(typed.map((e) => css(e).color)).map((c) => `text ${c}`), ...strong(els.map((e) => css(e).backgroundColor)).map((c) => `fill ${c}`)]),
+    corners: tally(els.filter(isBox).map((e) => (radius(e).full ? "full" : `${radius(e).r}px`))),
+    shadows: tally(shadows.map((s) => `${s.x} ${s.y} ${s.blur}px`)),
+    spacing: tally(els.flatMap((e) => { const s = css(e); return [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft, s.rowGap, s.columnGap].map(px).filter((v) => v > 0).map((v) => `${round(v)}px`); })),
+    controlHeights: tally(controls.filter((e) => isButton(e) || (isField(e) && !e.matches("textarea"))).map((e) => `${round(rect(e).height)}px`)),
+    speeds: tally(once.map((m) => `${m.d}ms`)),
+  };
+
   // Signs of the project's own design system.
   const vars = new Set(), text = sheets.rules.map((r) => r.style?.cssText ?? "").join(";");
   for (const r of sheets.rules) for (const p of r.style ?? []) if (p.startsWith("--")) vars.add(p);
@@ -438,6 +453,7 @@ export function measurePage(cfg) {
     page: {
       title: document.title,
       systemSigns: { customProperties: vars.size, timesUsed: (text.match(/var\(--/g) ?? []).length, examples: [...vars].slice(0, 8) },
+      inUse,
       ...(sheets.blocked && { notRead: `${sheets.blocked} style sheets from other sites` }),
       ...(document.querySelector("iframe") && { frames: "Content inside iframes was not measured" }),
     },
