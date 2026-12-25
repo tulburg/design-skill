@@ -116,7 +116,7 @@
     ]
   },
   "S-7": {
-    "at": "2026-12-25T21:12:17.863Z",
+    "at": "2026-12-25T21:15:47.640Z",
     "running": false,
     "results": [
       {
@@ -142,7 +142,7 @@
       {
         "name": "You look at one screen in two different styles and agree that both feel like your taste",
         "pass": false,
-        "detail": "Waiting on you: examples/README.md, Repairs, in two styles."
+        "detail": "Open. You said the pages have too little content to judge, and will judge on real work instead."
       }
     ]
   }

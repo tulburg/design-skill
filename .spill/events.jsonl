@@ -186,3 +186,10 @@
 {"at":"2026-12-25T21:13:17.647Z","actor":"claude","action":"ask","card":"Q-11","detail":"Which table do you prefer, A or B?"}
 {"at":"2026-12-25T21:13:17.648Z","actor":"claude","action":"ask","card":"Q-12","detail":"Which form do you prefer, A or B?"}
 {"at":"2026-12-25T21:13:17.649Z","actor":"claude","action":"focus","card":"S-7","detail":"discussing S-7, S-8; next Q-11, Q-12: Look at one app in two styles (S-7), then pick a table and a form (S-8)."}
+{"at":"2026-12-25T21:15:47.634Z","actor":"claude","action":"draft_spec","card":"S-9","detail":"Motion that explains what changed"}
+{"at":"2026-12-25T21:15:47.634Z","actor":"claude","action":"comment","card":"S-9","detail":"Checked before drafting: S-1 (T-11) and S-2 (MOT-1 to MOT-6) cover hover, press, menus and speed, and are done. S-4 has the script. This adds the moments they leave out, across all three."}
+{"at":"2026-12-25T21:15:47.638Z","actor":"claude","action":"draft_spec","card":"S-10","detail":"Color built on how the eye sees"}
+{"at":"2026-12-25T21:15:47.638Z","actor":"claude","action":"comment","card":"S-10","detail":"Checked before drafting: S-1 (T-9) has the house colors, S-2 the color checks and S-7 project colors; all done. This adds how colors are built and told apart, across all three."}
+{"at":"2026-12-25T21:15:47.639Z","actor":"claude","action":"comment","card":"S-7","detail":"Your answer in chat: \"there's little content on those pages. not enough to judge.\" The last check stays open until you have used the skill on a real screen. Lesson for the next samples: they carry as much content as a real screen. That is now an acceptance check on S-9 and S-10."}
+{"at":"2026-12-25T21:15:47.640Z","actor":"claude","action":"checks","card":"S-7","detail":"4 of 5 passed; You look at one screen in two different styles and agree that both feel like your taste failed"}
+{"at":"2026-12-25T21:15:47.641Z","actor":"claude","action":"focus","card":"S-9","detail":"discussing S-9, S-10; next Q-11, Q-12: Motion and color are drafted. Press Build on either to start it."}
