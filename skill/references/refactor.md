@@ -37,6 +37,7 @@ Use the project's own components and tokens where it has them. Add no new depend
 The result should still look like the same product, only better made.
 
 - In the areas where the project has a style, use its values: move strays to the nearest one it already uses, and add no new ones unless something is missing, such as an error color. Pick that to suit the rest.
+- A project with only one or two colors: build the missing ones from its brand color with `scripts/palette.mjs`, instead of mixing its color with the house grays.
 - In the other areas, use the house values. Check that the two sit well together: a square project gets square menus too.
 - Change a style value only when a check that is always the owner's needs it, and list it in the report.
 

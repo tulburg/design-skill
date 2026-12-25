@@ -123,6 +123,39 @@
 - **Fail:** Gray text that disappears in dark.
 - **Fix:** Set the dark value from T-9, not a filter.
 
+## COL-3 Color is never the only signal
+
+**must** · judged · enforces T-9 · from Baseline
+
+- **Rule:** Anything a color says is also said by a word, an icon, a shape or a position.
+- **Does not apply:** Hover, and color that only repeats what the text already says.
+- **Verify:** The script lists small colored marks with no words under `COL-3`. Then look for text whose meaning is only in its color, such as a late date in red. Imagine the screen in gray: what can no longer be told apart?
+- **Pass:** A red dot beside "Failed".
+- **Fail:** A green dot on one row and a red dot on the next, with no words.
+- **Fix:** Write the status out. Then ask whether the mark is still needed (PUR-1).
+
+## COL-4 Status colors stay apart
+
+**should** · measured · enforces T-9 · from Baseline
+
+- **Rule:** Any two colors that carry a meaning are at least 0.1 apart, also with red-green color blindness.
+- **Does not apply:** Two colors nobody has to tell apart, such as a link and a warning.
+- **Verify:** Script: `COL-4`.
+- **Pass:** Amber at lightness 0.54 and red at 0.40.
+- **Fail:** Amber and red at the same lightness.
+- **Fix:** Move one color's lightness, as little as needed, and keep its hue. In a project with its own colors, suggest that change and show both.
+
+## COL-5 No near-identical colors
+
+**should** · measured · enforces T-9 · from Baseline
+
+- **Rule:** Two colors for the same use are clearly different or exactly the same.
+- **Does not apply:** User content.
+- **Verify:** Script: `COL-5` compares text with text and borders with borders.
+- **Pass:** One description gray.
+- **Fail:** `#71717a` on one row and `#6f7278` on the next.
+- **Fix:** Use the one that is used most, or the one that has a token.
+
 ## CTL-1 Control heights match
 
 **should** · measured · enforces T-10 · from Spill

@@ -8,7 +8,7 @@ It covers apps, dashboards, editors, settings, forms and tables. It does not cov
 
 ## What it does
 
-- **Verify**: checks a design against 49 checks and reports what fails, where, and the fix. It changes nothing.
+- **Verify**: checks a design against 52 checks and reports what fails, where, and the fix. It changes nothing.
 - **Refactor**: removes what has no purpose, then fixes layout, spacing, color, states and motion, and checks that everything still works.
 - **Build**: gives a new screen the right values from the start.
 - **Learn**: turns a correction into a proposed check, so it only has to be made once.
@@ -56,7 +56,7 @@ Run it with no arguments to see every option.
 |---|---|
 | `skill/SKILL.md` | Entry point: what matters most and which workflow to use |
 | `skill/references/taste.md` | The taste profile: 13 entries with values and reasons |
-| `skill/references/checks*.md` | The 49 checks and their index |
+| `skill/references/checks*.md` | The 52 checks and their index |
 | `skill/references/verify.md`, `refactor.md`, `learn.md` | The workflows |
 | `skill/scripts/` | Reads real spacing, type, color and states from a page |
 | `examples/` | Three screens before and after |

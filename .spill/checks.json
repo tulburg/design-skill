@@ -145,5 +145,31 @@
         "detail": "Open. You said the pages have too little content to judge, and will judge on real work instead."
       }
     ]
+  },
+  "S-10": {
+    "at": "2026-12-25T21:20:35.535Z",
+    "running": false,
+    "results": [
+      {
+        "name": "Palettes from five very different brand colors, including yellow and near-black, pass FUN-1 and HIE-3 in light and dark",
+        "pass": true,
+        "detail": "Seven colors, by contrast of each color pair (tests/color.test.mjs)."
+      },
+      {
+        "name": "A screen where only color tells two statuses apart fails, and passes once words are added",
+        "pass": true,
+        "detail": "The script lists each wordless mark; the agent makes the final call (COL-3)."
+      },
+      {
+        "name": "Two almost identical grays on one screen are found",
+        "pass": true,
+        "detail": "COL-5"
+      },
+      {
+        "name": "You see today's status colors and the new ones on one full screen, and pick",
+        "pass": false,
+        "detail": "Drawn on this card. Waiting on Q-13."
+      }
+    ]
   }
 }

@@ -264,5 +264,71 @@
       "path": "tests/fixtures/unknown-style.json",
       "change": "new"
     }
+  ],
+  "S-10": [
+    {
+      "path": "skill/scripts/color.mjs",
+      "change": "new"
+    },
+    {
+      "path": "skill/scripts/palette.mjs",
+      "change": "new"
+    },
+    {
+      "path": "tests/color.test.mjs",
+      "change": "new"
+    },
+    {
+      "path": "tests/fixtures/color-planted.html",
+      "change": "new"
+    },
+    {
+      "path": "tests/fixtures/color-clean.html",
+      "change": "new"
+    },
+    {
+      "path": "skill/scripts/measure.mjs",
+      "change": "changed"
+    },
+    {
+      "path": "skill/scripts/page.mjs",
+      "change": "changed"
+    },
+    {
+      "path": "skill/SKILL.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/CREDITS.md",
+      "change": "changed"
+    },
+    {
+      "path": "README.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/taste.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/checks.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/checks-look.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/verify.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/refactor.md",
+      "change": "changed"
+    },
+    {
+      "path": "skill/references/changes.md",
+      "change": "changed"
+    }
   ]
 }

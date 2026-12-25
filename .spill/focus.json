@@ -1,12 +1,11 @@
 {
   "discussing": [
-    "S-9",
-    "S-10"
+    "S-9"
   ],
   "next": [
-    "Q-11",
-    "Q-12"
+    "S-8",
+    "Q-13"
   ],
-  "note": "Motion and color are drafted. Press Build on either to start it.",
-  "at": "2026-12-25T21:15:47.640Z"
+  "note": "Building motion. Tables and forms come next.",
+  "at": "2026-12-25T21:20:35.556Z"
 }

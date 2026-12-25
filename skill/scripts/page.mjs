@@ -446,6 +446,15 @@ export function measurePage(cfg) {
     speeds: tally(once.map((m) => `${m.d}ms`)),
   };
 
+  // Colors in use, and small colored marks with no words: measure.mjs compares them.
+  const colorUse = (list) => { const m = new Map(); for (const [e, c] of list) if (c[3] > 0.6) m.has(hex(c)) ? m.get(hex(c)).count++ : m.set(hex(c), { hex: hex(c), count: 1, strong: chroma(c) > 40, where: where(e) }); return [...m.values()]; };
+  const marks = els.filter((e) => { const r = rect(e), c = rgba(css(e).backgroundColor); return r.width <= 16 && r.height <= 16 && c[3] > 0.6 && chroma(c) > 40 && !e.matches(CONTROL) && !e.textContent.trim(); });
+  const colorsUsed = {
+    text: colorUse(texts.filter((e) => !off(e)).map((e) => [e, rgba(css(e).color)])),
+    border: colorUse(els.filter((e) => borders(css(e))).map((e) => [e, rgba(css(e)[["Top", "Right", "Bottom", "Left"].map((k) => `border${k}Color`).find((k) => px(css(e)[k.replace("Color", "Width")]) > 0) ?? "borderTopColor"])])),
+    marks: marks.map((e) => ({ hex: hex(rgba(css(e).backgroundColor)), named: !!(e.getAttribute("aria-label") || e.title), where: where(e), beside: (e.parentElement.innerText ?? "").trim().replace(/\s+/g, " ").slice(0, 60) })),
+  };
+
   // Signs of the project's own design system.
   const vars = new Set(), text = sheets.rules.map((r) => r.style?.cssText ?? "").join(";");
   for (const r of sheets.rules) for (const p of r.style ?? []) if (p.startsWith("--")) vars.add(p);
@@ -459,5 +468,6 @@ export function measurePage(cfg) {
     },
     results,
     inventory,
+    colorsUsed,
   };
 }

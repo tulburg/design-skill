@@ -396,5 +396,276 @@
       }
     ],
     "quiet": true
+  },
+  "S-10": {
+    "at": "2026-12-25T21:20:35.536Z",
+    "items": [
+      {
+        "text": "Write color conversions",
+        "done": true
+      },
+      {
+        "text": "Write contrast and color blindness math",
+        "done": true
+      },
+      {
+        "text": "Check the math against known values",
+        "done": true
+      },
+      {
+        "text": "Search for better status colors, light",
+        "done": true
+      },
+      {
+        "text": "Search for better status colors, dark",
+        "done": true
+      },
+      {
+        "text": "Palette: tinted grays",
+        "done": true
+      },
+      {
+        "text": "Palette: brand, hover, pressed",
+        "done": true
+      },
+      {
+        "text": "Palette: text on the brand color",
+        "done": true
+      },
+      {
+        "text": "Palette: brand as text and focus",
+        "done": true
+      },
+      {
+        "text": "Palette: dark theme",
+        "done": true
+      },
+      {
+        "text": "Palette: CSS output",
+        "done": true
+      },
+      {
+        "text": "Palette: contrast of each pair",
+        "done": true
+      },
+      {
+        "text": "Try five brand colors",
+        "done": true
+      },
+      {
+        "text": "Script: collect colors in use",
+        "done": true
+      },
+      {
+        "text": "Script: lightness, strength, hue",
+        "done": true
+      },
+      {
+        "text": "Script: distance between status colors",
+        "done": true
+      },
+      {
+        "text": "Script: near-identical colors",
+        "done": true
+      },
+      {
+        "text": "Script: list dots without words",
+        "done": true
+      },
+      {
+        "text": "Profile: describe color as lightness, strength, hue",
+        "done": true
+      },
+      {
+        "text": "Profile: building a palette",
+        "done": true
+      },
+      {
+        "text": "Profile: building a dark theme",
+        "done": true
+      },
+      {
+        "text": "Profile: status colors",
+        "done": true
+      },
+      {
+        "text": "Check: color is not the only signal",
+        "done": true
+      },
+      {
+        "text": "Check: status colors stay apart",
+        "done": true
+      },
+      {
+        "text": "Check: no near-identical colors",
+        "done": true
+      },
+      {
+        "text": "Update verify and refactor",
+        "done": true
+      },
+      {
+        "text": "Update counts and index",
+        "done": true
+      },
+      {
+        "text": "Fixture with color faults",
+        "done": true
+      },
+      {
+        "text": "Write the tests",
+        "done": true
+      },
+      {
+        "text": "Measure the earlier examples again",
+        "done": true
+      },
+      {
+        "text": "Draw today's status colors on a full screen",
+        "done": true
+      },
+      {
+        "text": "Draw the new ones on the same screen",
+        "done": true
+      },
+      {
+        "text": "Ask you to pick",
+        "done": true
+      },
+      {
+        "text": "Commit and push",
+        "done": false
+      }
+    ],
+    "quiet": true
+  },
+  "S-9": {
+    "at": "2026-12-25T21:20:35.554Z",
+    "items": [
+      {
+        "text": "Write what motion is for",
+        "done": false
+      },
+      {
+        "text": "Items added, removed and moved",
+        "done": false
+      },
+      {
+        "text": "Opening and closing",
+        "done": false
+      },
+      {
+        "text": "Values changing in place",
+        "done": false
+      },
+      {
+        "text": "Waiting",
+        "done": false
+      },
+      {
+        "text": "Undo",
+        "done": false
+      },
+      {
+        "text": "Interruption and repeat use",
+        "done": false
+      },
+      {
+        "text": "Reduced motion",
+        "done": false
+      },
+      {
+        "text": "Rewrite MOT-1 so still is fine",
+        "done": false
+      },
+      {
+        "text": "Check: changes in a list are shown",
+        "done": false
+      },
+      {
+        "text": "Check: motion never blocks",
+        "done": false
+      },
+      {
+        "text": "Check: closing is quicker",
+        "done": false
+      },
+      {
+        "text": "Script: find motion run by JavaScript",
+        "done": false
+      },
+      {
+        "text": "Script: record what a click moves",
+        "done": false
+      },
+      {
+        "text": "Script: record layout animation",
+        "done": false
+      },
+      {
+        "text": "Script: measure dropped frames",
+        "done": false
+      },
+      {
+        "text": "Script: check controls work during motion",
+        "done": false
+      },
+      {
+        "text": "Fixture with motion faults",
+        "done": false
+      },
+      {
+        "text": "Fixture that stays still",
+        "done": false
+      },
+      {
+        "text": "Write the tests",
+        "done": false
+      },
+      {
+        "text": "Build the full work order screen",
+        "done": false
+      },
+      {
+        "text": "Add an order",
+        "done": false
+      },
+      {
+        "text": "Finish an order",
+        "done": false
+      },
+      {
+        "text": "Remove and undo",
+        "done": false
+      },
+      {
+        "text": "Show waiting",
+        "done": false
+      },
+      {
+        "text": "Repeat actions quickly",
+        "done": false
+      },
+      {
+        "text": "Reduced motion on the screen",
+        "done": false
+      },
+      {
+        "text": "Try it in light, dark and narrow",
+        "done": false
+      },
+      {
+        "text": "Measure the earlier examples again",
+        "done": false
+      },
+      {
+        "text": "Write up the example",
+        "done": false
+      },
+      {
+        "text": "Commit and push",
+        "done": false
+      }
+    ]
   }
 }

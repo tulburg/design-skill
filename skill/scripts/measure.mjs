@@ -7,6 +7,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { distance, oklch } from "./color.mjs";
 import { measurePage } from "./page.mjs";
 
 const HELP = `measure.mjs <url | file.html | spill:S-1/ab-2> [options]
@@ -157,6 +158,20 @@ const out = await call({});
 if (opt.shot) {
   const s = await page.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
   writeFileSync(opt.shot, Buffer.from(s.data, "base64"));
+}
+
+// COL-3 to COL-5: how the colors in use look to different eyes.
+{
+  const { text, border, marks } = out.colorsUsed, two = (n) => Math.round(n * 100) / 100;
+  const pairs = (list) => list.flatMap((a, i) => list.slice(i + 1).map((b) => [a, b]));
+  const meaning = new Map([...text.filter((c) => c.strong), ...marks].map((c) => [c.hex, c]));
+  out.results["COL-3"] = { status: marks.length ? "list" : "none", hits: marks.map((m) => ({ where: m.where, found: `${m.hex} mark with no words${m.named ? " on screen, only a hidden name" : ""}`, beside: m.beside })) };
+  const apart = pairs([...meaning.values()]).map(([a, b]) => ({ a, b, normal: distance(a.hex, b.hex), protan: distance(a.hex, b.hex, "protan"), deutan: distance(a.hex, b.hex, "deutan") })).filter((p) => p.normal >= 0.03);
+  const close = apart.filter((p) => Math.min(p.normal, p.protan, p.deutan) < 0.1);
+  out.results["COL-4"] = { status: !apart.length ? "none" : close.length ? "fail" : "pass", tested: apart.length, hits: close.map((p) => ({ where: `${p.a.where} and ${p.b.where}`, found: `${p.a.hex} and ${p.b.hex}: ${two(p.normal)} apart, ${two(Math.min(p.protan, p.deutan))} with red-green color blindness; needs 0.1` })) };
+  const same = [["text", text], ["border", border]].flatMap(([use, list]) => pairs(list).filter(([a, b]) => distance(a.hex, b.hex) < 0.03).map(([a, b]) => ({ where: `${a.where} and ${b.where}`, found: `${use} ${a.hex} (${a.count}) and ${b.hex} (${b.count}) are almost the same color` })));
+  out.results["COL-5"] = { status: text.length + border.length < 2 ? "none" : same.length ? "fail" : "pass", tested: text.length + border.length, hits: same };
+  out.page.colors = [...text].sort((a, b) => b.count - a.count).slice(0, 12).map((c) => { const { L, C, H } = oklch(c.hex); return `${c.hex} lightness ${two(L)}, strength ${two(C)}, hue ${Math.round(H)} (${c.count})`; });
 }
 
 // MOT-5: look again with reduced motion on.

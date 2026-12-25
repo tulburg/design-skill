@@ -107,6 +107,9 @@ These are not a style: a framework's defaults, one-off values, and the look tool
 | SUR-4 | Corners nest | should | measured |
 | COL-1 | Color means something | should | judged |
 | COL-2 | Light and dark both work | should | judged |
+| COL-3 | Color is never the only signal | must | judged |
+| COL-4 | Status colors stay apart | should | measured |
+| COL-5 | No near-identical colors | should | measured |
 | CTL-1 | Control heights match | should | measured |
 | CTL-2 | Icons are one set | should | measured |
 | DEC-1 | No gradients or glows | should | measured |

@@ -28,6 +28,7 @@ Look at the screenshot as well as the numbers.
 - Pass only the areas where the project has a style. The others keep the house values. `secondary` is the color of its descriptions; pass it when the project has a color for them, even one the screen forgets to use.
 - For a deliberate style without a system, pass the few main values and leave the strays out, so they show up as fails. Copying every value on the screen would test it against itself.
 - `--click CSS` and `--type CSS=text` reach a state first: an open menu, a dialog, an empty search. They run in the order given. `--dark` measures the dark theme, `--width 1024` a narrower window, `--scope CSS` one part of the page.
+- `page.colors` gives each text color's lightness, strength and hue.
 - A hit under `STA-1` or `STA-3` may be handled by a script on the page. Try it before calling it a fail.
 
 A hit is a fail unless the check's *Does not apply* covers it. If it does, say which exception. You may also fail a check the script passed, when you can point at what it missed. Controls drawn by the browser itself are not checked.
